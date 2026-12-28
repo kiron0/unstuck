@@ -53,11 +53,11 @@
     --hint-ink: oklch(0.33 0.065 80);
     --pass: oklch(0.51 0.135 155);
     --fail: oklch(0.54 0.2 25);
-    --syntax-keyword: oklch(0.5 0.22 266);
-    --syntax-string: oklch(0.5 0.12 155);
-    --syntax-number: oklch(0.54 0.15 45);
-    --syntax-function: oklch(0.44 0.13 300);
-    --syntax-quiet: oklch(0.53 0.02 270);
+    --syntax-keyword: oklch(0.46 0.1 264);
+    --syntax-string: oklch(0.46 0.055 160);
+    --syntax-number: oklch(0.46 0.055 160);
+    --syntax-function: var(--ink);
+    --syntax-quiet: oklch(0.51 0.015 270);
     --tint: linear-gradient(oklch(0.88 0.062 264), oklch(0.955 0.03 300 / 0.7) 17rem, oklch(0.965 0.035 70 / 0.65) 30rem, transparent 46rem);
   }
 
@@ -79,11 +79,11 @@
     --hint-ink: oklch(0.93 0.085 92);
     --pass: oklch(0.775 0.15 157);
     --fail: oklch(0.73 0.155 24);
-    --syntax-keyword: oklch(0.755 0.125 266);
-    --syntax-string: oklch(0.8 0.11 157);
-    --syntax-number: oklch(0.8 0.11 60);
-    --syntax-function: oklch(0.82 0.09 305);
-    --syntax-quiet: oklch(0.69 0.015 270);
+    --syntax-keyword: oklch(0.77 0.065 264);
+    --syntax-string: oklch(0.79 0.045 160);
+    --syntax-number: oklch(0.79 0.045 160);
+    --syntax-function: var(--ink);
+    --syntax-quiet: oklch(0.68 0.01 270);
     --tint: linear-gradient(oklch(0.33 0.14 268), oklch(0.22 0.075 272) 22rem, transparent 44rem);
   }
 
