@@ -64,7 +64,7 @@ const languages = [
 
 <Base title={data.title} description={data.summary} current="problems" ground="plain">
   <div class="split" data-linked>
-    <div class="min-w-0 pt-8">
+    <div class="min-w-0 pt-8" data-layer data-rise>
       <p class="text-sm"><a href={href("problems/")} class="text-soft hover:text-ink">Problems</a></p>
       <h1 class="mt-2 text-4xl font-medium tracking-tight">{data.title}</h1>
       <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft">
@@ -76,7 +76,7 @@ const languages = [
 
       <div class="prose mt-7"><Content /></div>
 
-      <div class="mt-8 grid gap-4">
+      <div class="mt-8 grid gap-4" data-reveal="each">
         {
           samples.map(({ input, output }, i) => (
             <section class="panel overflow-hidden" aria-label={`Sample ${i + 1}`}>
@@ -103,8 +103,8 @@ const languages = [
 
     <div class="night min-w-0"><Workspace problem={problem} /></div>
 
-    <div class="min-w-0 pb-4">
-      <section aria-labelledby="hints">
+    <div class="min-w-0 pb-4" data-layer>
+      <section aria-labelledby="hints" data-reveal>
         <h2 id="hints" class="text-2xl font-medium tracking-tight">Stuck? Start small</h2>
         <div class="steps mt-4 grid gap-2.5">
           {
@@ -121,7 +121,7 @@ const languages = [
         </div>
       </section>
 
-      <section class="mt-14" aria-labelledby="thinking">
+      <section class="mt-14" aria-labelledby="thinking" data-reveal>
         <h2 id="thinking" class="text-2xl font-medium tracking-tight">How a top coder gets there</h2>
         <p class="mt-2 leading-relaxed text-soft">Five steps, always in this order. Answer each question yourself before you open it.</p>
         <div class="steps mt-6">
@@ -178,14 +178,15 @@ const languages = [
         </div>
       </section>
 
-      <section class="mt-14" aria-labelledby="solution">
+      <section class="mt-14" aria-labelledby="solution" data-reveal>
         <h2 id="solution" class="text-2xl font-medium tracking-tight">Clean solution</h2>
         <details class="panel mt-4 overflow-hidden">
           <summary class="flex min-h-13 items-center gap-2 px-4 font-medium">
             <Icon name="ChevronRight" size={16} class="turn" /> Show the code
           </summary>
           <div class="border-t">
-            <div role="tablist" aria-label="Language" class="flex gap-1 border-b p-1.5">
+            <div class="border-b p-2">
+            <div role="tablist" aria-label="Language" class="segments" data-glass>
               {
                 languages.map(({ id, name }, i) => (
                   <button
@@ -202,6 +203,8 @@ const languages = [
                 ))
               }
             </div>
+            </div>
+            <div>
             {
               languages.map(({ id, lang, source }, i) => (
                 <div id={`code-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={i > 0} class="relative" data-copy-scope>
@@ -212,6 +215,7 @@ const languages = [
                 </div>
               ))
             }
+            </div>
             <dl class="grid gap-x-8 gap-y-3 border-t px-4 py-4 text-[0.9375rem] sm:grid-cols-[auto_auto_1fr]">
               <div><dt class="text-sm text-soft">Time</dt><dd class="font-mono text-sm">{data.complexity.time}</dd></div>
               <div><dt class="text-sm text-soft">Memory</dt><dd class="font-mono text-sm">{data.complexity.space}</dd></div>
@@ -222,7 +226,7 @@ const languages = [
       </section>
 
       {method && ways && tips && twists && (
-        <section class="mt-14" aria-labelledby="method">
+        <section class="mt-14" aria-labelledby="method" data-reveal>
           <h2 id="method" class="text-2xl font-medium tracking-tight">Keep the method</h2>
           <p class="mt-2 leading-relaxed text-soft">What you can take with you to the next problem. Open it when you are done with this one.</p>
           <div class="panel mt-4 divide-y overflow-hidden">
@@ -279,7 +283,7 @@ const languages = [
         </section>
       )}
 
-      <section class="mt-14 grid gap-px overflow-hidden rounded-xl border bg-line sm:grid-cols-2" aria-label="What next">
+      <section class="mt-14 grid gap-px overflow-hidden rounded-xl border bg-line sm:grid-cols-2" aria-label="What next" data-reveal>
         {
           data.practice && (
             <ExternalLink href={data.practice.url} class="group bg-card p-5 transition-colors hover:bg-brand-wash/60">

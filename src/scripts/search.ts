@@ -87,7 +87,7 @@ mount("[data-search]", (root, signal) => {
     draw()
   }
 
-  document.querySelector("[data-search-open]")?.addEventListener("click", () => void open())
+  document.querySelector("[data-search-open]")?.addEventListener("click", () => void open(), { signal })
   field.addEventListener("input", draw)
   document.addEventListener(
     "keydown",

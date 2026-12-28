@@ -11,7 +11,7 @@ const { name, label, class: className } = Astro.props
 <label class:list={["flex min-h-11 cursor-pointer items-center gap-2.5 text-[0.9375rem]", className]}>
   <input type="checkbox" role="switch" name={name} class="peer sr-only" />
   <span
-    class="relative h-6 w-10 shrink-0 rounded-full bg-line outline-offset-2 transition-colors duration-150 after:absolute after:top-0.75 after:left-0.75 after:size-4.5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform after:duration-150 peer-checked:bg-brand peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-brand"
+    class="relative h-6 w-10 shrink-0 rounded-full bg-line outline-offset-2 transition-colors duration-150 after:absolute after:top-0.75 after:left-0.75 after:size-4.5 after:rounded-full after:bg-white after:shadow-[0_1px_3px_rgb(12_18_60/0.3),inset_0_1px_0_#fff] after:transition-[translate,width] after:duration-300 after:ease-out peer-checked:bg-brand peer-checked:after:translate-x-4 peer-active:after:w-5.5 peer-checked:peer-active:after:translate-x-3 peer-focus-visible:outline-2 peer-focus-visible:outline-brand"
     aria-hidden="true"></span>
   {label}
 </label>

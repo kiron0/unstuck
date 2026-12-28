@@ -42,6 +42,7 @@ mount("[data-filters]", (root, signal) => {
   }
 
   const change = () => {
+    for (const row of rows) row.classList.remove("reveal-wait")
     apply()
     remember()
   }
