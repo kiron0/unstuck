@@ -1,0 +1,12 @@
+---
+import Icon from "./Icon.astro"
+
+interface Props {
+  title: string
+}
+---
+
+<summary class="flex min-h-13 items-center gap-2 px-4 font-medium">
+  <Icon name="ChevronRight" size={16} class="turn" />
+  {Astro.props.title}
+</summary>

@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(1)
   why: Each step moves one of the two ends inwards.
+method:
+  name: Settle the lower side
+  spot:
+    - A place depends on the best value to its left and to its right
+    - Only the smaller of both counts
+    - Both can only grow as you walk
+  steps:
+    - Start at both ends, and keep the tallest wall seen from each side.
+    - Compare the two walls. The lower one decides for its side.
+    - Settle that terrace, then step inwards.
+    - Stop when the two ends have passed each other.
+  why: >-
+    Say the left wall is the lower one. It is the true tallest on the left of this terrace. On the right, there is a wall at least as tall as the right wall, which is taller. So the water stands exactly as high as the left wall, whatever lies in between. The other side works the same way.
+ways:
+  - name: Look left and right for each terrace
+    time: O(n²)
+    note: Up to about 20,000 terraces.
+  - name: Two lists with the tallest so far
+    time: O(n) time, O(n) memory
+    note: The easiest one to get right.
+  - name: Two ends
+    time: O(n) time, O(1) memory
+    note: The same idea without the lists.
+tips:
+  - Write the version with two lists first. It gives you the right answers to compare with.
+  - Update the wall with the terrace itself before you measure. Then no depth is below `0`.
+  - Test a slope, a flat hill, and a single peak. All of them hold no water.
+twists:
+  - change: The largest box of water between two walls
+    then: Also two ends, and again the lower wall moves. Here only the two walls count, not the ground.
+  - change: Count the separate pools
+    then: Follow the depth from left to right, and count where it rises from `0`.
+  - change: A whole landscape on a grid
+    then: Start at the border with a heap, and always go on at the lowest place.
 practice:
   name: Trapping Rain Water
   url: https://leetcode.com/problems/trapping-rain-water/

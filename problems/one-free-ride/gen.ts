@@ -19,3 +19,20 @@ function large(random: Random) {
   }
   return lines.join("\n")
 }
+
+function edges(random: Random) {
+  const n = 50000
+  const chain = Array.from({ length: n - 1 }, (_, i) => `${i + 1} ${i + 2} 10000`)
+  const back = Array.from({ length: n - 1 }, (_, i) => `${i + 2} ${i + 1} ${random(1, 10000)}`)
+  const star = Array.from({ length: n - 1 }, (_, i) => `1 ${i + 2} ${n - i > 10000 ? 10000 : n - i}`)
+  const row = Array.from({ length: n - 2 }, (_, i) => `${i + 2} ${i + 3} 1`)
+  return [
+    "2 1\n1 2 10000",
+    "2 2\n1 2 5\n2 1 3",
+    "3 1\n1 2 5",
+    `${n} ${n - 1}\n${chain.join("\n")}`,
+    `${n} ${2 * n - 2}\n${chain.join("\n")}\n${back.join("\n")}`,
+    `${n} ${2 * n - 3}\n${star.join("\n")}\n${row.join("\n")}`,
+    `${n} ${n - 2}\n${chain.slice(0, -1).join("\n")}`,
+  ]
+}

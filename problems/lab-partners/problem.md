@@ -33,6 +33,40 @@ complexity:
   time: O(2ⁿ × n)
   space: O(2ⁿ)
   why: For each set of students, there are at most n partners to try.
+method:
+  name: One bit for each person
+  spot:
+    - The limit is about 16 to 20
+    - What is left depends only on who is used, not on the order
+    - You pair, order or split a small group
+  steps:
+    - Write a set as a number, with one bit for each person.
+    - Store the best cost for each set. The empty set costs `0`.
+    - From a set, take the first person who is still free, and try each free partner.
+    - The new set is a larger number, so going up in order is safe.
+  why: >-
+    The first free person needs a partner in any plan, so fixing this person loses nothing. And two ways to the same set leave the same people behind. Only the cheaper way can be part of the best plan, so one number for each set is enough.
+ways:
+  - name: List all pairings
+    time: about 2 million for 16
+    note: It still runs, but 20 students already give 650 million.
+  - name: A search that remembers sets
+    time: O(2ⁿ × n)
+    note: The same idea from the other end.
+  - name: A table over all sets
+    time: O(2ⁿ × n)
+    note: Simple loops, no recursion.
+tips:
+  - 'Learn four moves: test a bit, set a bit, clear a bit, and find the first `0`.'
+  - Put brackets around every bit operation. In most languages `==` binds more tightly than `&`.
+  - Fix the first free person whenever the order of the groups does not matter. It saves a large factor.
+twists:
+  - change: Groups of three
+    then: Try all pairs of partners for the first free person.
+  - change: One student may stay alone
+    then: Add a student who argues with nobody.
+  - change: Visit everything in the best order
+    then: Then the last place matters too. Store the best cost for each set and last place.
 practice:
   name: Kefa and Dishes
   url: https://codeforces.com/problemset/problem/580/D

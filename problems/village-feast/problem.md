@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: Two passes over the same list of villages.
+method:
+  name: Move the root to a neighbour
+  spot:
+    - You need an answer for every place in a tree
+    - The answers of two neighbours are almost equal
+    - There is only one way between two places
+  steps:
+    - Choose a root, and write down the places in search order.
+    - Go backwards, and add up for each branch what you need. This gives the answer for the root.
+    - Work out how the answer changes when you cross one path.
+    - Go forwards, and get each answer from the place before it.
+  why: >-
+    Crossing a path of length `c` brings everyone behind it `c` closer, and takes everyone else `c` farther away. No other part of any walk changes. So the difference is exact, and starting from one right answer, all the others are right too.
+ways:
+  - name: A search from each village
+    time: O(n²)
+    note: Up to about 5,000 villages.
+  - name: Two passes
+    time: O(n)
+    note: All answers at once.
+  - name: Walk towards the crowd
+    time: O(n)
+    note: Go on as long as more than half of all people are ahead. It finds one best village.
+tips:
+  - Test with a star and with a long chain, and compare with a search from each village.
+  - Write the change for one path with numbers first, such as 3 people here and 2 there.
+  - The totals can reach 500 trillion here. Use 64 bits in C++.
+twists:
+  - change: The longest way from each village
+    then: A maximum cannot be subtracted. Keep the two longest branches of each place, and use the second when you come from the first.
+  - change: Two feasts
+    then: Cut each path in turn, and find the best village on both sides.
+  - change: People walk at most `d` kilometres
+    then: Count the people for each distance, or split the tree at its centre.
 practice:
   name: Tree Distances II
   url: https://cses.fi/problemset/task/1133

@@ -33,6 +33,40 @@ complexity:
   time: O(n log n + n log M)
   space: O(n)
   why: One sort, then about 30 checks of n houses. M is the largest position.
+method:
+  name: Guess the answer, then check
+  spot:
+    - You want the smallest value that works, or the largest
+    - If a value works, every larger one works too
+    - Checking one value is easy
+  steps:
+    - Write a function that says yes or no for one value.
+    - Find a value that surely works, and one below which nothing needs to be tried.
+    - Check the middle. On yes, keep the lower half with the middle. On no, keep the part above.
+    - Stop when one value is left.
+  why: >-
+    The answers go no, no, no, yes, yes. The search always keeps the first yes inside its range, and the range gets smaller each time. And the check is right: the first dark house needs a lamp, and the lamp that reaches farthest to the right lights every house that any other choice would light.
+ways:
+  - name: Try every reach
+    time: O(n × M)
+    note: Only when positions are small.
+  - name: A table over houses and lamps
+    time: O(n × k) or more
+    note: Correct, but far too large here.
+  - name: Search and check
+    time: O(n log n + n log M)
+    note: About 30 checks.
+tips:
+  - Before you search, say why a larger value can never be worse. Without that, the search is wrong.
+  - 'Learn one version of the loop and always use it. Here: `low = middle + 1` on no, `high = middle` on yes.'
+  - Test the check on its own first. Nearly all mistakes are there, not in the search.
+twists:
+  - change: The largest smallest distance between lamps
+    then: Guess the distance, and place each lamp as early as allowed.
+  - change: The answer is a fraction
+    then: Run a fixed number of rounds, such as 60, in place of comparing the ends.
+  - change: Lamps can only stand at given places
+    then: The check stays greedy. Take the farthest place that still lights the first dark house.
 practice:
   name: Cellular Network
   url: https://codeforces.com/problemset/problem/702/C

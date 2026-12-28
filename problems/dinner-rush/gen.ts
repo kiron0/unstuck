@@ -25,3 +25,19 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 200000, 200000, 1000000, 5, false)
 }
+
+function edges(random: Random) {
+  const n = 200000
+  const times = Array(n).fill(1000000).join(" ")
+  const rules = (rule: (i: number) => string, m = n - 1) => `${n} ${m}\n${times}\n${Array.from({ length: m }, (_, i) => rule(i + 1)).join("\n")}`
+  return [
+    "2 1\n1 1\n2 1",
+    "2 2\n3 4\n1 2\n1 2",
+    rules((i) => `${i} ${i + 1}`),
+    rules((i) => `${i + 1} ${i}`),
+    rules((i) => `${i} ${(i % n) + 1}`, n),
+    rules((i) => `1 ${i + 1}`),
+    rules((i) => `${i} ${n}`),
+    build(random, 1000, 200000, 1000000, 1000, false),
+  ]
+}

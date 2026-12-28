@@ -37,7 +37,7 @@ export function getCode({ id, data }: Problem) {
     cpp: file(id, "solution.cpp"),
     py: file(id, "solution.py"),
     ts,
-    gen: file(id, "gen.ts"),
+    gen: file(id, "gen.ts").split("\nfunction edges(")[0],
     starter: file(id, "starter.ts") ?? starter,
     broken: ts.replace(data.bug.fixed, () => data.bug.broken),
   }

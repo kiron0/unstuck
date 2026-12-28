@@ -33,6 +33,40 @@ complexity:
   time: O((n + m) log (n + m))
   space: O(n + m)
   why: Sorting takes the most time. Asking for a group is almost free.
+method:
+  name: One extra place for the special rule
+  spot:
+    - Everything must be connected for the lowest price
+    - There is a second way to be served, with its own price
+    - You may choose any set of connections
+  steps:
+    - Add one place that stands for the source.
+    - Turn each special option into a normal connection to this place.
+    - Sort all connections by price.
+    - Take each one that joins two different groups, and add its price.
+  why: >-
+    A plan keeps every hut warm exactly when each one is connected to hut `0`. So the two questions are the same. And taking the cheapest connection between two groups is safe: any plan must leave this group somewhere, and swapping that connection for the cheapest one never costs more.
+ways:
+  - name: Try all sets of pipes
+    time: O(2ᵐ × n)
+    note: Up to about 15 pipes.
+  - name: Grow from the heat with a heap
+    time: O((n + m) log n)
+    note: Start at hut `0`, and always take the cheapest pipe that leads outwards.
+  - name: Sort and merge groups
+    time: O((n + m) log (n + m))
+    note: Short code with union-find.
+tips:
+  - Count the pipes that you take. With `n` huts and the extra one, it must be exactly `n`.
+  - Sort positions or small lists by price, and give the sort a rule for numbers.
+  - Test a map where every stove is cheaper than every pipe, and one where a single stove is enough.
+twists:
+  - change: At most `k` stoves
+    then: Sorting is no longer enough. Search for an extra price on each stove that leads to `k` of them.
+  - change: Some pipes are there already
+    then: Merge their groups first, for free.
+  - change: The most expensive pipe should be as cheap as possible
+    then: The same plan is also the best one for this.
 practice:
   name: Shichikuji and Power Grid
   url: https://codeforces.com/problemset/problem/1245/D

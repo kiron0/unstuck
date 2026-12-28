@@ -34,6 +34,17 @@ export const problemSchema = z
       corners: z.string(),
     }),
     complexity: z.object({ time: z.string(), space: z.string(), why: z.string() }),
+    method: z
+      .object({
+        name: z.string().min(3).max(50),
+        spot: z.array(z.string()).min(2).max(4),
+        steps: z.array(z.string()).min(3).max(5),
+        why: z.string().min(80),
+      })
+      .optional(),
+    ways: z.array(z.object({ name: z.string(), time: z.string(), note: z.string() })).min(2).max(4).optional(),
+    tips: z.array(z.string()).min(3).max(5).optional(),
+    twists: z.array(z.object({ change: z.string(), then: z.string() })).min(2).max(4).optional(),
     practice: z.object({ name: z.string(), url: z.url(), rating: z.number().int().optional() }).optional(),
     bug: z.object({
       hints: z.array(z.string()).min(1),

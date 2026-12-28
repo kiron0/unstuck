@@ -33,6 +33,40 @@ complexity:
   time: O(2^(n/2))
   space: O(2^(n/2))
   why: Each half has 2^18 selections, and each needs one step in the map.
+method:
+  name: Meet in the middle
+  spot:
+    - The limit is between 30 and 45
+    - Every selection counts, so nothing can be skipped
+    - The parts of a selection are simply added up
+  steps:
+    - Cut the items into two halves.
+    - Write down all selections of each half, with everything you need to know about them.
+    - Put the selections of one half into a map, with their number.
+    - For each selection of the other half, work out the missing partner and look it up.
+  why: >-
+    Every selection is one part from the left and one part from the right, in exactly one way. Each pair of parts is counted when the loop reaches its right part. Nothing is missed, and nothing is counted twice.
+ways:
+  - name: Try every selection
+    time: O(2ⁿ)
+    note: Up to about 25 things.
+  - name: A table over money and number of things
+    time: O(n × k × x)
+    note: Good when the prices are small.
+  - name: Two halves and a map
+    time: O(2^(n/2))
+    note: For 36 things, about 500,000 selections in total.
+tips:
+  - See `n ≤ 40` as a message. A full search is out, half of it is easy.
+  - Pack several numbers into one key with a factor that is larger than the second number can get.
+  - Try to make the map smaller. Selections that already cost more than `x` never need to go in.
+twists:
+  - change: The most you can spend without going over `x`
+    then: Sort one half, and search for the largest partner that still fits.
+  - change: You buy at least `k` things
+    then: For each sum, keep counts for all sizes and add up those that are large enough.
+  - change: Exactly four numbers with the sum `x`
+    then: The same idea. Put the sums of all pairs into the map.
 practice:
   name: Meet in the Middle
   url: https://cses.fi/problemset/task/1628

@@ -33,6 +33,40 @@ complexity:
   time: O((n + q) log n)
   space: O(n log n)
   why: The table has 17 jumps for each recipe, and each question uses every jump at most twice.
+method:
+  name: Jumps that double
+  spot:
+    - Everything has one parent, and you go upwards
+    - There are many questions, and the way can be long
+    - You need the place where two ways meet
+  steps:
+    - Store for each item where 1, 2, 4, 8 and more steps up lead. A jump of `2s` is two jumps of `s`.
+    - Bring the deeper item up to the level of the other one. The bits of the gap say which jumps you need.
+    - If both are now the same, that is the answer.
+    - If not, go through the jumps from large to small, and take each one that keeps the two apart. The answer is one step above.
+  why: >-
+    Above the meeting point, both ways are the same. Below it, they are different. So "still different" is yes for small jumps and no for large ones, just like in a binary search. Taking the jumps from large to small finds the last level where the two are apart.
+ways:
+  - name: Walk up step by step
+    time: O(q × n)
+    note: Good for shallow trees and for testing.
+  - name: Jumps that double
+    time: O((n + q) log n)
+    note: Easy to write, and good for much more than this question.
+  - name: Tour of the tree and a table of minimums
+    time: O(n log n + q)
+    note: One step for each question, but only for this kind of question.
+tips:
+  - Let the root point to itself. Then no jump can leave the tree.
+  - Choose the number of levels so that `2^levels` is at least `n`. One level too few fails only on long chains.
+  - Test a chain, a star and two long branches. They reach different parts of the code.
+twists:
+  - change: The number of steps between two items
+    then: Add both depths and subtract twice the depth of the meeting point.
+  - change: The item exactly `s` steps up
+    then: Use the bits of `s`, as in the first part.
+  - change: The most expensive step on the way
+    then: Store the maximum for each jump, next to where it leads.
 practice:
   name: Company Queries II
   url: https://cses.fi/problemset/task/1688

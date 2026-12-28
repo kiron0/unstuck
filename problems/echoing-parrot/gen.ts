@@ -7,3 +7,9 @@ function small(random: Random) {
 function large(random: Random) {
   return "a".repeat(random(249000, 249990)) + "b" + "a".repeat(250000)
 }
+
+function edges() {
+  let [one, two] = ["a", "ab"]
+  while (two.length < 500000) [one, two] = [two, two + one]
+  return ["a", "aa", "ab", "aaab", "abaababa", "a".repeat(500000), `${"a".repeat(499999)}b`, `b${"a".repeat(499999)}`, "ab".repeat(250000), two.slice(0, 500000)]
+}

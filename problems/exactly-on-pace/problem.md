@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: One lookup and one insert per day in a hash map.
+method:
+  name: Equal running totals
+  spot:
+    - You count stretches with an exact sum
+    - Values can be negative, or become negative
+    - An average turns into a sum after you subtract it
+  steps:
+    - Change the values so that you look for the sum `0`. Here, subtract `k` from each day.
+    - Keep a running total.
+    - A stretch has the sum `0` when the total is the same before and after it. So add how often this total has appeared.
+    - Then record the total once more. The total `0` counts as seen before the first day.
+  why: >-
+    The sum of a stretch is the total at its end minus the total before its start. It is `0` exactly when both are equal. For each end, the map knows every possible start before it, so each stretch is counted once, at its last day.
+ways:
+  - name: Every start, every end
+    time: O(n²)
+    note: Up to about 20,000 days.
+  - name: Sort the running totals and count equal ones
+    time: O(n log n)
+    note: Needs no map. A group of `c` equal totals gives `c × (c - 1) / 2` stretches.
+  - name: A map of totals
+    time: O(n)
+    note: One pass.
+tips:
+  - Forgetting the total `0` at the start is the classic mistake. Test one single day that is on pace.
+  - First ask whether two pointers would work. They need sums that only grow with length, and that fails as soon as values can be negative.
+  - The totals reach 200 trillion here. That needs 64 bits in C++.
+twists:
+  - change: The longest stretch, not the number
+    then: Store the first place of each total, and never overwrite it.
+  - change: The average must be at least `k`
+    then: Count the pairs of totals where the later one is not smaller. A Fenwick tree over the sorted totals does it.
+  - change: Exactly `c` rainy days in a stretch
+    then: Write `1` for rain and `0` for sun, and look for the total minus `c` in the map.
 practice:
   name: Good Subarrays
   url: https://codeforces.com/problemset/problem/1398/C

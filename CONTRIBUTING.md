@@ -27,10 +27,10 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
 
    | File | What it holds |
    | --- | --- |
-   | `problem.md` | The statement, hints, thinking steps, quiz and bug |
+   | `problem.md` | The statement, hints, thinking steps, method, tips, quiz and bug |
    | `solution.cpp`, `solution.py`, `solution.ts` | Clean solutions |
    | `brute.ts` | A slow solution that is easy to trust |
-   | `gen.ts` | Random small inputs, and one large one |
+   | `gen.ts` | Random small inputs, one large one, and a list of edge cases |
    | `input/`, `output/` | The samples, then the hidden tests |
 
 3. Check it. `--write` also fills in the expected outputs.
@@ -39,7 +39,53 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
    bun run verify my-problem --write
    ```
 
-4. Run `bun run dev` and read the page once as someone who has never seen the problem.
+4. Check it once more with other random inputs.
+
+   ```bash
+   bun run verify my-problem --seed 2027
+   ```
+
+5. Run `bun run dev` and read the page once as someone who has never seen the problem.
+
+## Before you write
+
+Read about the technique on a few good pages first. Look for the signs that give it away, the slower ways and their cost, the reason why it is correct, the usual mistakes, and what people ask next. Then close the pages and explain it in your own words, for your own story.
+
+## What goes into problem.md
+
+The text above the statement has these parts. All of them are required.
+
+| Part | What it says |
+| --- | --- |
+| `notes` | One line for each sample: why this is the answer |
+| `hints` | Three hints, from a question to the steps without code |
+| `quiz` | Three wrong topics, and what gives the right one away |
+| `thinking` | The five steps from the limits to the corner cases |
+| `complexity` | Time, memory and one sentence |
+| `method` | The technique as something to keep: a short `name`, the signs in `spot`, three to five `steps`, and `why` it is correct |
+| `ways` | Two to four ways from slow to best, each with its `time` and a `note` on how far it gets |
+| `tips` | Three to five habits, tests or traps that help beyond this problem |
+| `twists` | Two to four changes to the task, and what you would do `then` |
+| `practice` | A link to a related problem on another site |
+| `bug` | One broken line, the fixed line, two hints and the reason |
+
+`method`, `ways`, `tips` and `twists` show up under "Keep the method" on the page.
+
+- **`thinking` tells the story of this problem.** What you try first, what it wastes, and the idea that saves it.
+- **`method` works without the story.** Someone should be able to use it on another problem.
+- **`why` is a real reason.** Say what stays true after each step, or why no better answer can exist. "It works because it is greedy" is not a reason.
+- **`tips` are concrete.** "Test one house at each end" helps. "Be careful" does not.
+- **Quotes.** Put a line in single quotes when it contains a colon followed by a space.
+
+## Edge cases
+
+`edges` in `gen.ts` returns a list of inputs. Think about what could break a solution:
+
+- The smallest input, and the largest one the limits allow.
+- All values equal, all at the highest value, all `0` where that is allowed.
+- Rising, falling and alternating values. For maps, a long chain, a star and a ring.
+- Answers that need more than 32 bits.
+- The input on which your solution is slowest.
 
 ## What makes a good problem
 
@@ -55,8 +101,9 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
 GitHub runs `bun run verify` on every pull request, and again before the site goes live. Pushes to `dev` are not checked, so run it yourself first. A problem passes when:
 
 - The TypeScript files have no type errors.
-- The solution matches the slow one on 300 random inputs.
-- The C++, Python and TypeScript versions give the same answers, and finish the largest input in time.
+- The solution matches the slow one on 1,000 random inputs, and on every edge case that the slow one can finish.
+- The C++, Python and TypeScript versions give the same answers, and finish the largest input and every edge case in time.
+- The method, ways, tips and twists are there.
 - The broken version passes the samples and fails a hidden test.
 
 If you changed the site, run `bun run build` too.

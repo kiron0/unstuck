@@ -50,6 +50,33 @@ complexity:
   time: O(n)
   space: O(1)
   why: One sentence.
+method:
+  name: A short name for the technique
+  spot:
+    - A sign in the statement that points to it.
+    - Another sign.
+  steps:
+    - The first step, in words that fit other problems too.
+    - The second step.
+    - The third step.
+  why: >-
+    Why the answer can never be wrong. Say what stays true after each step, or why a better answer cannot exist.
+ways:
+  - name: The slow way
+    time: O(a + b)
+    note: How far it gets.
+  - name: The best way
+    time: O(1)
+    note: What it needs.
+tips:
+  - A habit that prevents a mistake.
+  - An input worth testing.
+  - Something about numbers, memory or a language.
+twists:
+  - change: One rule of the task is different
+    then: What you would do now.
+  - change: A limit is much larger
+    then: What you would do now.
 bug:
   hints:
     - A small input to try.
@@ -101,6 +128,10 @@ print(a + b)
 
 function large(random: Random) {
   return \`\${random(90, 100)} \${random(90, 100)}\`
+}
+
+function edges() {
+  return ["1 1", "100 100", "1 100"]
 }
 `,
   "input/1.txt": "4 0\n",

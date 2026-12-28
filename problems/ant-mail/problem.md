@@ -33,6 +33,40 @@ complexity:
   time: O(n × k)
   space: O(n × k)
   why: Each tunnel combines two tables of size k once.
+method:
+  name: Join branches at the top room
+  spot:
+    - You count pairs or paths in a tree
+    - A path is described by one small number, such as its length
+    - The number `k` in the limits is far smaller than `n`
+  steps:
+    - Choose any room as the root and write down the rooms in search order.
+    - Give each room a table with the number of rooms at each depth below it. At first it only holds the room itself.
+    - Go through the order backwards, so that a branch is complete before it joins the room above.
+    - When a branch joins, first count the pairs between the branch and everything already there. Then add the branch to the table.
+  why: >-
+    Every path has exactly one highest room. It is counted there, when the second of its two branches joins. It cannot be counted earlier, because its ends are not in the same table yet, and not later, because pairs are only made between a new branch and older ones.
+ways:
+  - name: Search from every room
+    time: O(n²)
+    note: Fine for a few thousand rooms, and the best test for the fast version.
+  - name: A depth table for each room
+    time: O(n × k)
+    note: Short code. It needs a small `k`.
+  - name: Split at the centre again and again
+    time: O(n log n)
+    note: Works for any `k`, but it takes much more code.
+tips:
+  - Test with a long chain and with a star. The chain breaks recursion, and the star breaks code that compares every branch with every other one.
+  - Write the two loops, one for counting and one for adding, under each other and never in one. One mixed loop pairs a branch with itself.
+  - A table with `n × (k + 1)` numbers fits in memory here. If it does not, free the table of a branch as soon as it has joined.
+twists:
+  - change: Pairs at most `k` apart
+    then: Keep running totals over the depth table, so that one lookup gives all partners up to a depth.
+  - change: '`k` can be as large as `n`'
+    then: Keep the table of the deepest branch and add the shorter ones to it. All joins together then cost only about `n` steps.
+  - change: Tunnels have different lengths
+    then: The depth is no longer a small number, so split the tree at its centre and use a map of distances.
 practice:
   name: Distance in Tree
   url: https://codeforces.com/problemset/problem/161/D

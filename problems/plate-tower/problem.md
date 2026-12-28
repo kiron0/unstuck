@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: Every step goes onto the stack at most once.
+method:
+  name: Store the obstacles
+  spot:
+    - Things open and close in pairs
+    - You need the length of a correct part
+    - The last thing opened must close first
+  steps:
+    - Put a wall at `-1` on the stack. It stands for everything before the log.
+    - Put the position of each opening on the stack.
+    - When a closing fits the top, take the top off. The correct part starts right after the new top.
+    - When it does not fit, put its position on the stack as a wall.
+  why: >-
+    The stack always holds the positions that have no partner yet, from left to right. A correct part cannot contain such a position. So the longest one that ends here starts right after the nearest one, and that is the top of the stack.
+ways:
+  - name: Test every part
+    time: O(n³)
+    note: A few hundred steps.
+  - name: Follow the tower from each start
+    time: O(n²)
+    note: Up to about 20,000 steps.
+  - name: A stack of positions
+    time: O(n)
+    note: One pass, and it knows all lengths.
+tips:
+  - Store positions, not letters. You can always look up the letter, but not the position.
+  - The wall at `-1` removes the special case of an empty stack.
+  - Test two pairs next to each other, a nested pair and a pair of different colours.
+twists:
+  - change: Only one kind of plate
+    then: Two counters are enough, one pass from the left and one from the right. No stack is needed.
+  - change: The fewest steps to remove so that all is correct
+    then: With one colour, it is the number of positions left on the stack at the end, without the first wall.
+  - change: The number of all correct parts
+    then: Let `parts[i]` be those that end at `i`. It is one more than the number that ends just before the matching plate.
 practice:
   name: Longest Regular Bracket Sequence
   url: https://codeforces.com/problemset/problem/5/C

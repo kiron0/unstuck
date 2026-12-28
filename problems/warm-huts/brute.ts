@@ -1,7 +1,7 @@
 function solve(input: string) {
   const [[n, m], stoves, ...pipes] = input.trim().split("\n").map((line) => line.split(" ").map(Number))
   let best = Infinity
-  for (let plan = 0; plan < 1 << m; plan++) {
+  for (let plan = 0; plan < 2 ** m; plan++) {
     const group = Array.from({ length: n }, (_, hut) => hut)
     let price = 0
     pipes.forEach(([a, b, p], i) => {

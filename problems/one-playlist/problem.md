@@ -33,6 +33,40 @@ complexity:
   time: O(n × m)
   space: O(m)
   why: Each pair of positions takes one step, and only two rows are kept.
+method:
+  name: Compare two beginnings
+  spot:
+    - Two sequences, and the order has to stay
+    - Gaps are allowed
+    - Both have a few thousand items at most
+  steps:
+    - Ask for the best result of the first `i` items of one and the first `j` of the other.
+    - If the last items are equal, use both, and add the result without them.
+    - If they differ, one of them is not used. Take the better of the two smaller cases.
+    - Fill the table row by row. An empty beginning gives `0`.
+  why: >-
+    Look at a best solution for two beginnings. Either the last items are paired with each other, or at least one of them is not used. If they are equal, pairing them is never worse, because one of them could take the place of any other partner. So the rule covers all cases.
+ways:
+  - name: Try every selection
+    time: O(2ⁿ × m)
+    note: Up to about 20 songs.
+  - name: A full table
+    time: O(n × m) time and memory
+    note: Needed when you want to print the mix.
+  - name: Two rows
+    time: O(n × m) time, O(m) memory
+    note: Enough for the length.
+tips:
+  - Write the table for two words with four letters by hand. Every mistake with rows and columns shows up there.
+  - The shortest mix and the longest shared part are the same question. Both lengths together minus the shared part gives the mix.
+  - Shift the table by one row and one column for the empty beginnings. It saves all special cases.
+twists:
+  - change: How many changes turn one word into another
+    then: 'The same table with three moves: insert, delete, replace.'
+  - change: The shared part may not have gaps
+    then: A mismatch then sets the value back to `0`.
+  - change: No song appears twice in a playlist
+    then: Replace each song by its place in the other list, and look for the longest rising chain.
 practice:
   name: LCS
   url: https://atcoder.jp/contests/dp/tasks/dp_f

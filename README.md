@@ -37,6 +37,7 @@
 - **Tests in the browser.** Write TypeScript or JavaScript, run it, and see the exact input that breaks it.
 - **A bug to find.** A broken version passes the samples and still fails. Fix the one wrong line.
 - **Clean solutions.** C++, Python and TypeScript, with the time and memory they need.
+- **A method to keep.** Why it is correct, how it compares with slower ways, tips, and what to do when the task changes.
 - **A pattern quiz.** Read one sentence and the limits, then name the technique.
 
 <p align="center">

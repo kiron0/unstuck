@@ -33,6 +33,40 @@ complexity:
   time: O(k^n) at worst
   space: O(n + k)
   why: The worst case sounds terrible, but the two cuts remove almost all plans.
+method:
+  name: Search and cut
+  spot:
+    - The number of items is tiny, about 10 to 15
+    - No rule tells you the right choice
+    - You can tell early that a plan is bad
+  steps:
+    - Place the items one after another, the hard ones first.
+    - Before each step, ask whether this plan can still beat the best one. If not, turn back.
+    - Among choices that look the same, try only one.
+    - Undo each step before you try the next one.
+  why: >-
+    A cut removes only plans that are not better than a known one, or plans that are a mirror image of one you try. The total in a van never falls when you add boxes, so a plan that is too heavy stays too heavy. So at least one of the best plans is always reached.
+ways:
+  - name: Give each box to each van
+    time: O(kⁿ)
+    note: Up to about 8 boxes.
+  - name: Best result for each set of boxes and number of vans
+    time: O(3ⁿ × k)
+    note: Safe for 13 boxes, and the time never depends on luck.
+  - name: A search with cuts
+    time: hard to say
+    note: Very fast on most inputs, and easy to extend.
+tips:
+  - Sort from heavy to light. The first few decisions then settle most of the plan.
+  - Count how often your search calls itself, on a bad input. That number tells you more than any formula.
+  - Good bad inputs for this task are boxes of nearly equal weight. They give the first cut little to work with.
+twists:
+  - change: Can every van carry the same?
+    then: 'The goal is known: the total divided by `k`. A van that is filled exactly is never touched again.'
+  - change: Every van has a limit, and you want the fewest vans
+    then: Go through sets of boxes, and store the number of vans and the space left in the last one.
+  - change: Thousands of boxes
+    then: An exact answer is out of reach. Placing the heaviest box into the lightest van gives a good one.
 practice:
   name: Find Minimum Time to Finish All Jobs
   url: https://leetcode.com/problems/find-minimum-time-to-finish-all-jobs/

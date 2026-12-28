@@ -33,6 +33,40 @@ complexity:
   time: O((n + q) log n)
   space: O(n + q)
   why: Each sock makes at most three changes, and each question asks for two sums.
+method:
+  name: Sort the questions by their end
+  spot:
+    - Many questions about ranges, all known in advance
+    - Each value counts only by its last few places
+    - For a fixed right end, marks can answer every left end
+  steps:
+    - Group the questions by their right end.
+    - Move the right end from left to right. When a new item arrives, change the marks of its last few places.
+    - Answer each question with this right end as a sum of marks, with a Fenwick tree.
+    - Write each answer to the place of its question.
+  why: >-
+    Fix the right end and one colour. Its last sock has `+1`, the one before has `-1`, and all older ones have `0`. If the left end lies after the second last sock, the sum is `1`. If it lies further left, the sum is `0`. That is exactly when this colour is lonely. All colours are added together.
+ways:
+  - name: Count each part again
+    time: O(n × q)
+    note: A few thousand questions.
+  - name: Move the two ends from question to question
+    time: O(n × √q)
+    note: Sort the questions in blocks. It is easy to adapt, but slower.
+  - name: Sort by the right end
+    time: O((n + q) log n)
+    note: A few tree steps for each sock and question.
+tips:
+  - Always store the number of a question with it. You answer in another order than you print.
+  - Fenwick trees start at place `1`. At place `0`, the loop never ends.
+  - 'Draw the marks for one colour on paper: `0 0 -1 +1`. It is easier to see than to explain.'
+twists:
+  - change: How many different colours
+    then: Only the last sock of each colour gets `+1`, and all others `0`.
+  - change: Colours that appear exactly twice
+    then: 'Marks on the last three places: `+1` on the second last, `-1` on the third last.'
+  - change: Each question depends on the last answer
+    then: You cannot sort any more. Keep an old version of the tree for each right end.
 practice:
   name: Distinct Values Queries
   url: https://cses.fi/problemset/task/1734

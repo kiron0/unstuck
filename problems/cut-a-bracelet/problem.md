@@ -33,6 +33,40 @@ complexity:
   time: O(n + m)
   space: O(1)
   why: Every step changes two of the 26 counters.
+method:
+  name: Repair the window
+  spot:
+    - You compare one short pattern with every place in a long text
+    - The order inside does not matter
+    - The window has a fixed length
+  steps:
+    - Count what the pattern needs for each letter.
+    - Subtract the first window. A counter now says what is missing or too much.
+    - 'Keep one more number: how many counters are not zero.'
+    - Slide by one. One letter leaves, one enters, and only two counters change.
+  why: >-
+    A piece fits exactly when each counter is zero, because then it has the same letters equally often. Each slide updates the two counters that change and leaves the others alone. So they are always right for the current window, and so is the number of wrong ones.
+ways:
+  - name: Sort every piece
+    time: O(n × m log m)
+    note: Only for short orders.
+  - name: Count every piece again
+    time: O(n × m)
+    note: Better, but it still reads each bead `m` times.
+  - name: Slide and repair
+    time: O(n + m)
+    note: Two changes for each step.
+tips:
+  - Change a counter in one small function that also updates the number of wrong ones. Then you cannot forget it.
+  - For a ring, use the remainder `(start + m) % n`. You do not have to copy the text.
+  - Test an order as long as the ring, and an order with a single bead.
+twists:
+  - change: The order of the letters matters
+    then: Then you search for a real word. Use the prefix function or a rolling hash.
+  - change: The shortest piece that contains the order
+    then: The window has no fixed length any more. Grow it on the right, and shrink it on the left while it still has everything.
+  - change: The items are large numbers, not letters
+    then: Replace the 26 counters with a map. The rest stays the same.
 practice:
   name: Find All Anagrams in a String
   url: https://leetcode.com/problems/find-all-anagrams-in-a-string/description/

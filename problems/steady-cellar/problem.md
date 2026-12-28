@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: Every hour enters each queue once and leaves it at most once.
+method:
+  name: A queue of candidates
+  spot:
+    - A window slides to the right
+    - You need its largest or smallest value at all times
+    - Old values leave in the order in which they came
+  steps:
+    - Before you add a value, remove all weaker ones at the back. They are older and can never win again.
+    - Add the new position at the back.
+    - When the window moves, drop the front if it has left the window.
+    - The front is the best value of the window.
+  why: >-
+    If one value is older and weaker than another, it leaves first and never wins while the other is there. So removing it is safe. What stays is sorted, so the best is at the front. The longest stretch is found because its gap can only grow with more hours: once a start is too early for one end, it is too early for all later ends.
+ways:
+  - name: Every start with a running maximum
+    time: O(n²)
+    note: Up to about 20,000 hours.
+  - name: Two heaps, or a sorted set
+    time: O(n log n)
+    note: Easy with a library. Old values are thrown away late.
+  - name: Two queues
+    time: O(n)
+    note: Each hour enters and leaves each queue at most once.
+tips:
+  - Store positions, not values. Only a position tells you whether it has left the window.
+  - Use an array and two numbers for front and back. Removing the first item of an array can be slow.
+  - Test rising values, falling values and equal values. Each one empties a different end.
+twists:
+  - change: The largest value in each window of length `m`
+    then: One queue, and drop the front when it is `m` places old.
+  - change: The best total with steps of at most `m`
+    then: Put the best totals into the queue in place of the values.
+  - change: The shortest stretch with a sum of at least `s`, with negative values
+    then: Use a queue of running totals, and take from the front as soon as the sum is large enough.
 practice:
   name: Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit
   url: https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/

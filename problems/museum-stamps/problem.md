@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: Every museum enters the heap once and leaves it at most once.
+method:
+  name: Take everything, regret the worst
+  spot:
+    - You want as many items as possible
+    - A budget must hold at every moment, not only at the end
+    - All items count the same
+  steps:
+    - Take each item as it comes.
+    - Put its cost into a heap with the most expensive one on top.
+    - If the budget breaks, give back the most expensive item so far.
+    - The size of the heap is the answer.
+  why: >-
+    After each museum, the heap holds the most stamps possible so far, and among such plans the one with the most money left. A new museum can raise the number by one. If the money does not allow it, one visit has to go, and dropping the most expensive one leaves the most money. More money never hurts later.
+ways:
+  - name: Try every selection
+    time: O(2ⁿ)
+    note: Up to about 20 museums.
+  - name: Most money for each number of stamps
+    time: O(n²)
+    note: Up to about 10,000 museums. Easy to trust.
+  - name: Take and regret
+    time: O(n log n)
+    note: One heap, one pass.
+tips:
+  - To give back a visit, subtract its change. For a fee of `-5`, the money goes up by 5.
+  - Dropping an earlier fee can only raise the money at all later doors. So no old moment breaks.
+  - If your language has no heap, write `push` and `pop` once, test them well, and reuse them.
+twists:
+  - change: Tasks with a length and a deadline
+    then: Sort by the deadline, take each task, and drop the longest one when you are late.
+  - change: Stamps have different values
+    then: The simple regret is no longer right. Use a table over the values or the money.
+  - change: You may visit the museums in any order
+    then: Take all the vouchers first, then the cheapest fees while the money lasts.
 practice:
   name: Potions (Hard Version)
   url: https://codeforces.com/problemset/problem/1526/C2

@@ -33,6 +33,40 @@ complexity:
   time: O(R × C)
   space: O(R × C)
   why: Each block is expanded once and looks at four neighbours.
+method:
+  name: Free steps first
+  spot:
+    - You want the cheapest way
+    - Each step costs either `0` or `1`
+    - The map is too large for a slow search
+  steps:
+    - 'Keep two lists: places with the current price, and places that cost one more.'
+    - Take a place from the first list. Skip it if it is done.
+    - Put free neighbours into the first list and the others into the second.
+    - When the first list is empty, raise the price by one and swap the lists.
+  why: >-
+    Everything in the first list costs the same, and nothing cheaper is left. So a place is final the first time you take it. A free step stays at this price, and any other step leads to the next one. No place can turn out cheaper later.
+ways:
+  - name: Try every way
+    time: exponential
+    note: Only for a tiny map.
+  - name: Dijkstra with a heap
+    time: O(R × C × log(R × C))
+    note: Correct for all prices, and fast enough here too.
+  - name: Two lists
+    time: O(R × C)
+    note: Shorter and faster when prices are `0` and `1`.
+tips:
+  - Mark a place as done when you take it out, not when you put it in. It can be put in again at a lower price.
+  - A single list with two open ends works as well. Free steps go to the front, the others to the back.
+  - Give the map a border of walls, or check the row and the column. Checking only the number of the block lets you slip into the next row.
+twists:
+  - change: All steps cost the same
+    then: One plain list is enough. This is the usual search in rings.
+  - change: Prices from `0` to `9`
+    then: Keep ten lists in a circle, one for each price that is close.
+  - change: You have only `p` pumps and want the shortest way
+    then: The number of pumps used becomes part of the place.
 practice:
   name: Labyrinth
   url: https://codeforces.com/problemset/problem/1063/B
