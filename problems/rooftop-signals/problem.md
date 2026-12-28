@@ -33,6 +33,37 @@ complexity:
   time: O(n)
   space: O(n)
   why: Every roof is pushed at most once and popped at most once.
+method:
+  name: Forget what is hidden
+  spot:
+    - You compare each item with the next larger one
+    - A new item makes older ones useless for good
+    - You count what can see each other
+  steps:
+    - Go from left to right with a stack of items that can still be seen.
+    - Take off every item that is lower than the new one, and handle it.
+    - What is on top now is the nearest one that is not lower. Handle it too.
+    - Decide what happens to equal items, then put the new one on the stack.
+  why: >-
+    The stack holds exactly the roofs that a roof further right could still connect to. Everything else has something at least as tall between it and the future. When a new roof comes, it connects to each lower one on the stack, since only lower roofs lie between them, and to the first one that is not lower. That one blocks the rest.
+ways:
+  - name: Test every pair
+    time: O(n²)
+    note: Up to about 20,000 roofs.
+  - name: A stack
+    time: O(n)
+    note: Every roof goes on and off at most once.
+tips:
+  - Write one sentence about the stack, such as "heights fall from bottom to top, no two are equal". Check it after each step.
+  - Test equal heights first. Most wrong solutions pass everything else.
+  - One `while` in a loop does not mean `n²`. Count how often an item can leave the stack.
+twists:
+  - change: The next taller roof for each roof
+    then: It is the roof that takes it off the stack. Store positions, not heights.
+  - change: Equal roofs do not block each other
+    then: Keep one entry for each height on the stack, with a counter.
+  - change: The roofs form a circle
+    then: Go around twice, or start at the tallest roof.
 practice:
   name: Maximum Xor Secondary
   url: https://codeforces.com/problemset/problem/280/B

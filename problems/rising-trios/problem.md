@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: One sort for the ranks, then a few tree operations per runner.
+method:
+  name: Longer chains from shorter ones
+  spot:
+    - You count chains of a fixed small length
+    - Each item must beat the one before in position and value
+    - You add up over all smaller values so far
+  steps:
+    - Replace the values by their ranks.
+    - Keep one Fenwick tree for each chain length. At rank `r`, it holds the number of chains that end with this value.
+    - For each new item, from long to short, ask for the sum below its rank. That is the number of longer chains it ends.
+    - Add the new numbers to the trees.
+  why: >-
+    A trio that ends at a runner is a rising pair followed by this runner. The pair must end earlier and with a lower speed. The tree holds exactly the pairs that ended earlier, and the sum stops below the own rank. So each trio is counted once, at its last runner.
+ways:
+  - name: Three loops
+    time: O(n³)
+    note: A few hundred runners.
+  - name: For each runner, scan everyone before
+    time: O(n²)
+    note: Up to about 10,000 runners.
+  - name: Fenwick trees over the ranks
+    time: O(n log n)
+    note: A few steps for each runner.
+tips:
+  - Equal values are the usual trap. "Strictly" means that the sum ends at `rank - 1`.
+  - 'With only three in a chain you can also fix the middle one: slower ones before it, times faster ones after it.'
+  - The answer can reach about `n³ / 6`. Here it is above a thousand trillion, which is still exact in JavaScript.
+twists:
+  - change: Chains of length `k`
+    then: Use `k - 1` trees, or one table for each length.
+  - change: Pairs in the wrong order
+    then: One tree is enough. For each item, count the larger ones before it. These pairs are called inversions.
+  - change: The longest chain, not the number
+    then: Store the maximum in place of the sum, or keep a list of best ends.
 practice:
   name: Enemy is weak
   url: https://codeforces.com/problemset/problem/61/E

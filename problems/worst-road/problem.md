@@ -33,6 +33,40 @@ complexity:
   time: O(n + m)
   space: O(n + m)
   why: Every town is visited once, and every road is seen once from each end.
+method:
+  name: The lowest way back
+  spot:
+    - You ask which single connection holds a network together
+    - Connections work in both directions
+    - Trying each one is too slow
+  steps:
+    - Go through the map with one deep search, and number the places in the order of the visit.
+    - For each place, find the lowest number that it or anything behind it can get back to with one unused road.
+    - When you go back over a road, compare. If nothing behind it gets to the upper place or higher, the road is a bridge.
+    - Use the number of places behind the road to compute what it separates.
+  why: >-
+    Every road outside the search leads to a place above on the current path. So the part behind a road has a second way out exactly when one of its roads leads to the upper end or higher. If there is one, the road can close without harm. If there is none, it is the only link.
+ways:
+  - name: Close each road, then search
+    time: O(m × (n + m))
+    note: A few thousand roads.
+  - name: One deep search with low numbers
+    time: O(n + m)
+    note: All bridges at once.
+  - name: Give random numbers to the extra roads
+    time: O(n + m)
+    note: A road with XOR `0` is a bridge, with a tiny risk of error.
+tips:
+  - Pass on the number of the road, not the place you came from. Two roads between the same towns are then no problem.
+  - Write "back > number" for roads and "back ≥ number" for places. The difference matters.
+  - Test a ring, a chain, and two rings joined by one road.
+twists:
+  - change: Which town must not fail?
+    then: 'Compare with `≥`. The start needs its own rule: it is critical when it has two or more branches.'
+  - change: Give every road a direction so that all towns stay connected
+    then: Possible exactly when there is no bridge.
+  - change: Roads are only added
+    then: Start with single towns, and merge the towns on a ring with union-find.
 practice:
   name: Bertown roads
   url: https://codeforces.com/problemset/problem/118/E

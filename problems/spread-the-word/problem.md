@@ -33,6 +33,40 @@ complexity:
   time: O(n + m)
   space: O(n + m)
   why: Every person and every arrow is handled once in the search and once afterwards.
+method:
+  name: Shrink every circle to a point
+  spot:
+    - Arrows go in one direction
+    - Everyone in a circle is equal for the question
+    - You need a starting set, or an order
+  steps:
+    - Find the groups in which everyone reaches everyone.
+    - Give each person the number of their group.
+    - Go through all arrows and keep only those between different groups.
+    - Solve the question on the groups. There are no circles any more.
+  why: >-
+    Nobody outside tells a group without incoming arrows, so you must inform someone there, and the cheapest is enough. Every other group can be followed back along the arrows. There are no circles, so this ends at a group without incoming arrows, and from there the news arrives. So these calls are needed, and they are enough.
+ways:
+  - name: Try every set of people
+    time: O(2ⁿ × m)
+    note: Up to about 15 people.
+  - name: A search from each person
+    time: O(n × (n + m))
+    note: A few thousand people.
+  - name: Find the groups with one or two deep searches
+    time: O(n + m)
+    note: Any size that fits into memory.
+tips:
+  - 'Two searches are easier to remember: note the order in which people finish, then search the reversed arrows in the opposite order.'
+  - A group of one person is a group too.
+  - Long chains break recursion at about 10,000 steps in many languages. Keep the path in your own list.
+twists:
+  - change: The fewest arrows to add so that everyone reaches everyone
+    then: Count the groups without incoming and those without outgoing arrows. The larger number is the answer, if there is more than one group.
+  - change: The most coins you can collect on a walk
+    then: Add up the coins of each group, then find the best way through the groups in order.
+  - change: Friendships work in both directions
+    then: Then groups are simply connected parts, and union-find is enough.
 practice:
   name: Checkposts
   url: https://codeforces.com/problemset/problem/427/C

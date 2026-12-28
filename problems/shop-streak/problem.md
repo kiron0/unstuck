@@ -33,6 +33,40 @@ complexity:
   time: O((n + q) log n)
   space: O(n)
   why: A change repairs one point on each level of the tree.
+method:
+  name: What two halves must tell
+  spot:
+    - Values change, and you need a fresh answer after each change
+    - The answer for a whole comes from its two halves
+    - One number for each half is not enough
+  steps:
+    - Ask what the halves have to know so that you can build the whole. Add facts until every one of them can be computed.
+    - 'Write one function that combines two halves. Mind the order: left, then right.'
+    - Build the tree from the bottom.
+    - After a change, repair the way from the leaf to the top. The answer is at the top.
+  why: >-
+    The best streak lies in the left half, in the right half, or it crosses the middle. A crossing one is an ending of the left half and a beginning of the right half, and both can be chosen on their own. The same three cases hold for beginnings and endings. So four facts are enough on every level.
+ways:
+  - name: One pass after each change
+    time: O(n × q)
+    note: Up to about 10,000 of each.
+  - name: Blocks of about `√n` days
+    time: O(q × √n)
+    note: The same four facts, with simpler code.
+  - name: A tree
+    time: O((n + q) log n)
+    note: About 16 steps for each change.
+tips:
+  - 'Fill up to a power of two with neutral parts: sum `0`, and minus infinity for the rest.'
+  - Test only negative days. If the answer is `0`, an empty streak has slipped in.
+  - Try the combine function on three days in both groupings. The results must be equal.
+twists:
+  - change: The best streak inside a range
+    then: Combine the parts of the range from left to right. The function stays the same.
+  - change: The longest run of equal days
+    then: Keep the first and last value, and the longest run at the start, at the end and overall.
+  - change: Nothing changes
+    then: 'Then one pass is enough: the best streak that ends today is today, or today plus the one that ended yesterday.'
 practice:
   name: Subarray Sum Queries
   url: https://cses.fi/problemset/task/1190

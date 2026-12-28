@@ -33,10 +33,42 @@ complexity:
   time: O(n + T)
   space: O(T)
   why: Two updates per guest and one sweep over the day.
+method:
+  name: Store the changes
+  spot:
+    - Many ranges are added
+    - All of them are known before the first question
+    - You want the value at each place, or the highest one
+  steps:
+    - Make a list with one place more than you need, all `0`.
+    - For a range from `l` to `r`, add `1` at `l` and subtract `1` at `r + 1`.
+    - Go through the list once and add up. The running total is the value at each place.
+  why: >-
+    The running total at `t` contains every start up to `t`, and every end before `t`. So a guest counts exactly from `l` to `r`. Adding is allowed in any order, so all guests can be entered at once.
+ways:
+  - name: Fill in every minute
+    time: O(n × T)
+    note: Only for short visits.
+  - name: Sort arrivals and departures
+    time: O(n log n)
+    note: Independent of the length of the day.
+  - name: Store the changes
+    time: O(n + T)
+    note: Best when the places fit into a list.
+tips:
+  - Say clearly whether the end belongs to the range. That decides between `r` and `r + 1`.
+  - Replace the best only when the new value is larger. Then the earliest place wins by itself.
+  - Test a visit of one minute, and a visit that lasts all day.
+twists:
+  - change: Times go up to a billion
+    then: Sort the events. At the same minute, let arrivals go first when the end still counts.
+  - change: Questions come between the visits
+    then: Use a Fenwick tree over the changes.
+  - change: Rectangles on a grid
+    then: The same trick at four corners. Then add up along the rows and along the columns.
 practice:
-  name: Three Parts of the Array
-  url: https://codeforces.com/problemset/problem/1006/C
-  rating: 1200
+  name: Restaurant Customers
+  url: https://cses.fi/problemset/task/1619
 bug:
   hints:
     - Try one guest who stays for a single minute.

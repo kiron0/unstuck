@@ -33,6 +33,40 @@ complexity:
   time: O(n³)
   space: O(n²)
   why: About 2n² stretches, each with up to n cuts.
+method:
+  name: Think of the last step
+  spot:
+    - Neighbours are merged or removed one after another
+    - The order changes the cost
+    - '`n` is at most a few hundred'
+  steps:
+    - Look at the last step. It splits the stretch into two parts that have nothing to do with each other.
+    - Let `best` be the cost for each stretch, and try each place for the last cut.
+    - Go from short stretches to long ones, so that the parts are ready.
+    - For a ring, write the list twice and take the best stretch of the full length.
+  why: >-
+    The two piles of the last push come from two neighbouring stretches. The pushes in one of them never change the cost in the other. So for a fixed cut, both should be as cheap as possible, and trying each cut covers all plans. In a ring, `n - 1` pushes leave one gap that is never closed, and the doubled list tries every gap.
+ways:
+  - name: Try every order
+    time: exponential
+    note: Up to about 8 piles.
+  - name: The two smallest neighbours first
+    time: O(n²)
+    note: Sounds good, and is wrong.
+  - name: Every stretch, every cut
+    time: O(n³)
+    note: About 5 million steps for 200 piles.
+tips:
+  - The outer loop runs over the length. If it runs over the start, some parts are not ready yet.
+  - Use running totals, so that the size of a stretch takes one step.
+  - Test a single pile, two piles, and a list where the first and the last pile are the smallest.
+twists:
+  - change: Any two piles may be pushed together, not only neighbours
+    then: Then the two smallest first is right. A heap does it.
+  - change: Balloons that burst
+    then: Ask which one bursts last in a stretch. Its neighbours are then known.
+  - change: Thousands of piles in a row
+    then: The best cut moves only to the right as the stretch does. Use this to try fewer cuts.
 practice:
   name: Slimes
   url: https://atcoder.jp/contests/dp/tasks/dp_n

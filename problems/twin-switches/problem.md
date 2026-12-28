@@ -33,6 +33,40 @@ complexity:
   time: O(n × 20)
   space: O(n × 20)
   why: Each panel is added, searched for and removed once, with one step per bit.
+method:
+  name: Choose bit by bit
+  spot:
+    - You want the largest or smallest XOR
+    - One high bit is worth more than all lower ones
+    - Many numbers share their first bits
+  steps:
+    - Store the numbers in a tree with one level for each bit, highest first.
+    - Keep on each branch how many numbers use it.
+    - For a number, walk down and take the opposite bit when that branch is not empty.
+    - When a number leaves the window, lower the counters along its way.
+  why: >-
+    A `1` at one bit is worth more than ones at all lower bits together. So a partner that gives the `1` at the highest open bit is always better, and the choice never has to be undone. The counters show exactly the panels in reach, so each step stays on a panel that is allowed.
+ways:
+  - name: Compare all pairs in reach
+    time: O(n × k)
+    note: Up to about 20,000 panels.
+  - name: Build the answer bit by bit with a set of beginnings
+    time: O(n × 20)
+    note: Short code, but it does not know the window.
+  - name: A tree with counters
+    time: O(n × 20)
+    note: Numbers can come and go.
+tips:
+  - Always use the same number of bits, with leading zeros. Otherwise numbers of different length do not line up.
+  - 'Two arrays are faster than objects: the next branch for each bit, and the counter.'
+  - Ask only when at least one other number is in the tree.
+twists:
+  - change: The largest XOR of a whole stretch
+    then: The XOR of a stretch is the XOR of two running totals. Put those into the tree.
+  - change: How many pairs have an XOR below `x`
+    then: Walk along the bits of `x`, and add the counter of a branch that is surely smaller.
+  - change: The largest XOR of any number of panels
+    then: A tree does not help there. Reduce the numbers bit by bit, as when you solve equations.
 practice:
   name: Maximum XOR of Two Numbers in an Array
   url: https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/description/

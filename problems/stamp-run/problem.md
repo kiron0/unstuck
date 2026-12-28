@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: Every stamp is counted at most twice, once in its own run and once behind a gap.
+method:
+  name: Start only at the beginning
+  spot:
+    - The order of the input does not matter
+    - You ask whether a value is there
+    - Values are too large for a table
+  steps:
+    - Put all values into a set.
+    - Skip each value whose lower neighbour is there. It is not the start of a run.
+    - From each start, count up while the next value is there.
+    - Keep the best length.
+  why: >-
+    Each run has exactly one start, so no run is missed. And each value is reached only from the start of its own run, and here once more from the run just before, over the gap. So the inner loops make at most about `2n` steps together, even though they look like a loop in a loop.
+ways:
+  - name: Search the pile for each next number
+    time: O(n²) or more
+    note: A few thousand stamps.
+  - name: Sort, then go through the neighbours
+    time: O(n log n)
+    note: Good and simple. Take care with equal numbers.
+  - name: A set and the starts
+    time: O(n)
+    note: No sorting.
+tips:
+  - Loop over the set, not over the list. Otherwise many equal values start the same run again and again.
+  - 'After sorting you can also use two ends: find the longest stretch with at most one number missing. The bought stamp then fills the gap or goes to the end.'
+  - The bought stamp always adds at least one. So the answer is never below `2`.
+twists:
+  - change: You can buy `k` stamps
+    then: Sort without doubles, and use two ends. A stretch fits when at most `k` numbers are missing in it, and all `k` stamps count in the end.
+  - change: Stamps arrive one by one, and you want the longest run each time
+    then: Join neighbours with union-find, and keep the size of each group.
+  - change: Print the run itself
+    then: Store the start of the best one.
 practice:
   name: Longest Consecutive Sequence
   url: https://leetcode.com/problems/longest-consecutive-sequence/

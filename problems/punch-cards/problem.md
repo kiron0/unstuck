@@ -33,6 +33,37 @@ complexity:
   time: O(30 × n)
   space: O(1)
   why: One pass over all cards for each place.
+method:
+  name: Swap the two sums
+  spot:
+    - You add something over all pairs
+    - The value of a pair is a sum of small independent parts
+    - There are few parts and many items
+  steps:
+    - Take one part at a time, here one bit.
+    - Count how many items have it, and how many do not.
+    - Work out with one multiplication how much all pairs add for this part.
+    - Add up the parts.
+  why: >-
+    The total is a sum over pairs and places, and the order of adding does not matter. For one place, a pair adds `1` exactly when one card has a hole there and the other has none. There are `holes × (n - holes)` such pairs, and each pair is meant once.
+ways:
+  - name: Compare every pair
+    time: O(n²)
+    note: Up to about 10,000 cards.
+  - name: Count for each place
+    time: O(30 × n)
+    note: Six million steps.
+tips:
+  - Whenever you see "over all pairs", ask what a single bit, digit or value adds.
+  - Shift the card and take the last bit. This is safer than a mask with bit 31, which is negative in JavaScript.
+  - Check the answer for two cards by hand. Then check three equal cards, which must give `0`.
+twists:
+  - change: The sum of `a XOR b` over all pairs
+    then: Multiply the count for each place by the value of that bit.
+  - change: The sum of `a AND b`
+    then: 'Pairs where both have the bit: `c × (c - 1) / 2` for each place.'
+  - change: The sum of distances on a line
+    then: The same swap. Count for each gap how many items are on its left and right.
 practice:
   name: Xor Sum 4
   url: https://atcoder.jp/contests/abc147/tasks/abc147_d
