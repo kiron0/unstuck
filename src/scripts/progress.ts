@@ -1,3 +1,5 @@
+import { mount } from "@/scripts/mount.ts"
+
 export type Mode = "solved" | "fixed"
 
 type Progress = Record<string, Partial<Record<Mode, true>>>
@@ -20,10 +22,8 @@ export function saveProgress(slug: string, mode: Mode) {
   } catch {}
 }
 
-export function markRows() {
-  const progress = readProgress()
-  for (const row of document.querySelectorAll<HTMLElement>("[data-problem]")) {
-    row.toggleAttribute("data-solved", Boolean(progress[row.dataset.problem!]?.solved))
-    row.toggleAttribute("data-fixed", Boolean(progress[row.dataset.problem!]?.fixed))
-  }
-}
+mount("[data-problem]", (row) => {
+  const mine = readProgress()[row.dataset.problem!]
+  row.toggleAttribute("data-solved", Boolean(mine?.solved))
+  row.toggleAttribute("data-fixed", Boolean(mine?.fixed))
+})

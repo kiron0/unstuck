@@ -65,5 +65,6 @@ export function createEditor(parent: HTMLElement, onRun: () => void, onChange: (
   return {
     read: () => view.state.doc.toString(),
     load: (code: string) => view.setState(make(code)),
+    destroy: () => view.destroy(),
   }
 }
