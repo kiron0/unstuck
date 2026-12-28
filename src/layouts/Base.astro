@@ -1,0 +1,126 @@
+---
+import "@/styles/global.css"
+import Icon from "@/components/Icon.astro"
+import Logo from "@/components/Logo.astro"
+import Search from "@/components/Search.astro"
+import { href, site } from "@/lib/site.ts"
+
+interface Props {
+  title?: string
+  description?: string
+  current?: "problems" | "topics" | "quiz"
+}
+
+const { title, description = site.description, current } = Astro.props
+const heading = title ? `${title} · ${site.name}` : site.title
+const links = [
+  { id: "problems", name: "Problems" },
+  { id: "topics", name: "Topics" },
+  { id: "quiz", name: "Quiz" },
+]
+const image = new URL(href("og.png"), Astro.site)
+---
+
+<!doctype html>
+<html lang="en" data-base={href()}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{heading}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />
+    <link rel="apple-touch-icon" href={href("apple-touch-icon.png")} />
+    <link rel="manifest" href={href("manifest.webmanifest")} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A row of coloured lanterns at night, with the shortest stretch that shows all three colours marked" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f3f5fd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15171d" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      ;(() => {
+        let theme
+        try {
+          theme = localStorage.getItem("theme")
+        } catch {}
+        const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+        document.documentElement.classList.toggle("dark", dark)
+      })()
+    </script>
+  </head>
+  <body class="flex flex-col">
+    <a
+      href="#main"
+      class="button absolute top-2 left-2 z-50 -translate-y-20 focus:translate-y-0"
+    >
+      Skip to content
+    </a>
+    <header class="sticky top-0 z-40 border-b border-transparent transition-colors" data-header>
+      <div class="shell flex h-16 items-center gap-1 sm:gap-2">
+        <a href={href()} class="mr-auto flex items-center gap-2.5 text-lg font-semibold tracking-tight sm:mr-6">
+          <Logo />
+          <span class="max-[27rem]:sr-only">{site.name}</span>
+        </a>
+        <nav aria-label="Main" class="flex sm:mr-auto">
+          {
+            links.map(({ id, name }) => (
+              <a
+                href={href(`${id}/`)}
+                aria-current={current === id ? "page" : undefined}
+                class="rounded-lg px-2 py-2 text-[0.9375rem] text-soft transition-colors hover:text-ink aria-[current=page]:text-ink sm:px-3"
+              >
+                {name}
+              </a>
+            ))
+          }
+        </nav>
+        <button
+          type="button"
+          class="flex size-10 items-center justify-center gap-2 rounded-lg text-soft hover:text-ink md:w-auto md:border md:bg-card md:px-3"
+          data-search-open
+          aria-label="Search problems"
+        >
+          <Icon name="search" />
+          <span class="hidden text-sm md:inline">Search</span>
+          <kbd class="hidden rounded border bg-sunken px-1.5 font-mono text-xs md:inline"><span data-mod>Ctrl</span> K</kbd>
+        </button>
+        <button type="button" class="grid size-10 place-items-center rounded-lg text-soft hover:text-ink" data-theme-toggle aria-label="Switch theme">
+          <Icon name="moon" class="dark:hidden" />
+          <Icon name="sun" class="hidden dark:block" />
+        </button>
+        <a href={site.repo} class="hidden size-10 place-items-center rounded-lg text-soft hover:text-ink sm:grid" aria-label="Source on GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.53.1.72-.23.72-.5v-1.96c-2.92.64-3.54-1.24-3.54-1.24-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.05.08 1.6 1.08 1.6 1.08.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.19 0-1.15.4-2.08 1.08-2.82-.1-.26-.47-1.33.1-2.78 0 0 .88-.28 2.89 1.08a10 10 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.45.22 2.52.11 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.95v2.89c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <footer class="mt-24 border-t">
+      <div class="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-sm text-soft">
+        <p>
+          Built by <a class="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href={site.authorUrl}>{site.author}</a>. MIT
+          License.
+        </p>
+        <p>
+          <a class="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href={`${site.repo}#add-a-problem`}>Add a problem</a> on GitHub.
+        </p>
+      </div>
+    </footer>
+    <Search />
+    <script>
+      import "@/scripts/page.ts"
+    </script>
+  </body>
+</html>

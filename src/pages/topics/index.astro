@@ -1,0 +1,43 @@
+---
+import { groups, topics } from "@/data/topics.ts"
+import Base from "@/layouts/Base.astro"
+import { getProblems } from "@/lib/problems.ts"
+import { href } from "@/lib/site.ts"
+
+const problems = await getProblems()
+---
+
+<Base title="Topics" description="Fourteen DSA techniques, what each one does, and the signs that give it away in a problem." current="topics">
+  <div class="shell pt-12">
+    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">Topics</h1>
+    <p class="mt-4 max-w-[38rem] leading-relaxed text-soft">What each technique does, from the first ones you need to the ones that win hard rounds.</p>
+    {
+      groups.map((group) => (
+        <section class="mt-14 grid gap-x-10 gap-y-4 lg:grid-cols-[12rem_1fr]">
+          <h2 class="text-xl font-medium">{group}</h2>
+          <ul>
+            {topics
+              .filter((topic) => topic.group === group)
+              .map((topic) => (
+                <li class="border-t last:border-b">
+                  <a
+                    href={href(`topics/${topic.slug}/`)}
+                    class="-mx-3 grid gap-x-8 gap-y-1 rounded-lg px-3 py-4 transition-colors hover:bg-brand-wash/60 sm:grid-cols-[12rem_1fr_auto]"
+                  >
+                    <span class="font-medium">{topic.name}</span>
+                    <span class="leading-relaxed text-soft">{topic.about}</span>
+                    <span class="text-sm text-soft">
+                      {(() => {
+                        const count = problems.filter((problem) => problem.data.topic === topic.slug).length
+                        return `${count} ${count === 1 ? "problem" : "problems"}`
+                      })()}
+                    </span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>

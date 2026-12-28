@@ -1,0 +1,28 @@
+---
+import Icon from "@/components/Icon.astro"
+---
+
+<dialog
+  class="m-auto mt-[12vh] w-[min(38rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border bg-card text-ink shadow-2xl backdrop:bg-black/40"
+  aria-label="Search problems"
+  data-search
+>
+  <div class="flex items-center gap-3 border-b px-4">
+    <Icon name="search" class="shrink-0 text-soft" />
+    <input
+      type="search"
+      class="h-14 w-full bg-transparent text-base outline-none placeholder:text-soft"
+      placeholder="Search problems and topics"
+      aria-label="Search problems and topics"
+      aria-controls="search-results"
+      autocomplete="off"
+      spellcheck="false"
+    />
+  </div>
+  <ul id="search-results" class="max-h-[50vh] overflow-y-auto p-2"></ul>
+  <p class="px-5 pt-1 pb-5 text-sm text-soft" data-search-empty hidden>Nothing matches. Try a topic such as graphs, or a word from the story.</p>
+</dialog>
+
+<script>
+  import "@/scripts/search.ts"
+</script>

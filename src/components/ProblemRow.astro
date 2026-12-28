@@ -1,0 +1,37 @@
+---
+import Icon from "@/components/Icon.astro"
+import Level from "@/components/Level.astro"
+import { topicOf, type Problem } from "@/lib/problems.ts"
+import { href } from "@/lib/site.ts"
+
+interface Props {
+  problem: Problem
+  topic?: boolean
+}
+
+const { problem, topic = true } = Astro.props
+const { data, id } = problem
+---
+
+<li
+  class="group/row border-t last:border-b"
+  data-problem={id}
+  data-level={data.level}
+  data-topic={data.topic}
+  data-text={`${data.title} ${data.summary}`.toLowerCase()}
+>
+  <a
+    href={href(`problems/${id}/`)}
+    class="-mx-3 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 rounded-lg px-3 py-4 transition-colors hover:bg-brand-wash/60 md:grid-cols-[minmax(0,1fr)_10rem_5.5rem]"
+  >
+    <span class="col-span-2 min-w-0 md:col-span-1">
+      <span class="flex items-center gap-2 font-medium">
+        {data.title}
+        <span class="hidden text-pass group-data-solved/row:inline" title="Solved"><Icon name="check" size={16} /></span>
+      </span>
+      <span class="mt-0.5 block text-[0.9375rem] leading-snug text-soft">{data.summary}</span>
+    </span>
+    {topic ? <span class="text-sm text-soft" data-topic-name>{topicOf(problem).name}</span> : <span />}
+    <Level level={data.level} />
+  </a>
+</li>

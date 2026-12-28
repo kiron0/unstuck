@@ -1,0 +1,61 @@
+---
+import { topicBySlug } from "@/data/topics.ts"
+import Base from "@/layouts/Base.astro"
+import { getProblems, limitsOf, topicOf } from "@/lib/problems.ts"
+import { href, inline } from "@/lib/site.ts"
+
+const problems = await getProblems()
+const rounds = problems.map((problem) => ({
+  title: problem.data.title,
+  path: href(`problems/${problem.id}/`),
+  summary: problem.data.summary,
+  limits: limitsOf(problem).map(inline),
+  answer: topicOf(problem).name,
+  options: [problem.data.topic, ...problem.data.quiz.options].map((slug) => topicBySlug.get(slug)!.name),
+  tell: inline(problem.data.quiz.tell),
+}))
+---
+
+<Base
+  title="Pattern quiz"
+  description="Read one sentence and the limits, then name the technique. A short quiz that trains the first ten seconds of every problem."
+  current="quiz"
+>
+  <div class="shell max-w-[46rem]! pt-12">
+    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">Name the technique</h1>
+    <p class="mt-4 max-w-[36rem] leading-relaxed text-soft">
+      You get one sentence and the limits. Strong coders often know the technique within ten seconds. How long do you need?
+    </p>
+
+    <section class="panel mt-10 overflow-hidden" data-quiz={JSON.stringify(rounds)} aria-live="polite">
+      <div class="h-1 bg-sunken"><div class="h-full bg-brand transition-[width] duration-300 ease-out" style="width:0" data-bar></div></div>
+      <div class="p-5 sm:p-8" data-round>
+        <p class="flex justify-between text-sm text-soft"><span data-count></span><span data-score></span></p>
+        <h2 class="mt-5 text-2xl leading-snug font-medium tracking-tight text-balance" data-question></h2>
+        <ul class="text mt-4 flex flex-wrap gap-2 text-sm" data-limits></ul>
+        <div class="mt-7 grid gap-2.5 sm:grid-cols-2" data-options></div>
+        <div class="mt-6 min-h-36" data-result hidden>
+          <p class="text leading-relaxed"><strong class="font-semibold" data-verdict></strong> <span data-tell></span></p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button type="button" class="button button-brand" data-next>Next one</button>
+            <a class="button" data-link>Open this problem</a>
+          </div>
+        </div>
+      </div>
+      <div class="p-5 sm:p-8" data-end hidden>
+        <h2 class="text-2xl font-medium tracking-tight" data-total></h2>
+        <p class="mt-2 text-soft" data-pace></p>
+        <div data-missed hidden>
+          <h3 class="mt-7 font-medium">Worth another look</h3>
+          <ul class="mt-2" data-missed-list></ul>
+        </div>
+        <button type="button" class="button button-brand mt-8" data-again>Play again</button>
+      </div>
+    </section>
+    <noscript><p class="mt-4 text-soft">The quiz needs JavaScript.</p></noscript>
+  </div>
+</Base>
+
+<script>
+  import "@/scripts/quiz.ts"
+</script>

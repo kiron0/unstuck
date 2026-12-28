@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from "astro"
+import ProblemRow from "@/components/ProblemRow.astro"
+import { topics, type Topic } from "@/data/topics.ts"
+import Base from "@/layouts/Base.astro"
+import { getProblems } from "@/lib/problems.ts"
+import { href } from "@/lib/site.ts"
+
+export const getStaticPaths = (() => topics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }))) satisfies GetStaticPaths
+
+interface Props {
+  topic: Topic
+}
+
+const { topic } = Astro.props
+const problems = (await getProblems()).filter((problem) => problem.data.topic === topic.slug)
+---
+
+<Base title={topic.name} description={topic.about} current="topics">
+  <div class="shell pt-12">
+    <p class="text-sm"><a href={href("topics/")} class="text-soft hover:text-ink">Topics</a> <span class="text-soft">/ {topic.group}</span></p>
+    <h1 class="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">{topic.name}</h1>
+    <p class="mt-4 max-w-[38rem] text-lg leading-relaxed text-soft">{topic.about}</p>
+
+    <section class="mt-12">
+      <h2 class="text-xl font-medium">What gives it away</h2>
+      <ul class="mt-4 grid gap-3 md:grid-cols-3">
+        {topic.signs.map((sign) => <li class="rounded-xl bg-hint px-5 py-4 leading-relaxed text-hint-ink">{sign}</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-14">
+      <h2 class="text-xl font-medium">Practise it</h2>
+      <ul class="mt-4">
+        {problems.map((problem) => <ProblemRow problem={problem} topic={false} />)}
+      </ul>
+      {problems.length === 0 && <p class="mt-2 text-soft">No problem for this topic yet.</p>}
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { markRows } from "@/scripts/progress.ts"
+  markRows()
+</script>

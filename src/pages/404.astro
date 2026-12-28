@@ -1,0 +1,12 @@
+---
+import Base from "@/layouts/Base.astro"
+import { href } from "@/lib/site.ts"
+---
+
+<Base title="Page not found">
+  <div class="shell py-28">
+    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">This page does not exist</h1>
+    <p class="mt-4 max-w-[34rem] leading-relaxed text-soft">The link may be old, or it has a typo. All problems are still in the list.</p>
+    <a href={href("problems/")} class="button button-brand mt-8">Go to the problems</a>
+  </div>
+</Base>
