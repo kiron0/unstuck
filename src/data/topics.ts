@@ -45,6 +45,20 @@ export const topics: Topic[] = [
     signs: ["You ask for the next larger or smaller item", "A new item makes older ones useless", "Things open and close in pairs"],
   },
   {
+    slug: "queues",
+    name: "Queues",
+    group: "Basics",
+    about: "Let new items in at the back and old ones out at the front, and keep only those that can still win.",
+    signs: ["A window of fixed or changing size slides along", "You need the largest or smallest item of that window", "What came first has to leave first"],
+  },
+  {
+    slug: "bits",
+    name: "Bits",
+    group: "Basics",
+    about: "Look at each bit on its own, because bits do not get in each other's way.",
+    signs: ["XOR, AND or OR over many pairs", "Yes or no facts packed into one number", "You count something for all pairs, bit by bit"],
+  },
+  {
     slug: "heaps",
     name: "Heaps",
     group: "Core",
@@ -101,6 +115,20 @@ export const topics: Topic[] = [
     signs: ["You look for a pattern, a repeat or a mirror", "The string is long, and comparing from scratch is too slow", "Beginnings and endings matter"],
   },
   {
+    slug: "number-theory",
+    name: "Number theory",
+    group: "Core",
+    about: "Use divisors, primes and remainders to skip almost all of the work.",
+    signs: ["Something happens at every i-th place", "The question is about divisors or multiples", "You need an answer for every number up to a million"],
+  },
+  {
+    slug: "backtracking",
+    name: "Backtracking",
+    group: "Core",
+    about: "Build an answer step by step, and turn back as soon as it cannot become good.",
+    signs: ["The limits are tiny, but there is no clever formula", "You place, split or arrange a few items", "Many half-finished answers look the same or are already too bad"],
+  },
+  {
     slug: "union-find",
     name: "Union-find",
     group: "Advanced",
@@ -141,6 +169,20 @@ export const topics: Topic[] = [
     group: "Advanced",
     about: "Repeat the same step a billion billion times by squaring it.",
     signs: ["A limit such as 10^18", "Each value is a fixed sum of the values before", "The same change happens again and again"],
+  },
+  {
+    slug: "games",
+    name: "Games",
+    group: "Advanced",
+    about: "Work out which positions win, starting from the end of the game.",
+    signs: ["Two players take turns and both play perfectly", "Whoever cannot move loses", "The game splits into parts that do not touch"],
+  },
+  {
+    slug: "geometry",
+    name: "Geometry",
+    group: "Advanced",
+    about: "Answer questions about points and lines with whole numbers and one small formula.",
+    signs: ["Points with coordinates", "You ask whether a path turns left or right", "You want the outline or the area of a shape"],
   },
 ]
 

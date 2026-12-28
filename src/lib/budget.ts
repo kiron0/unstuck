@@ -19,6 +19,8 @@ export function budgetOf(body: string, seconds: number) {
   const costs: [string, number][] =
     n <= 25
       ? [["n²", n ** 2], ["2ⁿ × n", 2 ** n * n], ["n!", factorial(n)]]
+      : n <= 40
+        ? [["n⁴", n ** 4], ["2^(n/2) × n", 2 ** (n / 2) * n], ["2^n", 2 ** n]]
       : n <= 1000
         ? [["n²", n ** 2], ["n³", n ** 3], ["n⁴", n ** 4]]
         : n <= 1e9
