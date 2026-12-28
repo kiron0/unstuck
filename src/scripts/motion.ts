@@ -37,18 +37,19 @@ const nameLayers = (kind: "previous" | "next"): Layer[] => {
   })
 }
 
-const wipe = (layers: Layer[], side: "old" | "new", shift: number[], underneath = false) => {
+const wipe = (layers: Layer[], side: "old" | "new", shift: number[], partner?: Layer) => {
   const header = document.querySelector("[data-header]")!.getBoundingClientRect().height
   for (const { name, top, still } of layers) {
     const pseudoElement = `::view-transition-${side}(${name})`
+    const slides = still && partner
     const end = `${innerHeight + softness - top}px`
-    const start = still && underneath ? end : `${header - 60 - top}px`
+    const start = slides && side === "new" ? end : `${header - 60 - top}px`
+    const path = slides ? (side === "new" ? [partner.top - top, 0] : [0, partner.top - top]) : still ? [0, 0] : shift
     document.documentElement.animate(
       { "--edge": [start, end] } as PropertyIndexedKeyframes,
       { duration, easing: "cubic-bezier(0.35, 0.15, 0.25, 1)", fill: "both", pseudoElement },
     )
-    if (still) continue
-    document.documentElement.animate({ translate: shift.map((distance) => `0 ${distance}px`) }, { duration, easing: glide, fill: "both", pseudoElement })
+    document.documentElement.animate({ translate: path.map((distance) => `0 ${distance}px`) }, { duration, easing: glide, fill: "both", pseudoElement })
   }
 }
 
@@ -96,13 +97,9 @@ document.addEventListener("astro:after-swap", () => {
   const mine = named
   transition.ready
     .then(() => {
-      wipe(old, "old", [0, -14])
-      wipe(
-        next,
-        "new",
-        [26, 0],
-        old.some((one) => one.still && next.some((other) => other.still && Math.abs(one.top - other.top) < 1)),
-      )
+      const stays = (layers: Layer[]) => layers.find(({ still }) => still)
+      wipe(old, "old", [0, -14], stays(next))
+      wipe(next, "new", [26, 0], stays(old))
     })
     .catch(() => {})
   void transition.finished.finally(() => {
