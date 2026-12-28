@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: One lookup and one insert per crate in a hash map.
+method:
+  name: Count the partners seen before
+  spot:
+    - You count pairs, and each item needs one exact partner
+    - Adding a multiple of `k` changes nothing
+    - The order inside a pair does not matter
+  steps:
+    - Reduce each item to the only part that matters, here its remainder from `0` to `k - 1`.
+    - 'Work out what the partner has to look like: `(k - r) % k`.'
+    - For each item, add the number of partners seen so far.
+    - Only then record the item itself.
+  why: >-
+    Take any good pair. When the loop reaches its second crate, the first one is already in the map, so the pair is counted. When the loop was at the first crate, the second one was not there yet. So each pair counts exactly once.
+ways:
+  - name: Test every pair
+    time: O(n²)
+    note: Up to about 10,000 crates in the time limit.
+  - name: Sort the remainders, then walk in from both ends
+    time: O(n log n)
+    note: Needs no map, but groups of equal remainders need care.
+  - name: A map of remainders
+    time: O(n)
+    note: One pass, and the shortest code.
+tips:
+  - Learn `((x % k) + k) % k` by heart. It is right for negative numbers in every language.
+  - An array is faster than a map, but only when `k` is small. Here `k` goes up to a billion.
+  - Estimate the largest answer before you choose a type. 200,000 equal crates already make 20 billion pairs.
+twists:
+  - change: The difference must be a multiple of `k`
+    then: Then both remainders have to be equal. A group of `c` equal remainders gives `c × (c - 1) / 2` pairs.
+  - change: Neighbouring crates whose sum is a multiple of `k`
+    then: Use the remainders of the running total. A stretch fits when the total has the same remainder before and after it.
+  - change: Three crates at a time
+    then: For a small `k`, count each remainder first, then loop over two remainders and work out the third.
 practice:
   name: Delete Two Elements
   url: https://codeforces.com/problemset/problem/1598/C

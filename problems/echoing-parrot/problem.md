@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(n)
   why: Each letter raises the match by at most one, and every fallback lowers it. So there are at most n fallbacks in total.
+method:
+  name: The longest match of start and end
+  spot:
+    - A text repeats, or contains its own beginning
+    - You search for a word in a long text
+    - After a mismatch, you do not want to start again
+  steps:
+    - For each place, store the length of the longest piece that is both a start and an end of the text so far, but not all of it.
+    - For the next letter, try to make the last match one longer.
+    - If the letter does not fit, fall back to the match inside the match, and try again.
+    - Use the last value. The shortest period is `n` minus this length.
+  why: >-
+    Every match for the next place, without its last letter, is a match for the current place. The fallback visits all of these from long to short, so the first one that fits is the longest. And a text has the period `p` exactly when its first `n - p` letters are also its last ones. So the longest match gives the shortest period.
+ways:
+  - name: Test every period letter by letter
+    time: O(n²)
+    note: Up to a few thousand letters.
+  - name: Compare pieces with a rolling hash
+    time: O(n)
+    note: Also fast, with a tiny risk of a false match.
+  - name: The prefix function
+    time: O(n)
+    note: Exact, and only a few lines.
+tips:
+  - Write the values for `aabaaab` by hand once. It makes the fallback clear.
+  - Test a text of equal letters with one other letter at the end. It makes the fallback run as often as possible.
+  - Building a text letter by letter with slices can be slow. Compare by position.
+twists:
+  - change: The recording must end with a full phrase
+    then: Then `n - k` counts only if it divides `n`. If it does not, the answer is `n`.
+  - change: Find a word in a text
+    then: Put the word, a sign that appears nowhere, and the text into one line. A match as long as the word is a hit.
+  - change: All possible lengths of the phrase
+    then: Follow the fallbacks from the last place. Each match length `k` gives the period `n - k`.
 practice:
   name: Password
   url: https://codeforces.com/problemset/problem/126/B

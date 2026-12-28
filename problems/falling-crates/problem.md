@@ -33,6 +33,40 @@ complexity:
   time: O(n log w)
   space: O(w)
   why: Each crate asks once and stores once, and both visit about 4 parts on each level.
+method:
+  name: Leave a mark on the whole block
+  spot:
+    - You change a whole range at once
+    - You ask for the maximum of a range in between
+    - Both happen many times
+  steps:
+    - Build a tree over all places. Each part knows the maximum of its range.
+    - To change a range, stop at each part that lies completely inside. Store the value and leave a mark there.
+    - On the way down and back, keep the maximum of the parts above up to date.
+    - To ask, combine the parts inside the range with every mark you pass on the way.
+  why: >-
+    A range splits into at most two parts on each level that lie inside, and the walk touches only a few more. A mark says that something covers the whole part, so it counts for each question below it. New tops are never lower than what they cover, so the largest value on the way is always the right one.
+ways:
+  - name: Write every place
+    time: O(n × w)
+    note: Up to about 10,000 crates on 10,000 places.
+  - name: Compare with every earlier crate
+    time: O(n²)
+    note: Independent of the width. Good up to about 20,000 crates.
+  - name: A tree with marks
+    time: O(n log w)
+    note: For many crates on a wide floor.
+tips:
+  - Before you write code, answer two questions. How do two parts combine, and what does a mark mean?
+  - Give the tree four times as many entries as places, or round the size up to a power of two.
+  - Leave marks where they are only if a new value beats an old one in any case, as here. Otherwise push the mark down first.
+twists:
+  - change: A range gets lower again
+    then: Marks can no longer stay. Push them down before you go deeper, and store when they were made.
+  - change: Add a value to a range
+    then: Two marks on the same part are added together, and the maximum of the part rises by the same amount.
+  - change: The floor is a billion places wide
+    then: Only the ends of the crates matter. Sort them, number them, and use these numbers as places.
 practice:
   name: Falling Squares
   url: https://leetcode.com/problems/falling-squares/

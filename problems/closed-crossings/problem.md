@@ -33,6 +33,40 @@ complexity:
   time: O(h + w + n²)
   space: O(h + w + n)
   why: The factorials take one pass, and each pair of closed crossings takes one formula.
+method:
+  name: Count each bad way at its first obstacle
+  spot:
+    - You count ways on a grid that is too large to walk through
+    - There are only a few obstacles
+    - Without obstacles, a formula gives the answer
+  steps:
+    - Prepare factorials and their inverses, so that the number of free ways between two points takes one step.
+    - Sort the obstacles so that each one comes after all that can lie before it. Add the goal at the end.
+    - For each obstacle, count the ways that reach it without touching an earlier one. That is all ways, minus those that passed an earlier obstacle first.
+    - The same number for the goal is the answer.
+  why: >-
+    Every bad way has exactly one first obstacle. If this is `j`, then the way reached `j` cleanly and went on freely from there. So subtracting `clean(j) × free(j, i)` for each `j` removes every bad way once and only once.
+ways:
+  - name: Go through the grid
+    time: O(h × w)
+    note: Best for grids up to a few thousand on each side.
+  - name: Add and subtract over all sets of obstacles
+    time: O(2ⁿ × n)
+    note: Up to about 20 obstacles.
+  - name: Sort by the first obstacle
+    time: O(h + w + n²)
+    note: A huge grid with up to a few thousand obstacles.
+tips:
+  - Draw a 3 by 3 grid and count by hand. This catches most mistakes with rows and columns.
+  - Dividing modulo a prime means multiplying by the inverse. It works because all your factorials are made of numbers below the prime.
+  - In JavaScript, a product of two values near a billion is not exact. Split one factor into two parts, or use `BigInt`.
+twists:
+  - change: Every way must pass certain crossings
+    then: Sort them and multiply the free ways between neighbours. If one lies up or to the left, the answer is `0`.
+  - change: You may also step diagonally
+    then: The formula changes to a sum over the number of diagonal steps. The first-obstacle trick stays.
+  - change: Never step above the diagonal
+    then: Mirror the part of a bad way before its first mistake. This leads to the Catalan numbers.
 practice:
   name: Grid 2
   url: https://atcoder.jp/contests/dp/tasks/dp_y

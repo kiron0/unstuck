@@ -33,6 +33,39 @@ complexity:
   time: O(n)
   space: O(k)
   why: Each lantern enters the stretch once and leaves it at most once.
+method:
+  name: Grow on the right, shrink on the left
+  spot:
+    - You want the shortest or longest stretch of neighbours
+    - A longer stretch only helps, or only hurts
+    - You can update the state when one item enters or leaves
+  steps:
+    - Move the right end by one and add the new item.
+    - While the stretch is good, note its length, drop the leftmost item and move the left end.
+    - Go on until the right end reaches the last item.
+  why: >-
+    Take the shortest good stretch that ends at some place. The left end never jumps over its start, because it moves only while the stretch is good, and it notes the length each time. And a good start for one end stays good for every later end, so the left end never has to go back.
+ways:
+  - name: Every start, every end
+    time: O(n²)
+    note: Up to about 20,000 lanterns.
+  - name: Search for the length
+    time: O(n log n)
+    note: Works because longer is never worse. One pass checks one length.
+  - name: Two moving ends
+    time: O(n)
+    note: Every lantern enters once and leaves once.
+tips:
+  - 'Ask this before you use two ends: if a stretch is good, is every longer one good too? If not, look for another method.'
+  - Keep the number of present colours next to the counters. Never go through all counters at each step.
+  - Note the length inside the inner loop, before you drop an item. After it, the stretch is one too short.
+twists:
+  - change: The longest stretch with at most `k` colours
+    then: Shrink while there are too many, and note the length after the inner loop.
+  - change: Count the stretches with exactly `k` colours
+    then: Count those with at most `k`, and subtract those with at most `k - 1`.
+  - change: Each colour is needed a given number of times
+    then: Count a colour as present only when its counter reaches the number it needs.
 practice:
   name: They Are Everywhere
   url: https://codeforces.com/problemset/problem/701/C

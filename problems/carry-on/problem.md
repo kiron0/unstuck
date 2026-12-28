@@ -33,6 +33,40 @@ complexity:
   time: O(n × J)
   space: O(J)
   why: J is the total joy, at most 50,000. Each thing passes once over the table.
+method:
+  name: Swap the value and the limit
+  spot:
+    - Take each item or leave it, with one budget
+    - The budget is far too large for a table
+    - The total value is small
+  steps:
+    - Make a table over the small number. Here it is the joy.
+    - Store the least weight for each joy. Nothing taken means joy `0` and weight `0`, and everything else starts at infinity.
+    - For each item, go from the highest joy down and try to add it.
+    - 'Read the answer from the top: the highest joy whose weight fits.'
+  why: >-
+    Of all selections with the same joy, only the lightest one matters, because whatever fits next to a heavier one also fits next to it. For each item there are two cases, taken or not, and the table keeps the better one. So after the last item, every entry is the true minimum.
+ways:
+  - name: Try every selection
+    time: O(2ⁿ)
+    note: Up to about 25 things.
+  - name: Most joy for each weight
+    time: O(n × c)
+    note: The usual table. It is right when `c` is small.
+  - name: Least weight for each joy
+    time: O(n × J)
+    note: Right when the total joy is small.
+tips:
+  - Write down both products, items times weight and items times value, before you choose a table.
+  - 'Say the loop direction aloud: down means once, up means as often as you like.'
+  - Two tables, one for the old and one for the new item, are always safe. Use a single one only when that works.
+twists:
+  - change: Every thing is there without end
+    then: Let the loop run upwards, so that a thing may build on itself.
+  - change: Both numbers are huge
+    then: With up to 40 things, split them into two halves and combine the results.
+  - change: You must know what to pack
+    then: Remember for each item and joy whether it was taken, and walk back from the answer.
 practice:
   name: Knapsack 2
   url: https://atcoder.jp/contests/dp/tasks/dp_e

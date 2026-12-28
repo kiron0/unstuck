@@ -33,6 +33,40 @@ complexity:
   time: O((n + m) α(n))
   space: O(n + m)
   why: One union per cable. α grows so slowly that it stays below 5 for any real input.
+method:
+  name: Play the film backwards
+  spot:
+    - Things are only removed, never added
+    - All removals are known before you have to answer
+    - Adding would be easy, and removing is hard
+  steps:
+    - Build the final state, with everything that survives.
+    - Go through the removals from last to first.
+    - Note the answer for this moment, then put the removed item back.
+    - Print the answers in the original order.
+  why: >-
+    The state after removal `i` is the same whether you get there by removing or by adding. Union-find only ever merges, and read backwards, merging is all that happens. Two groups become one exactly when the leaders differ, so the count drops only then.
+ways:
+  - name: Search the whole map after each cut
+    time: O(q × (n + m))
+    note: Easy to trust, and good for testing.
+  - name: Union-find, read backwards
+    time: O((n + m) α(n))
+    note: Nearly one step for each cable.
+  - name: Keep the cuts in time order and undo merges
+    time: O(m log m × log n)
+    note: Needed only when cables also come back.
+tips:
+  - Mark all failing cables in a set first. Then the start state is one simple loop.
+  - Store the ends of the cables by number. You need them again when a cable comes back.
+  - Shorten the path in every search for a leader. Without it, a long chain makes each search slow.
+twists:
+  - change: You need the size of the largest group
+    then: Keep a size at each leader and update the maximum when two groups merge. Backwards, it only grows.
+  - change: Cables fail and get repaired in turn
+    then: One direction is not enough. Give each cable the time spans in which it works, and use a union-find that can undo its last merges.
+  - change: The next cut depends on your last answer
+    then: You no longer know the cuts in advance, so this method is out.
 practice:
   name: Destroying Array
   url: https://codeforces.com/problemset/problem/722/C

@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: At most two pushes and two pops per singer.
+method:
+  name: Two heaps that meet at a border
+  spot:
+    - Items keep arriving, and you need an answer after each one
+    - The answer is a fixed place in the sorted order
+    - You never need the rest of the order
+  steps:
+    - Keep a heap for the inside with its worst item on top, and a heap for the outside with its best item on top.
+    - Send each new item into the inside, and push the worst insider out.
+    - If the inside is allowed to grow, bring in the best outsider.
+    - Read the answer from the top of the inside.
+  why: >-
+    After each step, nobody inside is worse than anyone outside. A new item passes through both tops, so this stays true. And when the sizes are right too, the inside holds exactly the best ones.
+ways:
+  - name: Sort again after each item
+    time: O(n² log n)
+    note: Only for a few thousand items.
+  - name: Insert into one sorted list
+    time: O(n²)
+    note: Finding the place is quick, and moving the rest is not.
+  - name: Two heaps
+    time: O(n log n)
+    note: A few pushes and pops for each item.
+tips:
+  - Let every item take the same way through both heaps. Special cases, such as "goes outside if it is small", are where mistakes live.
+  - If your language only has a heap with the smallest on top, store the negative numbers for the other one.
+  - 'After each step, check in your head: are the sizes right, and is the border right?'
+twists:
+  - change: The middle item of all so far
+    then: The same two heaps with equal sizes. This is the running median.
+  - change: Old items leave again
+    then: Mark them as gone, and drop them when they reach the top of a heap.
+  - change: The share changes at every step
+    then: Two heaps move one item at a time. For big jumps, use a Fenwick tree over the scores and search for the place.
 practice:
   name: Find Median from Data Stream
   url: https://leetcode.com/problems/find-median-from-data-stream/

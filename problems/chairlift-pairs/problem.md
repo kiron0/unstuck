@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: After sorting, each test moves one of the two fingers by one step.
+method:
+  name: Two ends that settle many pairs
+  spot:
+    - You count or find pairs by their sum
+    - You may sort, because positions do not matter
+    - A larger partner can only make the sum larger
+  steps:
+    - Sort the values.
+    - Put one finger on the smallest and one on the largest value.
+    - If the pair fits, the small one fits with everyone in between. Count them all at once and move the small end.
+    - If it does not fit, the large one fits with nobody who is left. Move the large end.
+  why: >-
+    Each step removes one person, and every open pair with this person is settled correctly at that moment. All other pairs stay between the two fingers. When the fingers meet, no pair is left open.
+ways:
+  - name: Test every pair
+    time: O(n²)
+    note: Up to about 10,000 people in the time limit.
+  - name: Sort, then a binary search for each person
+    time: O(n log n)
+    note: Also fast enough. Take care that nobody pairs with themselves.
+  - name: Sort, then two ends
+    time: O(n log n)
+    note: The simplest loop. After sorting, it is one pass.
+tips:
+  - In JavaScript, always give `sort` a rule for numbers. In C++ and Python the default is fine.
+  - Say in one sentence what a move of each finger means. If you cannot, the finger may skip pairs.
+  - Try inputs where every pair fits, and where none does. The first must give `n × (n - 1) / 2`.
+twists:
+  - change: Fewest chairs for everybody
+    then: Send the heaviest person with the lightest if they fit, and alone if not. Move the heavy end each time.
+  - change: Pairs with exactly the sum `w`
+    then: Move both ends after a hit, and count groups of equal weights together.
+  - change: Sums between two limits
+    then: Count the pairs up to the upper limit and subtract those below the lower one.
 practice:
   name: Boats to Save People
   url: https://leetcode.com/problems/boats-to-save-people/

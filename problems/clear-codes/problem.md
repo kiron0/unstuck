@@ -33,6 +33,40 @@ complexity:
   time: O(16 × 10 × 10)
   space: O(16 × 10)
   why: The table has one count for each length and first digit.
+method:
+  name: Build numbers digit by digit
+  spot:
+    - You count numbers up to a huge border
+    - The rule speaks about digits, not about size
+    - The past fits into a small fact, such as the last digit
+  steps:
+    - Turn "from `a` to `b`" into "below `b + 1`" minus "below `a`".
+    - Make a table with the number of endings for each state and length.
+    - Count all shorter numbers. Their first digit is not `0`.
+    - Walk along the border. At each place, try every smaller digit and add the endings from the table. Then put the digit of the border and go on, as long as it keeps the rule.
+  why: >-
+    Every number below the border with the same length differs from it at some first place, and has a smaller digit there. The walk counts it at that place and nowhere else. After it, nothing is restricted any more, so the table gives the exact count.
+ways:
+  - name: Check every number
+    time: O(b)
+    note: Up to about ten million numbers.
+  - name: A search that remembers its states
+    time: O(digits × states × 10)
+    note: Easy to change when the rule changes.
+  - name: A table and a walk along the border
+    time: O(digits × 10 × 10)
+    note: The same idea without recursion.
+tips:
+  - Write the slow check as a small function first. Compare both for all ranges up to 2,000.
+  - 'List what the future needs to know: the last digit, whether the number has started, and whether you are still on the border. Nothing else belongs into the state.'
+  - '`10^15` still fits exactly into a JavaScript number. Beyond `9 × 10^15`, work with the digits as text.'
+twists:
+  - change: The digit sum must be a multiple of `m`
+    then: Take the remainder of the sum into the state.
+  - change: At most three digits other than `0`
+    then: Take the number of such digits into the state. There are very few of them.
+  - change: Find the `x`-th clear number
+    then: Go digit by digit and skip whole groups with the same table.
 practice:
   name: Classy Numbers
   url: https://codeforces.com/problemset/problem/1036/C

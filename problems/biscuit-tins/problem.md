@@ -33,6 +33,40 @@ complexity:
   time: O((s + t) × k)
   space: O(s)
   why: Each of the s sizes and each of the t tins looks at all k amounts once.
+method:
+  name: One number for each part of a game
+  spot:
+    - Two perfect players, and the last one who can move wins
+    - Every move changes only one of several separate parts
+    - Both players have the same moves
+  steps:
+    - Give a position without moves the number `0`.
+    - For every other position, collect the numbers of all positions that one move can reach. Its own number is the smallest one that is missing.
+    - XOR the numbers of all parts. You lose exactly when the result is `0`.
+    - A move wins when it brings the XOR to `0`. So the new number of that part must be the XOR of all the others.
+  why: >-
+    If the XOR is `0`, every move breaks it, because no move can keep the number of a part. If the XOR is not `0`, some part has its highest bit. The number you need there is smaller than the old one, and every smaller number can be reached. So a player who gets a `0` can never escape.
+ways:
+  - name: Search all positions of the whole game
+    time: exponential
+    note: Three tins with 50 biscuits already have over 100,000 positions.
+  - name: Win or lose for each tin
+    time: O(s × k)
+    note: Correct for a single tin only.
+  - name: One number for each tin
+    time: O((s + t) × k)
+    note: Handles any number of tins.
+tips:
+  - Print the numbers of the first 30 sizes. Often they repeat, and then you can handle sizes of any height.
+  - The number of a position is at most the number of its moves. With 20 amounts it stays at or below 20, so one integer can hold the whole set of reached numbers.
+  - Test the winning moves of tiny games against a full search. A mistake in the XOR step is easy to miss by eye.
+twists:
+  - change: A move splits a tin into two
+    then: The new position has two parts, so its number is the XOR of both. The rest stays the same.
+  - change: The player who takes the last biscuit loses
+    then: These numbers no longer decide the game by themselves. Go back to a search, or look for a proof first.
+  - change: Tins hold a billion biscuits
+    then: Compute the numbers for small sizes, find the length after which they repeat, and use the remainder.
 practice:
   name: Stones
   url: https://atcoder.jp/contests/dp/tasks/dp_k

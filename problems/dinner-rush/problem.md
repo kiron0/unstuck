@@ -33,6 +33,40 @@ complexity:
   time: O(n + m)
   space: O(n + m)
   why: Every job is taken once, and every rule is followed once.
+method:
+  name: Take what waits for nothing
+  spot:
+    - Some things must come before others
+    - You need a valid order, or the longest chain
+    - A circle makes the task impossible
+  steps:
+    - Count for each job how many others it waits for.
+    - Put every job with the count `0` into a list.
+    - Take the jobs from the list one by one. Pass the end time on to each follower and lower its count.
+    - When a count reaches `0`, add that job to the list. If the list ends too early, there is a circle.
+  why: >-
+    A job enters the list only when all jobs before it have passed on their end times. So its start time is final. Each job starts as early as the rules allow, and no plan can beat that. The jobs of a circle wait for each other, so none of them ever enters.
+ways:
+  - name: Repeat all rules until nothing changes
+    time: O(n × m)
+    note: Fine for a few thousand rules.
+  - name: A deep search that remembers finished jobs
+    time: O(n + m)
+    note: Also good, but long chains can break recursion.
+  - name: Take free jobs from a list
+    time: O(n + m)
+    note: No recursion, and it finds circles by itself.
+tips:
+  - Draw every rule as an arrow from the first job to the second. Most mistakes are arrows in the wrong direction.
+  - The answer is the latest end of any job, not the end of the last job in the list.
+  - The same rule can appear twice. Then it is counted twice and lowered twice, and everything still fits.
+twists:
+  - change: Which jobs may not start a minute late
+    then: Run the same walk backwards from the end. A job is critical when its earliest and its latest start are equal.
+  - change: The smallest order by number
+    then: Use a heap in place of the list, so that you always take the free job with the lowest number.
+  - change: Count the different orders of steps from start to end
+    then: Pass on the number of ways in place of the time, and add them up.
 practice:
   name: Course Schedule II
   url: https://leetcode.com/problems/course-schedule-ii/
@@ -58,6 +92,7 @@ Print the earliest minute at which everything is done, or `-1` if it can never b
 
 ## Limits
 
-- `1 ≤ n ≤ 200,000`
+- `2 ≤ n ≤ 200,000`
 - `1 ≤ m ≤ 200,000`
+- A rule always names two different jobs
 - Every job takes between `1` and `1,000,000` minutes

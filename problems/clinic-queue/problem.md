@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: One sort and one pass that adds up the cost.
+method:
+  name: Swap two neighbours
+  spot:
+    - You choose an order for everything
+    - The cost is a sum over all items
+    - Swapping two neighbours changes nothing for the others
+  steps:
+    - Take two neighbours `a` and `b`, and write down the cost of both orders.
+    - Cross out everything that is the same in both.
+    - What is left is a rule that says who goes first.
+    - 'Check that the rule is a real order: it must not run in a circle. Then sort by it.'
+  why: >-
+    Take the best order. If two neighbours break the rule, swapping them makes the total no worse. Repeat this, and you arrive at the sorted order without ever losing anything. So the sorted order is one of the best.
+ways:
+  - name: Try every order
+    time: O(n!)
+    note: Up to 9 or 10 patients. Use it to test your rule.
+  - name: A table over all sets of patients
+    time: O(2ⁿ × n)
+    note: Up to about 20 patients.
+  - name: Sort by the swap rule
+    time: O(n log n)
+    note: Any number of patients.
+tips:
+  - Before you trust a rule for sorting, test it against all orders of small cases. Many rules sound right and are wrong.
+  - Compare products, not fractions. It avoids rounding, and nobody divides by zero.
+  - Keep the products inside the exact range. Here they stay at or below 10,000.
+twists:
+  - change: Everybody has the same worry
+    then: Then the shortest visit goes first.
+  - change: Each patient has a deadline, and you want the smallest delay of anyone
+    then: Sort by deadline. The same swap argument proves it.
+  - change: Patients arrive during the day
+    then: One sort is no longer enough, and in general there is no quick rule. Read the limits again.
 practice:
   name: Queue
   url: https://codeforces.com/problemset/problem/545/D
