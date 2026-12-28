@@ -23,16 +23,15 @@ const links = [
       <Logo />
       <span class="max-[27rem]:sr-only">{site.name}</span>
     </a>
-    <nav aria-label="Main" class="flex sm:mr-auto" data-nav>
+    <nav aria-label="Main" class="segments segments-bare sm:mr-auto" data-nav data-glass>
       {
         links.map(({ id, name }) => (
           <a
             href={href(`${id}/`)}
             aria-current={current === id ? "page" : undefined}
-            class="group/link relative rounded-lg px-2 py-2 text-[0.9375rem] text-soft transition-colors hover:text-ink aria-[current=page]:text-ink sm:px-3"
+            class="tab min-h-10! px-2! text-[0.9375rem]! font-normal! sm:px-3!"
           >
-            <span class="absolute inset-0 hidden rounded-lg bg-ink/7 group-aria-[current=page]/link:block" data-pill></span>
-            <span class="relative">{name}</span>
+            {name}
           </a>
         ))
       }

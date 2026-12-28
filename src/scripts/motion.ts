@@ -54,26 +54,12 @@ const wipe = (layers: Layer[], side: "old" | "new", shift: number[], underneath 
 
 const readShades = () => tints.map((name) => Number(getComputedStyle(document.querySelector(`[data-tint="${name}"]`)!).opacity))
 
-const movePill = () => {
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav] a")]
-  const before = links.find((link) => link.hasAttribute("aria-current"))
-  const now = links.find((link) => location.pathname.startsWith(new URL(link.href).pathname))
-  if (before === now) return
-  const from = before?.getBoundingClientRect()
-  before?.removeAttribute("aria-current")
-  now?.setAttribute("aria-current", "page")
-  const pill = now?.querySelector("[data-pill]")
-  if (!pill || reduced.matches) return
-  const to = pill.getBoundingClientRect()
-  pill.animate(
-    from
-      ? [
-          { transform: `translateX(${from.x - to.x}px)`, width: `${from.width}px` },
-          { transform: "none", width: `${to.width}px` },
-        ]
-      : [{ opacity: 0 }, { opacity: 1 }],
-    { duration: 420, easing: glide },
-  )
+const markPage = () => {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-nav] a")) {
+    const here = location.pathname.startsWith(new URL(link.href).pathname)
+    if (here) link.setAttribute("aria-current", "page")
+    else link.removeAttribute("aria-current")
+  }
 }
 
 const dialogsClosed = () =>
@@ -99,7 +85,7 @@ document.addEventListener("astro:before-swap", ({ newDocument, viewTransition })
 })
 
 document.addEventListener("astro:after-swap", () => {
-  movePill()
+  markPage()
   clear()
   if (!previous.length || !transition) return
   readShades().forEach((shade, i) => {

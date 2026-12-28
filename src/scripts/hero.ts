@@ -1,3 +1,4 @@
+import { grow } from "@/scripts/grow.ts"
 import { mount } from "@/scripts/mount.ts"
 
 interface Step {
@@ -62,13 +63,27 @@ mount("[data-hero]", (demo, signal) => {
     clearInterval(timer)
   })
 
+  const panels = demo.querySelector<HTMLElement>("[data-panels]")!
+  const card = panels.parentElement!
+  const wide = matchMedia("(min-width: 64rem)")
+  let width = 0
+  let tallest = 0
+  const sizes = new ResizeObserver(() => {
+    if (card.offsetWidth !== width) tallest = 0
+    width = card.offsetWidth
+    tallest = Math.max(tallest, card.offsetHeight)
+    card.parentElement!.style.minHeight = wide.matches ? `${tallest}px` : ""
+  })
+  sizes.observe(card)
+  signal.addEventListener("abort", () => sizes.disconnect())
+
   const quiz = demo.querySelector<HTMLElement>("[data-quiz-answer]")!
   const options = [...quiz.querySelectorAll<HTMLButtonElement>("[data-option]")]
   for (const option of options) {
     option.addEventListener("click", () => {
       const right = option.dataset.option === quiz.dataset.quizAnswer
       option.dataset.mark = right ? "right" : "wrong"
-      if (right) quiz.querySelector<HTMLElement>("[data-tell]")!.hidden = false
+      if (right) grow(panels, () => (quiz.querySelector<HTMLElement>("[data-tell]")!.hidden = false))
     })
   }
 
@@ -78,7 +93,7 @@ mount("[data-hero]", (demo, signal) => {
     line.addEventListener("click", () => {
       lines.forEach((other) => delete other.dataset.mark)
       line.dataset.mark = line.dataset.bug === undefined ? "wrong" : "right"
-      say.textContent = line.dataset.line!
+      grow(panels, () => (say.textContent = line.dataset.line!))
     })
   }
 })

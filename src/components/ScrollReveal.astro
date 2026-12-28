@@ -6,12 +6,15 @@
     const watcher = new IntersectionObserver(
       (entries) => {
         let turn = 0
-        for (const { target, isIntersecting, boundingClientRect } of entries) {
-          const passed = boundingClientRect.bottom < 0
-          if (!isIntersecting && !passed) continue
+        for (const part of page.querySelectorAll(".reveal-wait")) {
+          if (part.getBoundingClientRect().bottom >= 0) continue
+          part.classList.remove("reveal-wait")
+          watcher.unobserve(part)
+        }
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue
           watcher.unobserve(target)
           target.classList.remove("reveal-wait")
-          if (passed) continue
           ;(target as HTMLElement).style.setProperty("--turn", String(Math.min(turn++, 7)))
           target.classList.add("reveal-in")
         }

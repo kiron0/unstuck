@@ -25,7 +25,7 @@ const options = [
 
     <form class="mt-8 flex flex-wrap items-center gap-3" data-filters>
       <SearchInput name="text" label="Filter by name or story" class="w-full sm:w-68" />
-      <div class="flex w-full rounded-[0.625rem] border border-[color-mix(in_oklch,var(--soft)_32%,var(--line))] bg-card p-1 sm:w-auto" role="group" aria-label="Level">
+      <div class="segments w-full sm:w-auto" role="group" aria-label="Level" data-glass>
         {["all", ...levels].map((level) => (
           <button type="button" class="tab flex-1 justify-center" data-level-choice={level} aria-pressed={level === "all" ? "true" : "false"}>
             {level[0].toUpperCase() + level.slice(1)}

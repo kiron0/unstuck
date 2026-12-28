@@ -185,7 +185,8 @@ const languages = [
             <Icon name="ChevronRight" size={16} class="turn" /> Show the code
           </summary>
           <div class="border-t">
-            <div role="tablist" aria-label="Language" class="flex gap-1 border-b p-1.5">
+            <div class="border-b p-2">
+            <div role="tablist" aria-label="Language" class="segments" data-glass>
               {
                 languages.map(({ id, name }, i) => (
                   <button
@@ -202,6 +203,8 @@ const languages = [
                 ))
               }
             </div>
+            </div>
+            <div>
             {
               languages.map(({ id, lang, source }, i) => (
                 <div id={`code-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={i > 0} class="relative" data-copy-scope>
@@ -212,6 +215,7 @@ const languages = [
                 </div>
               ))
             }
+            </div>
             <dl class="grid gap-x-8 gap-y-3 border-t px-4 py-4 text-[0.9375rem] sm:grid-cols-[auto_auto_1fr]">
               <div><dt class="text-sm text-soft">Time</dt><dd class="font-mono text-sm">{data.complexity.time}</dd></div>
               <div><dt class="text-sm text-soft">Memory</dt><dd class="font-mono text-sm">{data.complexity.space}</dd></div>

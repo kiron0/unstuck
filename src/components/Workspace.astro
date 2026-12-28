@@ -36,7 +36,7 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
   </div>
 
   <div class="flex items-center gap-2 px-3 pb-2 sm:px-5">
-    <div role="tablist" aria-label="What to do" class="flex gap-1" data-modes>
+    <div role="tablist" aria-label="What to do" class="segments" data-modes data-glass>
       <button type="button" role="tab" aria-selected="true" class="tab" data-tab="solved">Write it</button>
       <button type="button" role="tab" aria-selected="false" tabindex="-1" class="tab" data-tab="fixed">Find the bug</button>
     </div>

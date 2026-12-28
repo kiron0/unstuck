@@ -1,3 +1,4 @@
+import { grow } from "@/scripts/grow.ts"
 import { mount } from "@/scripts/mount.ts"
 
 const mac = /Mac|iPhone|iPad/.test(navigator.userAgent)
@@ -16,18 +17,21 @@ mount('[role="tablist"]', (list) => {
       other.setAttribute("aria-selected", String(active))
       other.tabIndex = active ? 0 : -1
       const panel = document.getElementById(other.getAttribute("aria-controls") ?? "")
-      if (panel?.hasAttribute("data-stack")) panel.toggleAttribute("data-off", !active)
-      else if (panel) panel.hidden = !active
+      if (panel) panel.hidden = !active
     }
     list.dispatchEvent(new CustomEvent("select-tab", { detail: tab.dataset.tab }))
   }
   tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(tab))
+    tab.addEventListener("click", () => {
+      const panels = document.getElementById(tab.getAttribute("aria-controls") ?? "")?.parentElement
+      if (panels) grow(panels, () => select(tab))
+      else select(tab)
+    })
     tab.addEventListener("keydown", (event) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
       if (!step) return
       const next = tabs[(i + step + tabs.length) % tabs.length]
-      select(next)
+      next.click()
       next.focus()
     })
   })
