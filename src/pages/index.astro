@@ -2,7 +2,9 @@
 import { Code } from "astro:components"
 import HeroDemo from "@/components/HeroDemo.astro"
 import Icon from "@/components/Icon.astro"
+import LanternStreet from "@/components/LanternStreet.astro"
 import ProblemRow from "@/components/ProblemRow.astro"
+import Button from "@/components/ui/Button.astro"
 import { groups, topics } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
 import { getProblems } from "@/lib/problems.ts"
@@ -15,27 +17,28 @@ const countOf = (slug: string) => problems.filter((problem) => problem.data.topi
 ---
 
 <Base>
-  <section class="shell grid items-center gap-x-16 gap-y-12 pt-12 pb-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:pt-6">
-    <div>
-      <h1 class="max-w-[11ch] text-[clamp(2.75rem,1.6rem+4.4vw,4.5rem)] leading-[1.04] font-medium tracking-[-0.035em] text-balance">
-        Learn to think like a top coder
-      </h1>
-      <p class="mt-6 max-w-[33rem] text-lg leading-relaxed text-soft">
-        Most sites show you the solution. Unstuck shows how someone gets there, in the same five steps for every problem. Take one hint at a time, then run your code in
-        the browser.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href={href("problems/")} class="button button-brand">Pick a problem <Icon name="arrow" /></a>
-        <a href={href("quiz/")} class="button">Take the pattern quiz</a>
+  <section class="relative overflow-x-clip pb-20" data-hero>
+    <LanternStreet />
+    <div class="shell grid items-center gap-x-16 gap-y-12 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:pt-12 2xl:grid-cols-[minmax(0,1fr)_minmax(0,36rem)]">
+      <div>
+        <h1 class="max-w-[11ch] text-[clamp(2.75rem,1.6rem+4.4vw,4.75rem)] leading-[1.03] font-medium tracking-[-0.035em] text-balance">Learn to think like a top coder</h1>
+        <p class="mt-6 max-w-[33rem] text-lg leading-relaxed text-soft">
+          Most sites show you the solution. Unstuck shows how someone gets there, in the same five steps for every problem. Take one hint at a time, then run your code
+          in the browser.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button brand href={href("problems/")}>Pick a problem <Icon name="arrow" /></Button>
+          <Button href={href("quiz/")}>Take the pattern quiz</Button>
+        </div>
       </div>
+      <HeroDemo problem={hero} />
     </div>
-    <HeroDemo problem={hero} />
   </section>
 
-  <section class="shell py-16">
+  <section class="shell py-16" data-reveal>
     <div class="flex flex-wrap items-end justify-between gap-4">
       <h2 class="text-3xl font-medium tracking-tight">Newest problems</h2>
-      <a href={href("problems/")} class="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-brand hover:underline">
+      <a href={href("problems/")} class="inline-flex min-h-10 items-center gap-1.5 text-[0.9375rem] font-medium text-brand hover:underline">
         See all {problems.length} <Icon name="arrow" size={16} />
       </a>
     </div>
@@ -44,7 +47,7 @@ const countOf = (slug: string) => problems.filter((problem) => problem.data.topi
     </ul>
   </section>
 
-  <section class="shell py-16">
+  <section class="shell py-16" data-reveal>
     <h2 class="max-w-[22ch] text-3xl font-medium tracking-tight text-balance">When you get stuck, take the smallest step that helps</h2>
     <div class="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-3">
       <div>
@@ -82,7 +85,7 @@ const countOf = (slug: string) => problems.filter((problem) => problem.data.topi
     </div>
   </section>
 
-  <section class="shell py-16">
+  <section class="shell py-16" data-reveal>
     <h2 class="text-3xl font-medium tracking-tight">Every technique has its signs</h2>
     <p class="mt-3 max-w-[38rem] leading-relaxed text-soft">Strong coders often know the technique before they know the solution. Each topic lists what gives it away.</p>
     <div class="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
@@ -110,6 +113,6 @@ const countOf = (slug: string) => problems.filter((problem) => problem.data.topi
 </Base>
 
 <script>
-  import { markRows } from "@/scripts/progress.ts"
-  markRows()
+  import "@/scripts/hero.ts"
+  import "@/scripts/progress.ts"
 </script>
