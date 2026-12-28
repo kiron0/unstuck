@@ -19,7 +19,7 @@ const lamps = [...tests.map((_, i) => ({ name: i < data.samples ? `Sample ${i + 
 const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
 ---
 
-<section class="desk dark" aria-label="Workspace" data-workspace={id} data-source={href(`problems/${id}/data.json`)} data-state="idle">
+<section class="desk dark" aria-label="Workspace" data-workspace={id} data-source={href(`problems/${id}/data.json`)} data-state="idle" data-layer="still">
   <div class="line">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 200 100 0" vector-effect="non-scaling-stroke"></path></svg>
     <ul aria-label="Tests" style={`--count:${lamps.length}`}>

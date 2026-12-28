@@ -17,21 +17,22 @@ const links = [
 ]
 ---
 
-<header class="sticky top-0 z-40 border-b border-transparent transition-colors data-moved:border-line data-moved:bg-ground/90 data-moved:backdrop-blur-md" data-header>
+<header class="sticky top-0 z-40 border-b border-transparent transition-colors data-moved:border-line data-moved:bg-ground/90 data-moved:backdrop-blur-md" data-header transition:persist="header">
   <div class="shell flex h-16 items-center gap-1 sm:gap-2">
     <a href={href()} class="mr-auto flex min-h-10 items-center gap-2.5 pr-2 text-lg font-semibold tracking-tight sm:mr-6">
       <Logo />
       <span class="max-[27rem]:sr-only">{site.name}</span>
     </a>
-    <nav aria-label="Main" class="flex sm:mr-auto">
+    <nav aria-label="Main" class="flex sm:mr-auto" data-nav>
       {
         links.map(({ id, name }) => (
           <a
             href={href(`${id}/`)}
             aria-current={current === id ? "page" : undefined}
-            class="rounded-lg px-2 py-2 text-[0.9375rem] text-soft transition-colors hover:text-ink aria-[current=page]:text-ink sm:px-3"
+            class="group/link relative rounded-lg px-2 py-2 text-[0.9375rem] text-soft transition-colors hover:text-ink aria-[current=page]:text-ink sm:px-3"
           >
-            {name}
+            <span class="absolute inset-0 hidden rounded-lg bg-ink/7 group-aria-[current=page]/link:block" data-pill></span>
+            <span class="relative">{name}</span>
           </a>
         ))
       }
