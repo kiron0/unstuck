@@ -135,6 +135,12 @@
     opacity: 1;
   }
 
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background: color-mix(in oklch, var(--brand) 28%, transparent);
   }
