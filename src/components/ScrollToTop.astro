@@ -4,24 +4,29 @@ import Icon from "@/components/Icon.astro"
 
 <button
   type="button"
-  class="invisible fixed right-5 bottom-5 z-30 grid size-11 place-items-center rounded-xl border bg-card text-soft opacity-0 shadow-lg transition-[opacity,visibility,color] duration-200 hover:text-ink data-on:visible data-on:opacity-100"
+  class="invisible fixed right-4 bottom-4 z-30 grid size-12 translate-y-2 place-items-center rounded-full bg-brand text-brand-ink opacity-0 shadow-lg transition-[opacity,visibility,translate,scale] duration-200 hover:scale-105 data-on:visible data-on:translate-y-0 data-on:opacity-100 sm:right-6 sm:bottom-6"
   aria-label="Back to the top"
+  title="Back to the top"
   data-scroll-top
 >
-  <Icon name="up" />
+  <Icon name="ArrowUp" size={22} />
 </button>
 
 <script>
   import { mount } from "@/scripts/mount.ts"
 
   mount("[data-scroll-top]", (button, signal) => {
-    let last = scrollY
-    const paint = () => {
-      if (Math.abs(scrollY - last) < 8 && scrollY > innerHeight) return
-      button.toggleAttribute("data-on", scrollY < last && scrollY > innerHeight)
-      last = scrollY
-    }
+    const paint = () => button.toggleAttribute("data-on", scrollY > 320)
     addEventListener("scroll", paint, { passive: true, signal })
     button.addEventListener("click", () => scrollTo({ top: 0 }))
+    paint()
   })
 </script>
+
+<style>
+  @media (width >= 64rem) {
+    :global(body.plain) button {
+      right: calc(46% + 1.25rem);
+    }
+  }
+</style>

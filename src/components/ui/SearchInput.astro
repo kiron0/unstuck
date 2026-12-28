@@ -8,7 +8,7 @@ const { label, bare, class: className, ...attributes } = Astro.props
 ---
 
 <div class:list={["relative", className]} data-search-input>
-  <Icon name="search" class:list={["pointer-events-none absolute top-1/2 -translate-y-1/2 text-soft", bare ? "left-4" : "left-3.5"]} />
+  <Icon name="Search" class:list={["pointer-events-none absolute top-1/2 -translate-y-1/2 text-soft", bare ? "left-4" : "left-3.5"]} />
   <Input
     type="text"
     role="searchbox"
@@ -27,7 +27,7 @@ const { label, bare, class: className, ...attributes } = Astro.props
     aria-label="Clear the text"
     data-clear
   >
-    <Icon name="close" size={16} />
+    <Icon name="X" size={16} />
   </button>
 </div>
 

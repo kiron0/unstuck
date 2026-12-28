@@ -34,7 +34,7 @@ const id = `select-${name}`
     popovertarget={`${id}-list`}
   >
     <span class="truncate" data-value>{options[0].name}</span>
-    <Icon name="down" size={16} class="shrink-0 text-soft" />
+    <Icon name="ChevronDown" size={16} class="shrink-0 text-soft" />
   </button>
   <div id={`${id}-list`} popover="auto" role="listbox" aria-label={label} class="menu">
     {
@@ -47,7 +47,7 @@ const id = `select-${name}`
           )}
           <div role="option" tabindex="-1" aria-selected={i === 0 ? "true" : "false"} class="option">
             {option.name}
-            <Icon name="check" size={16} />
+            <Icon name="Check" size={16} />
           </div>
         </>
       ))

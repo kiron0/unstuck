@@ -27,34 +27,34 @@ const block = (label: string, text: string) => {
   return box
 }
 
-const row = (test: Test, verdict: Verdict, open: boolean) => {
-  const item = document.createElement("li")
-  item.className = "border-b last:border-b-0"
-  const box = document.createElement("details")
-  box.open = open
-  const head = document.createElement("summary")
-  head.className = "flex items-center justify-between gap-3 px-4 py-2"
+const describe = (test: Test, verdict: Verdict) => {
+  const box = document.createElement("div")
+  box.className = "grid gap-3 pb-1"
+  const head = document.createElement("p")
+  head.className = "flex items-baseline justify-between gap-3 text-sm"
   const name = document.createElement("span")
+  name.className = "font-medium"
   name.textContent = test.name
   const label = document.createElement("span")
   label.className = `font-mono text-[0.8125rem] ${verdict.ok ? "text-pass" : "text-fail"}`
-  label.textContent = verdict.ok ? `${verdict.label}, ${Math.max(1, Math.round(verdict.ms))} ms` : verdict.label
+  label.textContent = wording(verdict)
   head.append(name, label)
-  const body = document.createElement("div")
-  body.className = "grid gap-3 px-4 pt-1 pb-3"
-  body.append(block("Input", test.input))
-  if (verdict.error) body.append(block("Error", verdict.error))
+  box.append(head, block("Input", test.input))
+  if (verdict.error) box.append(block("Error", verdict.error))
   else {
     const pair = document.createElement("div")
     pair.className = "grid grid-cols-2 gap-3"
     pair.append(block("Expected", test.output))
     if (verdict.got !== undefined) pair.append(block("Your answer", verdict.got))
-    body.append(pair)
+    box.append(pair)
   }
-  box.append(head, body)
-  item.append(box)
-  return item
+  return box
 }
+
+const wording = ({ ok, label, ms }: Verdict) => (ok ? `${label}, ${Math.max(1, Math.round(ms))} ms` : label)
+
+const still = matchMedia("(prefers-reduced-motion: reduce)")
+const pause = () => new Promise((resolve) => setTimeout(resolve, still.matches ? 0 : 140))
 
 mount("[data-workspace]", (root, signal) => {
   const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!
@@ -63,7 +63,8 @@ mount("[data-workspace]", (root, signal) => {
   const resetButton = find<HTMLButtonElement>("reset")
   const summary = find("summary")
   const results = find("results")
-  const verdicts = find("verdicts")
+  const detail = find("verdict")
+  const lamps = [...root.querySelectorAll<HTMLButtonElement>("[data-lamp]")]
   const note = find("fixed-note")
   const intro = find("fix-intro")
 
@@ -71,6 +72,7 @@ mount("[data-workspace]", (root, signal) => {
   let mode: Mode = "solved"
   let running = false
   let large: Test | undefined
+  let outcomes: { test: Test; verdict: Verdict }[] = []
 
   const draftKey = () => `unstuck:code:${slug}:${mode}`
   const original = () => (mode === "solved" ? data!.starter : data!.broken)
@@ -93,6 +95,29 @@ mount("[data-workspace]", (root, signal) => {
   const editor = createEditor(find("editor"), () => void start(), saveDraft)
   signal.addEventListener("abort", editor.destroy)
 
+  const pick = (at?: number) => {
+    lamps.forEach((lamp, i) => lamp.setAttribute("aria-pressed", String(i === at)))
+    detail.replaceChildren(...(at === undefined ? [] : [describe(outcomes[at].test, outcomes[at].verdict)]))
+    results.hidden = at === undefined && note.hidden
+    results.scrollTop = 0
+  }
+
+  const darken = () => {
+    outcomes = []
+    root.dataset.state = "idle"
+    for (const lamp of lamps) {
+      delete lamp.dataset.lit
+      lamp.disabled = true
+      lamp.setAttribute("aria-label", `${lamp.dataset.lamp}: not run yet`)
+    }
+    note.hidden = true
+    pick()
+  }
+
+  lamps.forEach((lamp, i) =>
+    lamp.addEventListener("click", () => pick(lamp.getAttribute("aria-pressed") === "true" ? undefined : i)),
+  )
+
   const getLarge = async () => {
     if (large) return large
     const make = `${data!.gen}\n${seeded}\nfunction solve() { return large(seeded(11)) + "\\n" }`
@@ -100,7 +125,7 @@ mount("[data-workspace]", (root, signal) => {
     if (!input) return
     const output = (await run(data!.solution, input, 20000)).output
     if (output === undefined) return
-    large = { name: "Largest input", input, output }
+    large = { name: "Max test", input, output }
     return large
   }
 
@@ -109,9 +134,8 @@ mount("[data-workspace]", (root, signal) => {
     running = true
     runButton.disabled = true
     summary.textContent = "Running"
-    verdicts.replaceChildren()
-    results.hidden = false
-    note.hidden = true
+    darken()
+    root.dataset.state = "running"
 
     const code = editor.read()
     const at = mode
@@ -125,21 +149,30 @@ mount("[data-workspace]", (root, signal) => {
     for (let i = 0; i < total && !failed; i++) {
       const test = tests[i] ?? (await getLarge())
       if (!test) break
-      const verdict = await judge(code, test, data.limit)
+      const lamp = lamps[i]
+      lamp.dataset.lit = "now"
+      const [verdict] = await Promise.all([judge(code, test, data.limit), pause()])
       if (signal.aborted) return
-      if (!verdict.ok) failed = test.name
+      outcomes.push({ test, verdict })
+      lamp.dataset.lit = verdict.ok ? "pass" : "fail"
+      lamp.disabled = false
+      lamp.setAttribute("aria-label", `${lamp.dataset.lamp}: ${wording(verdict)}`)
       if (verdict.ok) passed++
-      verdicts.append(row(test, verdict, !verdict.ok))
+      else {
+        failed = test.name
+        pick(i)
+      }
     }
 
     const done = !failed && passed >= tests.length
+    root.dataset.state = done ? "pass" : "fail"
     summary.textContent = done ? "All tests passed" : `Failed on ${failed}`
     if (done) {
       saveProgress(slug, at)
       showProgress()
       note.hidden = at !== "fixed"
+      pick()
     }
-    results.scrollTop = results.scrollHeight
     runButton.disabled = false
     running = false
   }
@@ -153,7 +186,7 @@ mount("[data-workspace]", (root, signal) => {
   const show = () => {
     editor.load(readDraft() ?? original())
     intro.hidden = mode !== "fixed"
-    results.hidden = true
+    darken()
     summary.textContent = ""
   }
 
@@ -165,7 +198,7 @@ mount("[data-workspace]", (root, signal) => {
   resetButton.addEventListener("click", () => {
     editor.load(original())
     saveDraft(original())
-    results.hidden = true
+    darken()
     summary.textContent = "Back to the original code"
   })
 

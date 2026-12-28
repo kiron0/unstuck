@@ -17,11 +17,11 @@ interface Props {
   title?: string
   description?: string
   noIndex?: boolean
-  home?: boolean
+  ground?: "sky" | "quiet" | "plain"
   current?: "problems" | "topics" | "quiz"
 }
 
-const { title, description, noIndex, home, current } = Astro.props
+const { title, description, noIndex, ground = "quiet", current } = Astro.props
 ---
 
 <!doctype html>
@@ -35,11 +35,10 @@ const { title, description, noIndex, home, current } = Astro.props
     <link rel="apple-touch-icon" href={href("apple-touch-icon.png")} />
     <link rel="manifest" href={href("manifest.webmanifest")} />
     <Font cssVariable="--font-onest" preload />
-    <Font cssVariable="--font-gabarito" preload />
-    <Font cssVariable="--font-jetbrains" />
+    <Font cssVariable="--font-geist-mono" />
     <ClientRouter fallback="swap" />
   </head>
-  <body class:list={["flex flex-col", !home && "quiet"]}>
+  <body class:list={["flex flex-col", ground]}>
     <Button href="#main" class="absolute top-2 left-2 z-50 -translate-y-20 focus:translate-y-0">Skip to content</Button>
     <Header current={current} />
     <main id="main" class="flex-1">

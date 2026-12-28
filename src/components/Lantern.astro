@@ -1,0 +1,67 @@
+---
+interface Props {
+  number?: number | string
+  label?: string
+}
+
+const { number, label } = Astro.props
+---
+
+<svg viewBox="0 0 48 84" class="lantern" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <path class="string" d="M24 0v12"></path>
+  <path class="cap" d="M15 12h18l2 6H13zM16 56h16l-2 5H18z"></path>
+  <path class="body" d="M13 18h22c6 5 9 12 9 19s-3 14-9 19H13C7 51 4 44 4 37s3-14 9-19Z"></path>
+  <path class="rib" d="M17 18c-4 12-4 26 0 38M31 18c4 12 4 26 0 38"></path>
+  <path class="tail" d="M20 61v12M24 61v19M28 61v12"></path>
+  {number !== undefined && <text x="24" y="43" text-anchor="middle">{number}</text>}
+</svg>
+
+<style>
+  .lantern {
+    display: block;
+    overflow: visible;
+    transform-origin: 50% 0;
+  }
+
+  .body,
+  .cap,
+  .tail,
+  text {
+    transition:
+      fill 250ms,
+      stroke 250ms;
+  }
+
+  .body {
+    fill: var(--tone);
+  }
+
+  .cap {
+    fill: color-mix(in oklch, var(--tone) 55%, #1a1a2e);
+  }
+
+  .rib {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.32);
+    stroke-width: 1.25;
+  }
+
+  .string,
+  .tail {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .string {
+    stroke: var(--soft);
+    stroke-width: 1.5;
+  }
+
+  text {
+    fill: var(--number);
+    font-weight: 600;
+    font-size: 17px;
+  }
+</style>

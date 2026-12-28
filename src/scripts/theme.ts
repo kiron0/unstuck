@@ -11,7 +11,7 @@
 
   const apply = (page: Document) => {
     page.documentElement.classList.toggle("dark", dark)
-    page.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#1b2256" : "#cdd9fb")
+    page.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#1b2256" : "#bccbf6")
   }
 
   const change = (next: boolean, origin?: Element) => {
