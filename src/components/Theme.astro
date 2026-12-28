@@ -1,0 +1,21 @@
+---
+import { createHash } from "node:crypto"
+import theme from "@/scripts/theme.js?raw"
+
+const hash = createHash("sha256").update(theme).digest("base64")
+const policy = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${hash}'`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "worker-src blob:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ")
+---
+
+{import.meta.env.PROD && <meta http-equiv="content-security-policy" content={policy} />}
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="theme-color" content="#f3f5fd" />
+<script is:inline set:html={theme} />

@@ -12,19 +12,17 @@ export interface Verdict {
   ms: number
 }
 
-const source = `
-onmessage = ({ data: { code, input } }) => {
-  let solve
-  try {
-    solve = new Function(code + "\\nreturn typeof solve === 'function' ? solve : undefined")()
-    if (!solve) throw new Error("Keep the name solve, so that the tests can call your function.")
-  } catch (error) {
-    postMessage({ error: String(error) })
-    return
-  }
+const build = (code: string) => `
+const load = () => {
+${code}
+return typeof solve === "function" ? solve : undefined
+}
+onmessage = ({ data }) => {
   const started = performance.now()
   try {
-    const answer = solve(input)
+    const solve = load()
+    if (!solve) throw new Error("Keep the name solve, so that the tests can call your function.")
+    const answer = solve(data)
     postMessage({ output: answer === undefined ? "" : String(answer), ms: performance.now() - started })
   } catch (error) {
     postMessage({ error: String(error), ms: performance.now() - started })
@@ -45,15 +43,14 @@ function seeded(seed) {
 }
 `
 
-let url: string | undefined
-
 export function run(code: string, input: string, limit: number): Promise<{ output?: string; error?: string; ms: number }> {
-  url ??= URL.createObjectURL(new Blob([source], { type: "text/javascript" }))
+  const url = URL.createObjectURL(new Blob([build(code)], { type: "text/javascript" }))
   return new Promise((resolve) => {
-    const worker = new Worker(url!)
+    const worker = new Worker(url)
     const finish = (result: { output?: string; error?: string; ms?: number }) => {
       clearTimeout(timer)
       worker.terminate()
+      URL.revokeObjectURL(url)
       resolve({ ms: 0, ...result })
     }
     let timer = setTimeout(() => finish({ error: "The browser took too long to start the code. Try again." }), 20000)
@@ -61,9 +58,12 @@ export function run(code: string, input: string, limit: number): Promise<{ outpu
       if (!data.ready) return finish(data)
       clearTimeout(timer)
       timer = setTimeout(() => finish({ error: "time", ms: limit }), limit)
-      worker.postMessage({ code, input })
+      worker.postMessage(input)
     }
-    worker.onerror = (event) => finish({ error: event.message || "The code could not start." })
+    worker.onerror = (event) => {
+      const line = Math.min(Math.max(1, event.lineno - 2), code.trimEnd().split("\n").length)
+      finish({ error: `The code has a syntax error near line ${line}.` })
+    }
   })
 }
 
