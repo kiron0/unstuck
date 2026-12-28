@@ -171,6 +171,13 @@ export const topics: Topic[] = [
     signs: ["A limit such as 10^18", "Each value is a fixed sum of the values before", "The same change happens again and again"],
   },
   {
+    slug: "matching",
+    name: "Matching",
+    group: "Advanced",
+    about: "Pair up two groups, and improve the plan along chains of small moves.",
+    signs: ["People and tasks, with a list of who fits what", "You want as many pairs as possible", "An early choice can block a better one later"],
+  },
+  {
     slug: "games",
     name: "Games",
     group: "Advanced",
