@@ -1,0 +1,27 @@
+---
+import Icon from "@/components/Icon.astro"
+---
+
+<button
+  type="button"
+  class="invisible fixed right-5 bottom-5 z-30 grid size-11 place-items-center rounded-xl border bg-card text-soft opacity-0 shadow-lg transition-[opacity,visibility,color] duration-200 hover:text-ink data-on:visible data-on:opacity-100"
+  aria-label="Back to the top"
+  data-scroll-top
+>
+  <Icon name="up" />
+</button>
+
+<script>
+  import { mount } from "@/scripts/mount.ts"
+
+  mount("[data-scroll-top]", (button, signal) => {
+    let last = scrollY
+    const paint = () => {
+      if (Math.abs(scrollY - last) < 8 && scrollY > innerHeight) return
+      button.toggleAttribute("data-on", scrollY < last && scrollY > innerHeight)
+      last = scrollY
+    }
+    addEventListener("scroll", paint, { passive: true, signal })
+    button.addEventListener("click", () => scrollTo({ top: 0 }))
+  })
+</script>
