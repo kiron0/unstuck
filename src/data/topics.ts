@@ -178,6 +178,13 @@ export const topics: Topic[] = [
     signs: ["People and tasks, with a list of who fits what", "You want as many pairs as possible", "An early choice can block a better one later"],
   },
   {
+    slug: "network-flow",
+    name: "Network flow",
+    group: "Advanced",
+    about: "Send as much as possible through a network, and find where it is cheapest to cut.",
+    signs: ["Every connection has a limit or a price", "You ask how much can pass at the same time", "Two places must be separated for the lowest price"],
+  },
+  {
     slug: "games",
     name: "Games",
     group: "Advanced",
