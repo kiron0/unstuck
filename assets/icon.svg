@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="ground" x1="512" y1="64" x2="512" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6580ff"/>
+      <stop offset="0.5" stop-color="#3a53ee"/>
+      <stop offset="1" stop-color="#1e2db4"/>
+    </linearGradient>
+    <radialGradient id="light" cx="512" cy="330" r="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9b8ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#a9b8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="512" y1="64" x2="512" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="512" y1="430" x2="512" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d9e0ff"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="482" cy="318" r="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0a3"/>
+      <stop offset="0.55" stop-color="#ffd84a"/>
+      <stop offset="1" stop-color="#f5ae1b"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0c1566" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <path id="shape" fill="url(#ground)" d="M512 64C864 64 960 160 960 512S864 960 512 960 64 864 64 512 160 64 512 64Z"/>
+  <path fill="url(#light)" d="M512 64C864 64 960 160 960 512S864 960 512 960 64 864 64 512 160 64 512 64Z"/>
+  <path fill="none" stroke="url(#edge)" stroke-width="6" d="M512 67C861 67 957 163 957 512S861 957 512 957 67 861 67 512 163 67 512 67Z"/>
+  <path fill="none" stroke="url(#letter)" stroke-width="122" stroke-linecap="round" filter="url(#soft)" d="M312 478v72a200 200 0 0 0 400 0v-72"/>
+  <circle cx="512" cy="348" r="92" fill="url(#ball)" filter="url(#soft)"/>
+</svg>
