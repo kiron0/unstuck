@@ -2,7 +2,7 @@ name: Check and deploy
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

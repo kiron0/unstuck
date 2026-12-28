@@ -52,7 +52,7 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
 
 ## What gets checked
 
-`bun run verify` runs on every push to `dev` and `main`, and on every pull request. A problem passes when:
+GitHub runs `bun run verify` on every pull request, and again before the site goes live. Pushes to `dev` are not checked, so run it yourself first. A problem passes when:
 
 - The solution matches the slow one on 300 random inputs.
 - The C++, Python and JavaScript versions give the same answers, and finish the largest input in time.
