@@ -5,6 +5,9 @@ import type { GetStaticPaths } from "astro"
 import Icon from "@/components/Icon.astro"
 import Level from "@/components/Level.astro"
 import Workspace from "@/components/Workspace.astro"
+import Choice from "@/components/ui/Choice.astro"
+import CopyButton from "@/components/ui/CopyButton.astro"
+import ExternalLink from "@/components/ui/ExternalLink.astro"
 import { topicBySlug } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
 import { getCode, getProblems, getTests, topicOf, type Problem } from "@/lib/problems.ts"
@@ -66,10 +69,7 @@ const languages = [
                   <div data-copy-scope>
                     <div class="flex items-center justify-between pt-1 pr-1 pl-4 text-sm text-soft">
                       {name}
-                      <button type="button" class="group grid size-9 place-items-center rounded-md hover:text-ink" data-copy aria-label={`Copy: ${name}`}>
-                        <Icon name="copy" size={15} class="group-data-copied:hidden" />
-                        <Icon name="check" size={15} class="hidden text-pass group-data-copied:block" />
-                      </button>
+                      <CopyButton label={`Copy: ${name}`} class="size-9!" />
                     </div>
                     <pre class="overflow-x-auto px-4 pb-3 text-sm leading-relaxed" data-copy-text>{text.trimEnd()}</pre>
                   </div>
@@ -126,13 +126,7 @@ const languages = [
                       <p class="text-[0.9375rem] text-soft">Which technique is it?</p>
                       <div class="mt-2 flex flex-wrap gap-2">
                         {choices.map((slug) => (
-                          <button
-                            type="button"
-                            class="min-h-10 rounded-lg border bg-card px-3 text-[0.9375rem] font-medium hover:border-brand data-[mark=right]:border-pass data-[mark=right]:text-pass data-[mark=wrong]:border-fail data-[mark=wrong]:text-fail"
-                            data-option={slug}
-                          >
-                            {topicBySlug.get(slug)!.name}
-                          </button>
+                          <Choice value={slug}>{topicBySlug.get(slug)!.name}</Choice>
                         ))}
                       </div>
                     </div>
@@ -181,15 +175,7 @@ const languages = [
             {
               languages.map(({ id, lang, source }, i) => (
                 <div id={`code-${id}`} role="tabpanel" aria-labelledby={`tab-${id}`} hidden={i > 0} class="relative" data-copy-scope>
-                  <button
-                    type="button"
-                    class="group absolute top-2 right-2 z-10 grid size-10 place-items-center rounded-lg border bg-card text-soft hover:text-ink"
-                    data-copy
-                    aria-label="Copy the code"
-                  >
-                    <Icon name="copy" size={16} class="group-data-copied:hidden" />
-                    <Icon name="check" size={16} class="hidden text-pass group-data-copied:block" />
-                  </button>
+                  <CopyButton label="Copy the code" class="absolute! top-2 right-2 z-10 border bg-card" />
                   <div class="[&_pre]:overflow-x-auto [&_pre]:p-4" data-copy-text>
                     <Code code={source.trimEnd()} lang={lang} theme="css-variables" />
                   </div>
@@ -208,13 +194,13 @@ const languages = [
       <section class="mt-14 grid gap-px overflow-hidden rounded-xl border bg-line sm:grid-cols-2" aria-label="What next">
         {
           data.practice && (
-            <a href={data.practice.url} class="group bg-card p-5 transition-colors hover:bg-brand-wash/60">
+            <ExternalLink href={data.practice.url} class="group bg-card p-5 transition-colors hover:bg-brand-wash/60">
               <span class="flex items-center justify-between text-sm text-soft">
                 Same idea on Codeforces <Icon name="out" size={15} />
               </span>
               <span class="mt-1 block font-medium">{data.practice.name}</span>
               {data.practice.rating && <span class="mt-0.5 block text-sm text-soft">Rated {data.practice.rating}</span>}
-            </a>
+            </ExternalLink>
           )
         }
         <a href={href(`problems/${next.id}/`)} class="bg-card p-5 transition-colors hover:bg-brand-wash/60">
@@ -227,7 +213,9 @@ const languages = [
 </Base>
 
 <script>
-  for (const box of document.querySelectorAll<HTMLElement>("[data-guess]")) {
+  import { mount } from "@/scripts/mount.ts"
+
+  mount("[data-guess]", (box) => {
     const answer = box.parentElement!.querySelector<HTMLElement>("[data-answer]")!
     answer.hidden = true
     for (const option of box.querySelectorAll<HTMLButtonElement>("[data-option]")) {
@@ -237,5 +225,5 @@ const languages = [
         if (right) answer.hidden = false
       })
     }
-  }
+  })
 </script>
