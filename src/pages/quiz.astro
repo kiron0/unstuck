@@ -24,7 +24,7 @@ const rounds = problems.map((problem) => ({
   current="quiz"
 >
   <div class="shell max-w-[46rem]! pt-12">
-    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">Name the technique</h1>
+    <h1 class="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">Name the technique</h1>
     <p class="mt-4 max-w-[36rem] leading-relaxed text-soft">
       You get one sentence and the limits. Strong coders often know the technique within ten seconds. How long do you need?
     </p>
@@ -33,7 +33,7 @@ const rounds = problems.map((problem) => ({
       <div class="h-1 bg-sunken"><div class="h-full bg-brand transition-[width] duration-300 ease-out" style="width:0" data-bar></div></div>
       <div class="p-5 sm:p-8" data-round>
         <p class="flex justify-between text-sm text-soft"><span data-count></span><span data-score></span></p>
-        <h2 class="mt-5 text-2xl leading-snug font-medium tracking-tight text-balance" data-question></h2>
+        <h2 class="mt-5 text-2xl leading-snug font-semibold tracking-[-0.01em] text-balance" data-question></h2>
         <ul class="text mt-4 flex flex-wrap gap-2 text-sm" data-limits></ul>
         <div class="mt-7 grid gap-2.5 sm:grid-cols-2" data-options></div>
         <template data-option-template><Choice class="min-h-12 px-4" /></template>
@@ -46,7 +46,7 @@ const rounds = problems.map((problem) => ({
         </div>
       </div>
       <div class="p-5 sm:p-8" data-end hidden>
-        <h2 class="text-2xl font-medium tracking-tight" data-total></h2>
+        <h2 class="text-2xl font-semibold tracking-[-0.01em]" data-total></h2>
         <p class="mt-2 text-soft" data-pace></p>
         <div data-missed hidden>
           <h3 class="mt-7 font-medium">Worth another look</h3>

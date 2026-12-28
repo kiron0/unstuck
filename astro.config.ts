@@ -10,7 +10,7 @@ const font = (name: string, cssVariable: `--${string}`, family: string, subsets:
     const file = `${family}-${subset}-wght-normal.woff2`
     const range = css.split("@font-face").find((face) => face.includes(`/${file}`))?.match(/unicode-range: ([^;]+)/)
     if (!range) return []
-    return [{ src: [`${folder}/files/${file}`] as [string], weight: "100 900", style: "normal" as const, unicodeRange: range[1].split(", ") as [string, ...string[]] }]
+    return [{ src: [`${folder}/files/${file}`] as [string], weight: css.match(/font-weight: ([\d ]+)/)![1], style: "normal" as const, unicodeRange: range[1].split(", ") as [string, ...string[]] }]
   })
   return {
     provider: fontProviders.local(),
@@ -31,6 +31,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   fonts: [
     font("Onest", "--font-onest", "onest", ["latin"], ["ui-sans-serif", "system-ui", "sans-serif"]),
+    font("Gabarito", "--font-gabarito", "gabarito", ["latin"], ["ui-sans-serif", "system-ui", "sans-serif"]),
     font("JetBrains Mono", "--font-jetbrains", "jetbrains-mono", ["extra", "latin"], ["ui-monospace", "SF Mono", "Menlo", "monospace"]),
   ],
   vite: { build: { assetsInlineLimit: 0 }, plugins: [tailwindcss()] },

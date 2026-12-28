@@ -47,7 +47,7 @@ const languages = [
   <div class="shell grid items-start gap-x-10 gap-y-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
     <div class="min-w-0">
       <p class="text-sm"><a href={href("problems/")} class="text-soft hover:text-ink">Problems</a></p>
-      <h1 class="mt-2 text-4xl font-medium tracking-tight">{data.title}</h1>
+      <h1 class="mt-2 text-4xl font-semibold tracking-[-0.01em]">{data.title}</h1>
       <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft">
         <Level level={data.level} />
         <span>{data.time} s, {data.memory} MB</span>
@@ -86,7 +86,7 @@ const languages = [
 
     <div class="min-w-0">
       <section aria-labelledby="hints">
-        <h2 id="hints" class="text-2xl font-medium tracking-tight">Stuck? Start small</h2>
+        <h2 id="hints" class="text-2xl font-semibold tracking-[-0.01em]">Stuck? Start small</h2>
         <div class="steps mt-4 grid gap-2.5">
           {
             data.hints.map((hint, i) => (
@@ -103,7 +103,7 @@ const languages = [
       </section>
 
       <section class="mt-14" aria-labelledby="thinking">
-        <h2 id="thinking" class="text-2xl font-medium tracking-tight">How a top coder gets there</h2>
+        <h2 id="thinking" class="text-2xl font-semibold tracking-[-0.01em]">How a top coder gets there</h2>
         <p class="mt-2 leading-relaxed text-soft">Five steps, always in this order. Answer each question yourself before you open it.</p>
         <div class="steps mt-6">
           {
@@ -149,7 +149,7 @@ const languages = [
       </section>
 
       <section class="mt-14" aria-labelledby="solution">
-        <h2 id="solution" class="text-2xl font-medium tracking-tight">Clean solution</h2>
+        <h2 id="solution" class="text-2xl font-semibold tracking-[-0.01em]">Clean solution</h2>
         <details class="panel mt-4 overflow-hidden">
           <summary class="flex min-h-13 items-center gap-2 px-4 font-medium">
             <Icon name="chevron" size={16} class="turn" /> Show the code
