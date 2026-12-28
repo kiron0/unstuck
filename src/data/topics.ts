@@ -45,6 +45,13 @@ export const topics: Topic[] = [
     signs: ["You ask for the next larger or smaller item", "A new item makes older ones useless", "Things open and close in pairs"],
   },
   {
+    slug: "heaps",
+    name: "Heaps",
+    group: "Core",
+    about: "Keep the smallest or largest item on top while other items come and go.",
+    signs: ["You take the best item again and again", "Items keep arriving, and you need an answer after each one", "You want the middle or a fixed share of a growing list"],
+  },
+  {
     slug: "binary-search",
     name: "Binary search",
     group: "Core",
@@ -73,6 +80,20 @@ export const topics: Topic[] = [
     signs: ["A grid, a map or a network", "You want the fewest steps or the lowest cost", "States connect to other states by moves"],
   },
   {
+    slug: "shortest-paths",
+    name: "Shortest paths",
+    group: "Core",
+    about: "Always continue from the cheapest place you have reached, and no price has to be paid twice.",
+    signs: ["Roads have different prices or lengths", "You want the lowest total cost between two places", "A special rule can be used once or a few times"],
+  },
+  {
+    slug: "trees",
+    name: "Trees",
+    group: "Core",
+    about: "Solve each branch on its own, then combine the answers at the point where they meet.",
+    signs: ["Everything is connected, and there are no loops", "Every item has one parent", "There is exactly one path between any two points"],
+  },
+  {
     slug: "strings",
     name: "Strings",
     group: "Core",
@@ -92,6 +113,20 @@ export const topics: Topic[] = [
     group: "Advanced",
     about: "Change single values and ask for running totals, both in a few steps.",
     signs: ["Sums over a list that keeps changing", "You count smaller or larger items so far", "Updates and questions are mixed"],
+  },
+  {
+    slug: "segment-trees",
+    name: "Segment trees",
+    group: "Advanced",
+    about: "Store an answer for every half, quarter and eighth, so that one change repairs only a few of them.",
+    signs: ["Values change, and you ask about ranges", "The answers of two halves combine into the answer of the whole", "A Fenwick tree is not enough, because the answer is not a sum"],
+  },
+  {
+    slug: "tries",
+    name: "Tries",
+    group: "Advanced",
+    about: "Store words or numbers digit by digit, and share every common beginning.",
+    signs: ["Many words or numbers with common beginnings", "You build the best partner one digit at a time", "XOR and the largest result"],
   },
   {
     slug: "bitmask-dp",
