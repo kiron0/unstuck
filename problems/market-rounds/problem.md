@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: One sort, then one look at each stall.
+method:
+  name: The last possible moment
+  spot:
+    - You want the fewest points that touch every range
+    - Each range must be served by some point
+    - Waiting as long as possible costs nothing
+  steps:
+    - Turn each item into a range of allowed moments.
+    - Sort the ranges by their end.
+    - Take the first range that no point touches yet, and put a point at its very end.
+    - Go on with the next range that is not touched.
+  why: >-
+    Some point must lie in the range that ends first. Move this point to the end of the range. Any other range it touched ends later, so it still touches it. So one of the best plans begins with our point, and the same argument works for the rest. There is also a proof from the other side: the ranges that got their own point do not overlap, so each needs one.
+ways:
+  - name: Try every set of moments
+    time: O(2ⁿ × n)
+    note: Up to about 20 stalls. The ends of the ranges are enough.
+  - name: The most popular moment first
+    time: O(n²)
+    note: Sounds good, and is wrong.
+  - name: Sort by the end
+    time: O(n log n)
+    note: One sort, one pass.
+tips:
+  - When a greedy rule seems right, look for a small case that breaks it. Three or four ranges are often enough.
+  - 'Decide what happens at the border: does a point at the very end still count? Here it does.'
+  - Ranges with the same end can come in any order.
+twists:
+  - change: The most stalls that never overlap
+    then: The same sort. Take each stall that starts after the last one you took has closed.
+  - change: Each stall needs two rounds
+    then: Keep the last two moments, and add as many as are missing, as late as possible.
+  - change: Cover a whole day with the fewest stalls
+    then: Sort by the start, and always take the one that reaches farthest.
 practice:
   name: Minimum Number of Arrows to Burst Balloons
   url: https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/

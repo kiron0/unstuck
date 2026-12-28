@@ -33,6 +33,39 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: The sum of n / i over all i grows like n log n.
+method:
+  name: Walk the multiples
+  spot:
+    - You need divisors, or something about them, for all numbers up to `n`
+    - '"Every i-th place" for every `i`'
+    - Testing each pair would mostly fail
+  steps:
+    - Make a counter for each number up to `n`.
+    - For each `i`, step through `i`, `2i`, `3i` and so on, and update the counters.
+    - Read the answer from the counters.
+  why: >-
+    Student `i` touches locker `m` exactly when `i` divides `m`, which means that `m` is a multiple of `i`. The inner loop visits all of these and nothing else. Each touch is counted once, by its own student.
+ways:
+  - name: Test every student for every locker
+    time: O(n²)
+    note: Up to about 10,000 lockers.
+  - name: Find the divisors of each locker up to its root
+    time: O(n × √n)
+    note: A billion steps for a million lockers.
+  - name: Walk the multiples
+    time: O(n log n)
+    note: About 14 million steps for a million lockers.
+tips:
+  - Remember the sum `n/1 + n/2 + n/3 + ...`. It is about `n` times the natural logarithm of `n`.
+  - Two nested loops are not always `n²`. Add up the real number of steps before you give up.
+  - Go through the lockers from left to right and replace the best only when a count is larger. Then ties are right for free.
+twists:
+  - change: The sum of the divisors
+    then: Add `i` in place of `1`.
+  - change: Find all primes
+    then: Walk only the multiples of primes, and cross them out. This is the sieve of Eratosthenes.
+  - change: One huge locker number
+    then: A table is impossible. Test divisors up to the root, or split the number into primes.
 practice:
   name: Counting Divisors
   url: https://cses.fi/problemset/task/1713

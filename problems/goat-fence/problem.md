@@ -33,6 +33,40 @@ complexity:
   time: O(n log n)
   space: O(n)
   why: Sorting takes the most time. Every post is added and removed at most once per side.
+method:
+  name: Two sides and one turn test
+  spot:
+    - You need the tightest shape around many points
+    - Only the outermost points matter
+    - You ask for the area or the length around
+  steps:
+    - Sort the points from left to right, and from bottom to top when they are level.
+    - Walk through them with a stack. While the last two points and the new one turn the wrong way, remove the last one.
+    - Do the same from right to left for the other side.
+    - Put both sides together and add up the products for the area.
+  why: >-
+    If three points in a row turn the wrong way, the middle one lies inside the shape made by the others, so it is no corner. After the pass, all turns go the same way, and no point lies below the line. The first and the last point are always on the outline, so two sides are enough.
+ways:
+  - name: Test each pair as a side
+    time: O(n³)
+    note: Up to about 200 posts. Good for testing.
+  - name: Wrap around, from corner to corner
+    time: O(n × c)
+    note: Quick when the outline has few corners `c`.
+  - name: Sort, then two passes
+    time: O(n log n)
+    note: Good for any number of corners.
+tips:
+  - Use whole numbers and the cross product. No angles, no roots, no rounding.
+  - Decide first whether points on a straight side belong to the outline. That is the difference between `<` and `<=`.
+  - Test all points in one line. Both passes then find the same points.
+twists:
+  - change: The two posts that are farthest apart
+    then: They are corners of the outline. Walk around it with two fingers on opposite sides.
+  - change: Is a new post inside?
+    then: Test the turn at each side. With a sorted outline, a binary search is enough.
+  - change: Count the grid points inside
+    then: Use the area and the number of grid points on the border. This is the theorem of Pick.
 practice:
   name: Convex Hull
   url: https://cses.fi/problemset/task/2195

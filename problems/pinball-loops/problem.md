@@ -33,6 +33,40 @@ complexity:
   time: O(n × m)
   space: O(n + m)
   why: There are n rounds, and each one looks at every lane.
+method:
+  name: Repeat all steps
+  spot:
+    - Values on the way can be negative
+    - You ask whether something can grow forever
+    - Places times lanes is small enough
+  steps:
+    - Give the start the value `0`, and mark all other places as not reached.
+    - Go through all lanes `n - 1` times. If a lane gives a better value for its end, store it.
+    - Go through them once more. If something still improves, there is a loop that pays.
+    - 'Check that this loop matters: the start must reach it, and the goal must be reachable from it.'
+  why: >-
+    After `r` rounds, every place knows a value at least as good as the best way with up to `r` lanes. A way without a loop has at most `n - 1` lanes. So if no loop pays, nothing can improve after that. And if a loop pays, some lane on it can always improve, because all of them quiet at once would mean that the loop wins nothing.
+ways:
+  - name: Try every way
+    time: exponential
+    note: Only for tiny tables.
+  - name: Dijkstra
+    time: wrong here
+    note: A later lane can improve a place that was already settled.
+  - name: All lanes, again and again
+    time: O(n × m)
+    note: Right for all numbers, and it finds the loops.
+tips:
+  - Stop early when a round changes nothing. Most inputs are finished after a few rounds.
+  - Never continue from a place that was not reached. Minus infinity plus a few points must stay minus infinity.
+  - Remove useless places before you start. It is simpler than following a loop afterwards.
+twists:
+  - change: You need the loop itself
+    then: Store the place before each one. Go back `n` steps from the last improvement, and you are on the loop.
+  - change: At most `k` lanes
+    then: Run `k` rounds, and read only from the values of the round before.
+  - change: Exchange rates that are multiplied
+    then: Take logarithms, and the products become sums.
 practice:
   name: Score Attack
   url: https://atcoder.jp/contests/abc061/tasks/abc061_d

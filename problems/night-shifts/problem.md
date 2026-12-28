@@ -33,6 +33,40 @@ complexity:
   time: O(n)
   space: O(1)
   why: Three updates per night, and only the last three values are kept.
+method:
+  name: Remember only what matters
+  spot:
+    - A yes or no at each step
+    - A rule about the last few steps
+    - The number of plans explodes
+  steps:
+    - Ask what the next decision needs to know about the past. Give each case a name.
+    - Write the best total for each case. Before the first night, all of them are `0`.
+    - For each night, say from which old cases every new case can come.
+    - At the end, take the best of all cases.
+  why: >-
+    Two plans in the same case after the same night have the same options from then on. So the one with fewer tips can be thrown away for good. The rules list each way into a case, so the best plan is never lost.
+ways:
+  - name: Try every plan
+    time: O(2ⁿ)
+    note: Up to about 25 nights.
+  - name: A search that remembers night and case
+    time: O(n)
+    note: Easy to write, but deep recursion.
+  - name: Three running numbers
+    time: O(n)
+    note: No extra memory.
+tips:
+  - Say the meaning of each number as a full sentence. "The best total so far when I rest tonight."
+  - Compute all new values from the old ones. If you overwrite one too early, a night is used twice.
+  - 'Try the smallest inputs by hand: one night, two nights, and only zeros.'
+twists:
+  - change: At most `k` nights in a row
+    then: Use `k + 1` cases, or running totals with a window for the maximum.
+  - change: The nights form a circle
+    then: Solve it for each case of the first night, and check that the end fits.
+  - change: You must know which nights
+    then: Store for each night and case where it came from, and walk back.
 practice:
   name: Boredom
   url: https://codeforces.com/problemset/problem/455/A

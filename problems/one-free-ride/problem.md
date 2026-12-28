@@ -33,6 +33,40 @@ complexity:
   time: O(m log m)
   space: O(n + m)
   why: Dijkstra on two copies of the map.
+method:
+  name: Make the rule part of the place
+  spot:
+    - You want the cheapest way
+    - A special rule can be used once, or a few times
+    - The best way depends on whether you still have it
+  steps:
+    - Write down what you need to know besides the place. Here it is one yes or no.
+    - Make a copy of the map for each case. Normal moves stay in their copy, and the special move leads to the next one.
+    - Run Dijkstra on all copies together.
+    - Read the answer from the goal in the right copy.
+  why: >-
+    In the larger map, every way stands for one real trip with one decision about the voucher, and each real trip appears in it. All prices are `0` or more, so Dijkstra is right there. The one-way step between the copies makes sure that the voucher is used at most once.
+ways:
+  - name: Make each bus free in turn
+    time: O(m² log m)
+    note: Only for tiny maps.
+  - name: Dijkstra from both ends
+    time: O(m log m)
+    note: 'Try each bus as the free one: cost to its start plus cost from its end.'
+  - name: Dijkstra on two copies
+    time: O(m log m)
+    note: Also works for other rules, and for more than one voucher.
+tips:
+  - Number the states with a formula, such as `2 × town + used`. Then lists work, and you need no map.
+  - Skip an entry from the heap when a cheaper one was found later. Without this check, the search gets slow.
+  - Prices are positive, so using the voucher is never worse. That is why only the copy without it counts at the end.
+twists:
+  - change: '`k` vouchers'
+    then: Make `k + 1` copies.
+  - change: The voucher halves a price
+    then: The step between the copies costs half, and everything else stays.
+  - change: A tank that holds `c` litres
+    then: The litres left are part of the place. Filling up is a step that costs money and leads to the same town.
 practice:
   name: Flight Discount
   url: https://cses.fi/problemset/task/1195

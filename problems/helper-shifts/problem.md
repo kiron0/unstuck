@@ -33,6 +33,40 @@ complexity:
   time: O(n × k)
   space: O(n + m + k)
   why: The search for one helper looks at every wish at most once.
+method:
+  name: Chains of moves
+  spot:
+    - Two groups, and a list of allowed pairs
+    - Everyone gets at most one partner, or a place has a fixed number of seats
+    - An early choice may block a later one
+  steps:
+    - Take the people one by one.
+    - For each wish, take a free seat if there is one.
+    - If it is full, ask each person there to find another seat in the same way. If someone can move, take their seat.
+    - Look at each shift once for each new person. If the search fails, this person stays out.
+  why: >-
+    Compare your plan with a better one. The places where they differ form chains and rings, and one chain must begin and end with something free. The search would find such a chain. So when no search finds one, no better plan exists. And someone who finds no chain now will not find one later either.
+ways:
+  - name: Try every choice
+    time: exponential
+    note: About 10 helpers.
+  - name: First free seat
+    time: O(k)
+    note: Fast, but often not the best plan.
+  - name: One search for each helper
+    time: O(n × k)
+    note: Enough for a few hundred helpers and some thousand wishes.
+tips:
+  - Clear the marks before each new person. If you do not, later people find closed doors.
+  - Fill free seats first, and ask people to move only after that. The chains get much shorter.
+  - Start the search from the smaller group.
+twists:
+  - change: Every shift must be filled completely
+    then: Add up the room. The plan works when the number of placed helpers equals it.
+  - change: Each pair has a price
+    then: A matching alone is not enough. Look for the cheapest chain each time.
+  - change: The smallest group of helpers and shifts that touches every wish
+    then: With one seat in each shift, its size is the same as the largest number of pairs.
 practice:
   name: School Dance
   url: https://cses.fi/problemset/task/1696

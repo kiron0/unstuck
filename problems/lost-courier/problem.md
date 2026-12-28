@@ -34,10 +34,43 @@ complexity:
   time: O(n)
   space: O(1)
   why: Both walks take at most n steps, and you keep only a few house numbers besides the input.
+method:
+  name: A slow and a fast walker
+  spot:
+    - Every item has exactly one next item
+    - You ask whether a walk repeats, and where
+    - Extra memory is not allowed
+  steps:
+    - Send two walkers from the start, one with one step and one with two steps at a time.
+    - If the fast one falls off the end, there is no loop.
+    - If they meet, put a new walker at the start. Move both by one step until they meet. That is the entrance.
+    - Walk once around to get the length.
+  why: >-
+    Inside the loop, the fast walker comes one house closer with each step, so it cannot jump over the slow one. At the meeting, the slow walker has made `s` steps, and `s` is a whole number of rounds. So a walker from the start and one that is `s` steps ahead are in the same place as soon as both are in the loop, and that is first the case at the entrance.
+ways:
+  - name: Mark each visited house
+    time: O(n) time, O(n) memory
+    note: The simple way. Use it when memory is no issue.
+  - name: Slow and fast
+    time: O(n) time, O(1) memory
+    note: Two extra numbers.
+  - name: Set a new marker after 1, 2, 4, 8 steps
+    time: O(n) time, O(1) memory
+    note: Finds the length directly, with fewer steps.
+tips:
+  - Move first and compare afterwards. Both start at the same house, so an early comparison stops at once.
+  - Give the end a next address that points to itself. Then two steps never leave the list.
+  - Test a loop of length one, a loop that contains the start, and a long tail with a tiny loop.
+twists:
+  - change: The middle of a list
+    then: When the fast walker reaches the end, the slow one is in the middle.
+  - change: One number in a list appears twice
+    then: If all values are valid places, read them as next addresses. The entrance of the loop is the double.
+  - change: Where is the courier after a billion billion steps?
+    then: Find the tail and the loop, and take the remainder. Jumps that double work too.
 practice:
-  name: Books Exchange (hard version)
-  url: https://codeforces.com/problemset/problem/1249/B2
-  rating: 1300
+  name: Linked List Cycle II
+  url: https://leetcode.com/problems/linked-list-cycle-ii/
 bug:
   hints:
     - The samples are kind. In each of them the two couriers happen to meet at the entrance.
