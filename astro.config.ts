@@ -3,8 +3,8 @@ import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? "https://kiron0.github.io",
-  base: process.env.BASE_PATH ?? "/unstuck",
+  site: process.env.SITE_URL ?? "https://unstuck.kiron.dev",
+  base: process.env.BASE_PATH ?? "/",
   trailingSlash: "always",
   integrations: [sitemap()],
   markdown: { syntaxHighlight: false },
