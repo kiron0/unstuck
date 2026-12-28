@@ -1,0 +1,112 @@
+export const groups = ["Basics", "Core", "Advanced"] as const
+
+export interface Topic {
+  slug: string
+  name: string
+  group: (typeof groups)[number]
+  about: string
+  signs: string[]
+}
+
+export const topics: Topic[] = [
+  {
+    slug: "prefix-sums",
+    name: "Prefix sums",
+    group: "Basics",
+    about: "Store running totals, or only the changes, and answer questions about whole ranges in one step.",
+    signs: ["Many questions about the sum of a range", "Many ranges are added before the first question", "Neighbouring answers are almost equal"],
+  },
+  {
+    slug: "hashing",
+    name: "Hashing",
+    group: "Basics",
+    about: "Remember what you have seen, so that one lookup replaces a whole loop.",
+    signs: ["You count pairs, and each item needs one exact partner", "You ask whether something has appeared before", "Only a small part of each value matters"],
+  },
+  {
+    slug: "two-pointers",
+    name: "Two pointers",
+    group: "Basics",
+    about: "Move two ends in one direction only, and cover every useful stretch in a single pass.",
+    signs: ["You want the shortest or longest stretch with a property", "Growing a stretch only helps, and shrinking it only hurts", "The array is sorted and you look for pairs"],
+  },
+  {
+    slug: "linked-lists",
+    name: "Linked lists",
+    group: "Basics",
+    about: "Follow pointers from item to item, and use speed or order in place of extra memory.",
+    signs: ["Every item points to exactly one next item", "You need to find a loop or the middle", "The limits on memory are strict"],
+  },
+  {
+    slug: "stacks",
+    name: "Stacks",
+    group: "Basics",
+    about: "Keep only the items that can still matter, with the newest on top.",
+    signs: ["You ask for the next larger or smaller item", "A new item makes older ones useless", "Things open and close in pairs"],
+  },
+  {
+    slug: "binary-search",
+    name: "Binary search",
+    group: "Core",
+    about: "Guess the answer, check the guess, and throw away half of what is left.",
+    signs: ["You want the smallest value that works, or the largest", "If one value works, everything beyond it works", "Checking a guess is much easier than finding the answer"],
+  },
+  {
+    slug: "greedy",
+    name: "Greedy",
+    group: "Core",
+    about: "Make the choice that a swap argument proves safe, and never look back.",
+    signs: ["You choose an order", "Swapping two neighbours changes only their own cost", "The limits allow sorting and not much more"],
+  },
+  {
+    slug: "dynamic-programming",
+    name: "Dynamic programming",
+    group: "Core",
+    about: "Sum up the past in a small state, and keep the best result for each state.",
+    signs: ["You make a choice at every step", "Different pasts lead to the same future", "You want the best total or the number of ways"],
+  },
+  {
+    slug: "graphs",
+    name: "Graphs",
+    group: "Core",
+    about: "Turn places and moves into points and edges, then search in the right order.",
+    signs: ["A grid, a map or a network", "You want the fewest steps or the lowest cost", "States connect to other states by moves"],
+  },
+  {
+    slug: "strings",
+    name: "Strings",
+    group: "Core",
+    about: "Reuse earlier comparisons to match text against itself or against a pattern.",
+    signs: ["You look for a pattern, a repeat or a mirror", "The string is long, and comparing from scratch is too slow", "Beginnings and endings matter"],
+  },
+  {
+    slug: "union-find",
+    name: "Union-find",
+    group: "Advanced",
+    about: "Merge groups almost for free, and ask at any time whether two things belong together.",
+    signs: ["Groups only merge", "Groups split, but you know all the cuts in advance", "You ask whether two things are connected"],
+  },
+  {
+    slug: "fenwick-trees",
+    name: "Fenwick trees",
+    group: "Advanced",
+    about: "Change single values and ask for running totals, both in a few steps.",
+    signs: ["Sums over a list that keeps changing", "You count smaller or larger items so far", "Updates and questions are mixed"],
+  },
+  {
+    slug: "bitmask-dp",
+    name: "Bitmask DP",
+    group: "Advanced",
+    about: "Store a whole set in one integer, and find the best result for every set.",
+    signs: ["The limit is about 20 or lower", "Only the set of used things matters, not their order", "You assign, pair or visit everything once"],
+  },
+  {
+    slug: "fast-powers",
+    name: "Fast powers",
+    group: "Advanced",
+    about: "Repeat the same step a billion billion times by squaring it.",
+    signs: ["A limit such as 10^18", "Each value is a fixed sum of the values before", "The same change happens again and again"],
+  },
+]
+
+export const topicBySlug = new Map(topics.map((topic) => [topic.slug, topic]))
