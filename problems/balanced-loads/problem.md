@@ -28,7 +28,7 @@ thinking:
   build: >-
     Walk through the crates once with a count for each remainder. Look up the partner before you add the current crate. Each pair is then counted once, at its second crate.
   corners: >-
-    A remainder of `0` needs a partner with `0`, not `k`, so write `(k - r) % k`. In C++ and JavaScript, `-3 % 5` is `-3`, and you want `2`. When a problem mentions negative numbers next to "multiple of", it is testing this.
+    A remainder of `0` needs a partner with `0`, not `k`, so write `(k - r) % k`. In C++ and TypeScript, `-3 % 5` is `-3`, and you want `2`. When a problem mentions negative numbers next to "multiple of", it is testing this.
 complexity:
   time: O(n)
   space: O(n)
@@ -40,7 +40,7 @@ practice:
 bug:
   hints:
     - The samples have no negative tilts. The limits allow them.
-    - What does `-3 % 5` give in JavaScript?
+    - What does `-3 % 5` give in TypeScript?
   broken: const r = tilt % k
   fixed: const r = ((tilt % k) + k) % k
   why: For a negative tilt, `%` returns a negative remainder. It lands under a key that no partner ever looks for. Adding `k` and taking the remainder again moves it into the range from `0` to `k - 1`.

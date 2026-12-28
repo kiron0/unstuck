@@ -25,7 +25,7 @@ const { id, data } = Astro.props.problem
       <button type="button" role="tab" aria-selected="true" class="tab" data-tab="solved">Write it</button>
       <button type="button" role="tab" aria-selected="false" tabindex="-1" class="tab" data-tab="fixed">Find the bug</button>
     </div>
-    <span class="ml-auto pr-2 font-mono text-xs text-soft">JavaScript</span>
+    <span class="ml-auto pr-2 font-mono text-xs text-soft">TypeScript</span>
   </div>
 
   <div class="border-b px-4 py-3 text-sm leading-relaxed text-soft" data-fix-intro hidden>
@@ -60,8 +60,8 @@ const { id, data } = Astro.props.problem
     <div class="border-t p-4" data-fixed-note hidden>
       <p class="font-medium">You found it. This was the line:</p>
       <div class="mt-3 overflow-x-auto rounded-lg border py-2 text-[0.8125rem] [&_code]:whitespace-pre">
-        <p class="min-w-max bg-fail/12 px-3 py-1"><Code code={`- ${data.bug.broken}`} lang="js" theme="css-variables" inline /></p>
-        <p class="min-w-max bg-pass/12 px-3 py-1"><Code code={`+ ${data.bug.fixed}`} lang="js" theme="css-variables" inline /></p>
+        <p class="min-w-max bg-fail/12 px-3 py-1"><Code code={`- ${data.bug.broken}`} lang="ts" theme="css-variables" inline /></p>
+        <p class="min-w-max bg-pass/12 px-3 py-1"><Code code={`+ ${data.bug.fixed}`} lang="ts" theme="css-variables" inline /></p>
       </div>
       <p class="text mt-3 text-[0.9375rem] leading-relaxed text-soft" set:html={inline(data.bug.why)} />
     </div>

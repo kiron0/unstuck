@@ -28,7 +28,7 @@ thinking:
   build: >-
     Put five neighbouring values into a vector. One 5 × 5 matrix moves it forward by one stair, so its power moves it forward by many. Square the matrix again and again, and multiply in the squares that match the bits of the exponent.
   corners: >-
-    The rule starts at `n = 5`. For smaller stairs, use the values 1, 1, 2, 4, 7. In C++, take the remainder after every product. In JavaScript, `n` does not fit into a normal number, so read it as a `BigInt`.
+    The rule starts at `n = 5`. For smaller stairs, use the values 1, 1, 2, 4, 7. In C++, take the remainder after every product. In TypeScript, `n` does not fit into a normal number, so read it as a `BigInt`.
 complexity:
   time: O(5³ log n)
   space: O(5²)
@@ -40,7 +40,7 @@ practice:
 bug:
   hints:
     - Small inputs are all correct. Try `n = 9007199254740993`.
-    - What is the largest whole number that JavaScript can store exactly?
+    - What is the largest whole number that TypeScript can store exactly?
   broken: const n = BigInt(parseInt(input))
   fixed: const n = BigInt(input)
   why: "`parseInt` returns a normal number, which is exact only up to `2^53`. The digits are lost before `BigInt` sees them. Pass the text to `BigInt` directly."

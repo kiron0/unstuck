@@ -28,9 +28,9 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
    | File | What it holds |
    | --- | --- |
    | `problem.md` | The statement, hints, thinking steps, quiz and bug |
-   | `solution.cpp`, `solution.py`, `solution.js` | Clean solutions |
-   | `brute.js` | A slow solution that is easy to trust |
-   | `gen.js` | Random small inputs, and one large one |
+   | `solution.cpp`, `solution.py`, `solution.ts` | Clean solutions |
+   | `brute.ts` | A slow solution that is easy to trust |
+   | `gen.ts` | Random small inputs, and one large one |
    | `input/`, `output/` | The samples, then the hidden tests |
 
 3. Check it. `--write` also fills in the expected outputs.
@@ -46,16 +46,17 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
 - **Your own story.** Don't copy or translate a statement from another site. Link to a related problem in `practice` instead.
 - **Thinking that teaches.** Say how someone finds the idea, not only what the idea is.
 - **Hints that go slowly.** The first one only points at the waste. The last one stops before the code.
-- **A bug worth finding.** It changes one line of `solution.js`, passes the samples and fails a hidden test.
-- **Small test files.** Keep each one under 64 KB. Big inputs come from `large` in `gen.js`.
+- **A bug worth finding.** It changes one line of `solution.ts`, passes the samples and fails a hidden test.
+- **Small test files.** Keep each one under 64 KB. Big inputs come from `large` in `gen.ts`.
 - **Plain words.** Use short sentences.
 
 ## What gets checked
 
 GitHub runs `bun run verify` on every pull request, and again before the site goes live. Pushes to `dev` are not checked, so run it yourself first. A problem passes when:
 
+- The TypeScript files have no type errors.
 - The solution matches the slow one on 300 random inputs.
-- The C++, Python and JavaScript versions give the same answers, and finish the largest input in time.
+- The C++, Python and TypeScript versions give the same answers, and finish the largest input in time.
 - The broken version passes the samples and fails a hidden test.
 
 If you changed the site, run `bun run build` too.

@@ -43,8 +43,18 @@ function seeded(seed) {
 }
 `
 
-export function run(code: string, input: string, limit: number): Promise<{ output?: string; error?: string; ms: number }> {
-  const url = URL.createObjectURL(new Blob([build(code)], { type: "text/javascript" }))
+const syntaxError = (line: number) => `The code has a syntax error near line ${line}.`
+
+export async function run(code: string, input: string, limit: number): Promise<{ output?: string; error?: string; ms: number }> {
+  const { compile } = await import("@/lib/compile.ts")
+  let script: string
+  try {
+    script = compile(code)
+  } catch (error) {
+    const line = (error as { loc?: { line: number } }).loc?.line ?? 1
+    return { error: syntaxError(line), ms: 0 }
+  }
+  const url = URL.createObjectURL(new Blob([build(script)], { type: "text/javascript" }))
   return new Promise((resolve) => {
     const worker = new Worker(url)
     const finish = (result: { output?: string; error?: string; ms?: number }) => {
@@ -62,7 +72,7 @@ export function run(code: string, input: string, limit: number): Promise<{ outpu
     }
     worker.onerror = (event) => {
       const line = Math.min(Math.max(1, event.lineno - 2), code.trimEnd().split("\n").length)
-      finish({ error: `The code has a syntax error near line ${line}.` })
+      finish({ error: syntaxError(line) })
     }
   })
 }

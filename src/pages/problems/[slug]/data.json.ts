@@ -7,12 +7,12 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 export const GET: APIRoute<{ problem: Problem }> = ({ props: { problem } }) => {
-  const { js, gen, starter, broken } = getCode(problem)
+  const { ts, gen, starter, broken } = getCode(problem)
   return Response.json({
     tests: getTests(problem),
     samples: problem.data.samples,
     limit: problem.data.time * 1000,
-    solution: js,
+    solution: ts,
     gen,
     starter,
     broken,

@@ -40,8 +40,8 @@ bug:
   hints:
     - All speeds in the samples are different. Try `2 2 2`.
     - Which ranks should the sum include for a runner with rank 5?
-  broken: const below = rank.get(speed)
-  fixed: const below = rank.get(speed) - 1
+  broken: const below = own
+  fixed: const below = own - 1
   why: The sum up to a runner's own rank includes earlier runners with the same speed. They are not slower, so the sum has to end one rank lower.
 ---
 Before a race, `n` runners stand in a line. A coach wants to pick three of them for a photo, without changing their order in the line. From left to right, each of the three must be **strictly faster** than the one before.
