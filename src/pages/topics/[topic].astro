@@ -19,7 +19,7 @@ const problems = (await getProblems()).filter((problem) => problem.data.topic ==
 <Base title={topic.name} description={topic.about} current="topics">
   <div class="shell pt-12">
     <p class="text-sm"><a href={href("topics/")} class="text-soft hover:text-ink">Topics</a> <span class="text-soft">/ {topic.group}</span></p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">{topic.name}</h1>
+    <h1 class="mt-3 text-4xl font-medium tracking-tight sm:text-5xl">{topic.name}</h1>
     <p class="mt-4 max-w-[38rem] text-lg leading-relaxed text-soft">{topic.about}</p>
 
     <section class="mt-12">

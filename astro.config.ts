@@ -31,8 +31,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   fonts: [
     font("Onest", "--font-onest", "onest", ["latin"], ["ui-sans-serif", "system-ui", "sans-serif"]),
-    font("Gabarito", "--font-gabarito", "gabarito", ["latin"], ["ui-sans-serif", "system-ui", "sans-serif"]),
-    font("JetBrains Mono", "--font-jetbrains", "jetbrains-mono", ["extra", "latin"], ["ui-monospace", "SF Mono", "Menlo", "monospace"]),
+    font("Geist Mono", "--font-geist-mono", "geist-mono", ["extra", "latin"], ["ui-monospace", "SF Mono", "Menlo", "monospace"]),
   ],
   vite: { build: { assetsInlineLimit: 0 }, plugins: [tailwindcss()] },
 })

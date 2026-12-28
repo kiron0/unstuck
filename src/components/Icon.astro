@@ -1,39 +1,14 @@
 ---
-interface Props {
-  name: keyof typeof icons
-  size?: number
-  class?: string
-}
+import type { HTMLAttributes } from "astro/types"
 
-const icons = {
-  arrow: "M5 12h14m-6-6 6 6-6 6",
-  chevron: "m9 6 6 6-6 6",
-  down: "m6 9 6 6 6-6",
-  up: "m6 15 6-6 6 6",
-  close: "m6 6 12 12M18 6 6 18",
-  search: "m20 20-4.2-4.2M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",
-  sun: "M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
-  moon: "M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z",
-  play: "M7 4.8v14.4L19 12 7 4.8Z",
-  reset: "M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10",
-  copy: "M9 9h9.5v11H9zM15 9V4H5v11h4",
-  check: "m5 12.5 4.5 4.5L19 7.5",
-  out: "M8 6h10v10M18 6 6 18",
-  next: "M8 5v14l9-7-9-7Z",
-}
+type Glyph = typeof import("@/assets/icons/X.svg").default
+type Props = HTMLAttributes<"svg"> & { name: string; size?: number }
 
-const { name, size = 18, class: className } = Astro.props
+const icons = import.meta.glob<Glyph>("../assets/icons/*.svg", { eager: true, import: "default" })
+
+const { name, size = 18, ...attributes } = Astro.props
+const Glyph = icons[`../assets/icons/${name}.svg`]
+if (!Glyph) throw new Error(`There is no icon called ${name}.`)
 ---
 
-<svg
-  class={className}
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.75"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"><path d={icons[name]}></path></svg
->
+<Glyph aria-hidden="true" focusable="false" width={size} height={size} {...attributes} />

@@ -35,8 +35,7 @@ const { title, description, noIndex, home, current } = Astro.props
     <link rel="apple-touch-icon" href={href("apple-touch-icon.png")} />
     <link rel="manifest" href={href("manifest.webmanifest")} />
     <Font cssVariable="--font-onest" preload />
-    <Font cssVariable="--font-gabarito" preload />
-    <Font cssVariable="--font-jetbrains" />
+    <Font cssVariable="--font-geist-mono" />
     <ClientRouter fallback="swap" />
   </head>
   <body class:list={["flex flex-col", !home && "quiet"]}>
