@@ -1,0 +1,8 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+type Props = HTMLAttributes<"a">
+const { class: className, ...attributes } = Astro.props
+---
+
+<a class={className} target="_blank" rel="noopener" {...attributes}><slot /><span class="sr-only"> (opens in a new tab)</span></a>
