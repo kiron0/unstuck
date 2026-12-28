@@ -5,6 +5,7 @@ import type { GetStaticPaths } from "astro"
 import Icon from "@/components/Icon.astro"
 import Lantern from "@/components/Lantern.astro"
 import Level from "@/components/Level.astro"
+import Row from "@/components/Row.astro"
 import Workspace from "@/components/Workspace.astro"
 import Choice from "@/components/ui/Choice.astro"
 import CopyButton from "@/components/ui/CopyButton.astro"
@@ -31,6 +32,7 @@ interface Props {
 
 const { problem, next } = Astro.props
 const { data } = problem
+const { method, ways, tips, twists } = data
 const { Content } = await render(problem)
 const code = getCode(problem)
 const samples = getTests(problem).slice(0, data.samples)
@@ -218,6 +220,64 @@ const languages = [
           </div>
         </details>
       </section>
+
+      {method && ways && tips && twists && (
+        <section class="mt-14" aria-labelledby="method">
+          <h2 id="method" class="text-2xl font-medium tracking-tight">Keep the method</h2>
+          <p class="mt-2 leading-relaxed text-soft">What you can take with you to the next problem. Open it when you are done with this one.</p>
+          <div class="panel mt-4 divide-y overflow-hidden">
+            <details>
+              <Row title="The method" />
+              <div class="px-4 pb-5">
+                <h3 class="text-lg font-medium">{method.name}</h3>
+                <p class="mt-3 text-[0.9375rem] text-soft">You can use it when</p>
+                <ul class="mt-1.5 grid gap-1.5">
+                  {method.spot.map((sign) => <li class="text flex gap-2.5 leading-relaxed"><Icon name="Check" size={16} class="mt-1.5 shrink-0 text-soft" /><span set:html={inline(sign)} /></li>)}
+                </ul>
+                <p class="mt-5 text-[0.9375rem] text-soft">How it goes</p>
+                <ol class="mt-1.5 grid gap-2">
+                  {method.steps.map((step, i) => <li class="text flex gap-2.5 leading-relaxed"><span class="w-4 shrink-0 text-soft tabular-nums">{i + 1}</span><span set:html={inline(step)} /></li>)}
+                </ol>
+              </div>
+            </details>
+            <details>
+              <Row title="Why it is correct" />
+              <p class="text px-4 pb-5 leading-relaxed" set:html={inline(method.why)} />
+            </details>
+            <details>
+              <Row title="All the ways, compared" />
+              <ul class="divide-y px-4 pb-2">
+                {ways.map(({ name, time, note }) => (
+                  <li class="py-3 first:pt-0">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <span class="font-medium" set:html={inline(name)} />
+                      <span class="font-mono text-sm text-soft">{time}</span>
+                    </div>
+                    <p class="text mt-0.5 leading-relaxed text-soft" set:html={inline(note)} />
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <details>
+              <Row title="Tips" />
+              <ul class="divide-y px-4 pb-2">
+                {tips.map((tip) => <li class="text py-3 leading-relaxed first:pt-0" set:html={inline(tip)} />)}
+              </ul>
+            </details>
+            <details>
+              <Row title="If the task changes" />
+              <dl class="divide-y px-4 pb-2">
+                {twists.map(({ change, then }) => (
+                  <div class="text py-3 leading-relaxed first:pt-0">
+                    <dt class="font-medium" set:html={inline(change)} />
+                    <dd class="mt-0.5 text-soft" set:html={inline(then)} />
+                  </div>
+                ))}
+              </dl>
+            </details>
+          </div>
+        </section>
+      )}
 
       <section class="mt-14 grid gap-px overflow-hidden rounded-xl border bg-line sm:grid-cols-2" aria-label="What next">
         {
