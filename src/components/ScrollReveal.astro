@@ -14,6 +14,7 @@
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting) continue
           watcher.unobserve(target)
+          if (!target.classList.contains("reveal-wait")) continue
           target.classList.remove("reveal-wait")
           ;(target as HTMLElement).style.setProperty("--turn", String(Math.min(turn++, 7)))
           target.classList.add("reveal-in")
