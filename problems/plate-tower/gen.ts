@@ -20,3 +20,7 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 200000, "ABCDEFG", 0)
 }
+
+function edges(random: Random) {
+  return ["A", "a", "aA", "Aa", "AA", "aa", "Ab", "AaBb", "ABab", "AbBa", `${"A".repeat(100000)}${"a".repeat(100000)}`, "Aa".repeat(100000), "A".repeat(200000), "a".repeat(200000), "aAa".repeat(66666), build(random, 200000, "AB", 1)]
+}

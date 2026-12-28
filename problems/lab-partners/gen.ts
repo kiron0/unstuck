@@ -13,3 +13,8 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 16, 1000)
 }
+
+function edges(random: Random) {
+  const all = (value: number) => `16\n${Array.from({ length: 16 }, (_, i) => Array.from({ length: 16 }, (_, j) => (i === j ? 0 : value)).join(" ")).join("\n")}`
+  return ["2\n0 1000\n1000 0", "2\n0 0\n0 0", all(0), all(1000), build(random, 16, 1), build(random, 16, 1000), build(random, 14, 1000)]
+}

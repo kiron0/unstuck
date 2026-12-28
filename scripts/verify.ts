@@ -4,11 +4,11 @@ import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { parse } from "yaml"
 import { problemSchema } from "../src/lib/schema.ts"
-import { makeInputs, runTs, runProgram, same } from "./run.ts"
+import { makeEdges, makeInputs, runTs, runProgram, same } from "./run.ts"
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { write: { type: "boolean", default: false } },
+  options: { write: { type: "boolean", default: false }, seed: { type: "string", default: "7" } },
 })
 
 const root = join(import.meta.dirname, "..", "problems")
@@ -20,9 +20,10 @@ const slugs = positionals.length
       .map((entry) => entry.name)
       .sort()
 
-const SMALL_CASES = 300
-const PROGRAM_CASES = 20
+const SMALL_CASES = 1000
+const PROGRAM_CASES = 50
 const PYTHON_FACTOR = 5
+const EDGE_BRUTE_LIMIT = 1500
 const MAX_TEST_BYTES = 64 * 1024
 
 class Failure extends Error {}
@@ -49,6 +50,8 @@ async function verify(slug: string) {
   const problem = parsed.data
   for (const heading of ["## Input", "## Output", "## Limits"]) check(body.includes(heading), `problem.md has no "${heading}" part.`)
 
+  for (const part of ["method", "ways", "tips", "twists"] as const) check(problem[part], `problem.md has no ${part}. See "What goes into problem.md" in CONTRIBUTING.md.`)
+
   const limit = problem.time * 1000
   const solution = read("solution.ts")
   const brute = read("brute.ts")
@@ -56,7 +59,7 @@ async function verify(slug: string) {
   check(solution.split(problem.bug.fixed).length === 2, "bug.fixed must appear exactly once in solution.ts.")
   const buggy = solution.replace(problem.bug.fixed, () => problem.bug.broken)
 
-  const small = makeInputs(gen, "small", SMALL_CASES, 7)
+  const small = makeInputs(gen, "small", SMALL_CASES, Number(values.seed))
   const [slow, fast] = await Promise.all([runTs(brute, small, 30000), runTs(solution, small, 30000)])
   check(!slow.error, `brute.ts: ${slow.error}`)
   check(!fast.error, `solution.ts: ${fast.error}`)
@@ -80,6 +83,17 @@ async function verify(slug: string) {
     if (!error) expectSame(`brute.ts on test ${i + 1}`, input, outputs[0], wanted[i])
   }
 
+  check(gen.includes("function edges("), "gen.ts has no edges(). Return the smallest and largest inputs, ties and worst cases there.")
+  const edges = await Promise.all(
+    makeEdges(gen, 5).map(async (input, i) => {
+      const { outputs, error, ms } = await runTs(solution, [input], limit)
+      check(!error, `solution.ts on edge ${i + 1}: ${error}\ninput:\n${short(input)}`)
+      const plain = await runTs(brute, [input], EDGE_BRUTE_LIMIT)
+      if (!plain.error) expectSame(`solution.ts on edge ${i + 1}`, input, outputs[0], plain.outputs[0])
+      return { input, want: outputs[0], ms, compared: !plain.error }
+    }),
+  )
+
   const binary = join(build, slug)
   const compiled = await runProgram("g++", ["-O2", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-o", binary, join(folder, "solution.cpp")], "", 60000)
   check(!compiled.error, `solution.cpp does not compile cleanly.\n${compiled.error}`)
@@ -91,9 +105,10 @@ async function verify(slug: string) {
   const cases = [
     ...inputs.map((input, i) => ({ input, want: wanted[i] })),
     ...small.slice(0, PROGRAM_CASES).map((input, i) => ({ input, want: slow.outputs[i] })),
+    ...edges,
     { input: big, want: reference.outputs[0] },
   ]
-  const times: Record<string, number> = { ts: reference.ms }
+  const times: Record<string, number> = { ts: Math.max(reference.ms, ...edges.map(({ ms }) => ms)) }
   const programs = [
     { name: "cpp", command: binary, args: [], limit },
     { name: "py", command: "python3", args: [join(folder, "solution.py")], limit: limit * PYTHON_FACTOR },
@@ -103,7 +118,7 @@ async function verify(slug: string) {
       const { outputs, error, ms } = await runProgram(program.command, program.args, input, program.limit)
       check(!error, `solution.${program.name}: ${error}\ninput:\n${short(input)}`)
       expectSame(`solution.${program.name}`, input, outputs[0], want)
-      times[program.name] = ms
+      times[program.name] = Math.max(times[program.name] ?? 0, ms)
     }
   }
   for (const [i, input] of inputs.entries()) {
@@ -127,6 +142,7 @@ async function verify(slug: string) {
 
   return Object.entries(times)
     .map(([name, ms]) => `${name} ${Math.round(ms)} ms`)
+    .concat(`${edges.length} edges, ${edges.filter(({ compared }) => compared).length} checked by the slow one`)
     .join(", ")
 }
 
@@ -143,7 +159,7 @@ async function work() {
   for (let slug = queue.shift(); slug; slug = queue.shift()) {
     try {
       const times = await verify(slug)
-      console.log(`PASS  ${slug.padEnd(22)} large input: ${times}`)
+      console.log(`PASS  ${slug.padEnd(22)} slowest: ${times}`)
     } catch (error) {
       if (!(error instanceof Failure)) throw error
       failed++

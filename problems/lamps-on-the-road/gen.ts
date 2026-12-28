@@ -10,3 +10,8 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 200000, 5000, 1000000000)
 }
+
+function edges() {
+  const list = (k: number, house: (i: number) => number) => `200000 ${k}\n${Array.from({ length: 200000 }, (_, i) => house(i)).join(" ")}`
+  return ["1 1\n0", "2 1\n0 1000000000", "2 1\n0 999999999", "2 2\n5 5", "3 1\n10 9 8", list(1, () => 1000000000), list(200000, (i) => 5000 * i), list(199999, (i) => 5000 * i), list(1, (i) => 5000 * i), list(1000, (i) => 200000 - i)]
+}

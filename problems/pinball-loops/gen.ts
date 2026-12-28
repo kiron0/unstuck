@@ -19,3 +19,20 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 1000, 5000, -1000000, 1000)
 }
+
+function edges() {
+  const chain = (points: number) => Array.from({ length: 999 }, (_, i) => `${i + 1} ${i + 2} ${points}`)
+  const table = (lanes: string[]) => `1000 ${lanes.length}\n${lanes.join("\n")}`
+  return [
+    "2 1\n1 2 -1000000",
+    "2 2\n1 2 5\n1 1 0",
+    "2 2\n1 2 5\n1 1 1",
+    "3 3\n1 3 5\n1 2 1\n2 2 1",
+    "3 3\n2 3 5\n2 2 9\n1 3 4",
+    table(chain(1000000).reverse()),
+    table(chain(-1000000)),
+    table([...chain(-1).reverse(), "999 1 998"]),
+    table([...chain(-1).reverse(), "999 1 999"]),
+    table([...chain(1000000).reverse(), ...Array<string>(4001).fill("5 5 0")]),
+  ]
+}

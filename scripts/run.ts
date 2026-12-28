@@ -33,16 +33,26 @@ export function runTs(code: string, inputs: string[], limit: number): Promise<Ou
   })
 }
 
-export function makeInputs(code: string, kind: "small" | "large", count: number, seed: number): string[] {
+function seeded(seed: number) {
   let state = seed
-  const random = (low: number, high: number) => {
+  return (low: number, high: number) => {
     state = (state + 0x6d2b79f5) | 0
     let t = Math.imul(state ^ (state >>> 15), 1 | state)
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return low + Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * (high - low + 1))
   }
-  const make = new Function(`${compile(code)}\nreturn ${kind}`)() as (random: (low: number, high: number) => number) => string
+}
+
+const load = (code: string, name: string) => new Function(`${compile(code)}\nreturn ${name}`)()
+
+export function makeInputs(code: string, kind: "small" | "large", count: number, seed: number): string[] {
+  const make = load(code, kind)
+  const random = seeded(seed)
   return Array.from({ length: count }, () => `${make(random)}\n`)
+}
+
+export function makeEdges(code: string, seed: number): string[] {
+  return load(code, "edges")(seeded(seed)).map((input: string) => `${input}\n`)
 }
 
 export function runProgram(command: string, args: string[], input: string, limit: number): Promise<Outcome> {

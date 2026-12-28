@@ -8,7 +8,7 @@ int main() {
     int n, q;
     cin >> n >> q;
     vector<int> before(n + 1);
-    unordered_map<int, int> latest;
+    map<int, int> latest;
     for (int sock = 1; sock <= n; sock++) {
         int colour;
         cin >> colour;

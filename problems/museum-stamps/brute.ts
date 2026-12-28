@@ -1,7 +1,7 @@
 function solve(input: string) {
   const [n, s, ...museums] = input.trim().split(/\s+/).map(Number)
   let best = 0
-  for (let plan = 0; plan < 1 << n; plan++) {
+  for (let plan = 0; plan < 2 ** n; plan++) {
     let money = s
     let stamps = 0
     let fine = true

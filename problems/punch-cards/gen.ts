@@ -9,3 +9,9 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 200000, 1073741823)
 }
+
+function edges() {
+  const top = 1073741823
+  const list = (card: (i: number) => number) => `200000\n${Array.from({ length: 200000 }, (_, i) => card(i)).join(" ")}`
+  return ["2\n0 0", `2\n0 ${top}`, "2\n1 536870912", list((i) => (i % 2 ? top : 0)), list(() => top), list(() => 0), list((i) => (i ? 0 : 536870912)), list((i) => 1 << (i % 30))]
+}

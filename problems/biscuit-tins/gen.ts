@@ -11,3 +11,16 @@ function small(random: Random) {
 function large(random: Random) {
   return build(random, 50000, 20, 40, 1, 50000)
 }
+
+function edges(random: Random) {
+  const list = (length: number, first: number) => Array.from({ length }, (_, i) => first + i).join(" ")
+  return [
+    "1 1\n1\n1",
+    "1 1\n50000\n1",
+    "3 1\n1\n1 1 1",
+    `50000 20\n${list(20, 1)}\n${Array(50000).fill(50000).join(" ")}`,
+    `49999 20\n${list(20, 1)}\n${Array(49999).fill(49999).join(" ")}`,
+    `50000 20\n${list(20, 49981)}\n${list(50000, 1)}`,
+    build(random, 50000, 20, 2, 49000, 50000),
+  ]
+}
