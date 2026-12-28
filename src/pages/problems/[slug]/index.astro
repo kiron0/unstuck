@@ -3,6 +3,7 @@ import { Code } from "astro:components"
 import { render } from "astro:content"
 import type { GetStaticPaths } from "astro"
 import Icon from "@/components/Icon.astro"
+import Lantern from "@/components/Lantern.astro"
 import Level from "@/components/Level.astro"
 import Workspace from "@/components/Workspace.astro"
 import Choice from "@/components/ui/Choice.astro"
@@ -10,6 +11,7 @@ import CopyButton from "@/components/ui/CopyButton.astro"
 import ExternalLink from "@/components/ui/ExternalLink.astro"
 import { topicBySlug } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
+import { budgetOf } from "@/lib/budget.ts"
 import { getCode, getProblems, getTests, topicOf, type Problem } from "@/lib/problems.ts"
 import { stages } from "@/lib/schema.ts"
 import { href, inline } from "@/lib/site.ts"
@@ -36,6 +38,21 @@ const topic = topicOf(problem)
 
 const choices = [data.topic, ...data.quiz.options].sort((a, b) => topicBySlug.get(a)!.name.localeCompare(topicBySlug.get(b)!.name))
 
+const budget = budgetOf(problem.body ?? "", data.time)
+
+const firstLine = problem.body?.split("## Input")[1]?.trim().match(/^(?:The first line has|One line with(?: the string)?) (.+?)\./)?.[1] ?? ""
+const names = [...firstLine.matchAll(/`(\w+)`/g)].map((match) => match[1])
+
+const markUp = (text: string) => {
+  const [first, ...lines] = text.trimEnd().split("\n")
+  const values = first.split(" ")
+  if (values.length !== names.length) return { values: [], rest: text.trimEnd() }
+  return { values: values.map((value, i) => ({ name: names[i], value })), rest: lines.map((line) => `\n${line}`).join("") }
+}
+
+const platforms: Record<string, string> = { "codeforces.com": "Codeforces", "leetcode.com": "LeetCode", "cses.fi": "CSES", "atcoder.jp": "AtCoder" }
+const platform = data.practice && platforms[new URL(data.practice.url).hostname]
+
 const languages = [
   { id: "cpp", name: "C++", lang: "cpp", source: code.cpp },
   { id: "py", name: "Python", lang: "python", source: code.py },
@@ -43,9 +60,9 @@ const languages = [
 ] as const
 ---
 
-<Base title={data.title} description={data.summary} current="problems">
-  <div class="shell grid items-start gap-x-10 gap-y-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
-    <div class="min-w-0">
+<Base title={data.title} description={data.summary} current="problems" ground="plain">
+  <div class="split" data-linked>
+    <div class="min-w-0 pt-8">
       <p class="text-sm"><a href={href("problems/")} class="text-soft hover:text-ink">Problems</a></p>
       <h1 class="mt-2 text-4xl font-medium tracking-tight">{data.title}</h1>
       <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft">
@@ -71,7 +88,7 @@ const languages = [
                       {name}
                       <CopyButton label={`Copy: ${name}`} class="size-9!" />
                     </div>
-                    <pre class="overflow-x-auto px-4 pb-3 text-sm leading-relaxed" data-copy-text>{text.trimEnd()}</pre>
+                    <pre class="overflow-x-auto px-4 pb-3 text-sm leading-relaxed" data-copy-text>{name === "Output" ? text.trimEnd() : <Fragment>{markUp(text).values.map(({ name, value }, i) => <Fragment>{i > 0 && " "}<span data-var={name}>{value}</span></Fragment>)}{markUp(text).rest}</Fragment>}</pre>
                   </div>
                 ))}
               </div>
@@ -82,9 +99,9 @@ const languages = [
       </div>
     </div>
 
-    <div class="min-w-0 lg:row-span-2 lg:h-full"><Workspace problem={problem} /></div>
+    <div class="night min-w-0"><Workspace problem={problem} /></div>
 
-    <div class="min-w-0">
+    <div class="min-w-0 pb-4">
       <section aria-labelledby="hints">
         <h2 id="hints" class="text-2xl font-medium tracking-tight">Stuck? Start small</h2>
         <div class="steps mt-4 grid gap-2.5">
@@ -108,15 +125,10 @@ const languages = [
         <div class="steps mt-6">
           {
             stages.map(({ key, name, asks }, i) => (
-              <details class="group/step relative pb-6 pl-12 last:pb-0" data-stage={key}>
-                  {i < stages.length - 1 && <span class="absolute top-10 bottom-2 left-4 hidden w-px -translate-x-1/2 bg-line group-open/step:block" aria-hidden="true" />}
-                  <summary class="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-0.5">
-                    <span
-                    class="absolute top-0 left-0 grid size-8 place-items-center rounded-full bg-brand-wash text-sm font-semibold text-brand group-open/step:bg-brand group-open/step:text-brand-ink"
-                    aria-hidden="true"
-                  >
-                    {i + 1}
-                  </span>
+              <details class="group/step relative min-h-18 pb-6 pl-13" data-stage={key}>
+                  <span class="absolute top-0 bottom-0 left-4 w-px -translate-x-1/2 bg-soft/45" aria-hidden="true" />
+                  <summary class="flex min-h-13 flex-wrap items-center gap-x-3 gap-y-0.5">
+                    <span class="lamp absolute top-0 left-0 w-8" aria-hidden="true"><Lantern number={i + 1} /></span>
                     <span class="font-medium">{name}</span>
                     <span class="text-[0.9375rem] text-soft">{asks}</span>
                     <Icon name="ChevronRight" size={16} class="turn ml-auto text-soft" />
@@ -141,6 +153,22 @@ const languages = [
                       </p>
                     )}
                     <p class="text mt-3 leading-relaxed" set:html={inline(data.thinking[key])} />
+                    {key === "limits" && budget && (
+                      <figure class="mt-5 max-w-md">
+                        <figcaption class="text-[0.9375rem] text-soft">
+                          With <code class="font-mono text-[0.875em]">n = {budget.n}</code> and {data.time} seconds, at about 100 million steps a second:
+                        </figcaption>
+                        <ul class="mt-2 divide-y">
+                          {budget.costs.map(({ name, steps, fits }) => (
+                            <li class="grid grid-cols-[5rem_1fr_auto] items-baseline gap-3 py-2">
+                              <span class="font-mono text-sm">{name}</span>
+                              <span class="text-[0.9375rem] text-soft">{steps} steps</span>
+                              <span class={`text-sm font-medium ${fits ? "text-pass" : "text-fail"}`}>{fits ? "Fits" : "Too slow"}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </figure>
+                    )}
                   </div>
               </details>
             ))
@@ -196,7 +224,7 @@ const languages = [
           data.practice && (
             <ExternalLink href={data.practice.url} class="group bg-card p-5 transition-colors hover:bg-brand-wash/60">
               <span class="flex items-center justify-between text-sm text-soft">
-                Same idea on Codeforces <Icon name="ArrowUpRight" size={15} />
+                Same idea on {platform} <Icon name="ArrowUpRight" size={15} />
               </span>
               <span class="mt-1 block font-medium">{data.practice.name}</span>
               {data.practice.rating && <span class="mt-0.5 block text-sm text-soft">Rated {data.practice.rating}</span>}
@@ -213,6 +241,7 @@ const languages = [
 </Base>
 
 <script>
+  import "@/scripts/linked.ts"
   import { mount } from "@/scripts/mount.ts"
 
   mount("[data-guess]", (box) => {
@@ -227,3 +256,91 @@ const languages = [
     }
   })
 </script>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+    align-items: start;
+    row-gap: 3rem;
+
+    & > * {
+      grid-column: 2;
+    }
+
+    & > .night {
+      grid-column: 1 / -1;
+    }
+
+    @media (width >= 48rem) {
+      grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+    }
+
+    @media (width >= 64rem) {
+      grid-template-columns: max(2rem, calc((100% - 78rem) / 2 + 2rem)) minmax(0, 1fr) 3rem minmax(0, 46%);
+
+      & > .night {
+        grid-area: 1 / 4 / span 2;
+        height: 100%;
+      }
+    }
+  }
+
+  .lamp {
+    --tone: color-mix(in oklch, var(--soft) 38%, var(--ground));
+    --number: var(--ink);
+  }
+
+  details[open] > summary .lamp {
+    --tone: #f7c52b;
+    --number: #3a2c00;
+    filter: drop-shadow(0 0 0.6rem color-mix(in oklch, var(--tone) 70%, transparent));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lamp > :global(svg) {
+      transition: rotate 500ms var(--ease-out);
+    }
+
+    summary:hover .lamp > :global(svg) {
+      rotate: 7deg;
+    }
+  }
+
+  [data-linked] :global([data-var]) {
+    position: relative;
+    border-radius: 0.3rem;
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+
+  [data-linked] :global(code[data-var]) {
+    cursor: help;
+    text-decoration: underline dotted color-mix(in oklch, var(--ink) 45%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  [data-linked] :global([data-var][data-on]) {
+    background: var(--action);
+    color: var(--action-ink);
+    box-shadow: 0 0 0 0.15rem var(--action);
+  }
+
+  [data-linked] :global(code[data-var][data-on]:hover)::after {
+    content: attr(data-value);
+    position: absolute;
+    z-index: 10;
+    bottom: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: var(--ground);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+</style>

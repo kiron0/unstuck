@@ -1,35 +1,50 @@
 ---
 import { Code } from "astro:components"
 import Icon from "@/components/Icon.astro"
+import Lantern from "@/components/Lantern.astro"
 import Button from "@/components/ui/Button.astro"
 import CopyButton from "@/components/ui/CopyButton.astro"
 import ExternalLink from "@/components/ui/ExternalLink.astro"
-import type { Problem } from "@/lib/problems.ts"
+import { getTests, type Problem } from "@/lib/problems.ts"
 import { href, inline, site } from "@/lib/site.ts"
 
 interface Props {
   problem: Problem
 }
 
-const { id, data } = Astro.props.problem
+const { problem } = Astro.props
+const { id, data } = problem
+const tests = getTests(problem)
+const lamps = [...tests.map((_, i) => ({ name: i < data.samples ? `Sample ${i + 1}` : `Test ${i + 1}`, mark: String(i + 1) })), { name: "Max test", mark: "max" }]
+const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
 ---
 
-<section
-  class="panel flex flex-col overflow-hidden lg:sticky lg:top-20 lg:h-[calc(100dvh-6.5rem)]"
-  aria-label="Workspace"
-  data-workspace={id}
-  data-source={href(`problems/${id}/data.json`)}
->
-  <div class="flex items-center gap-2 border-b p-1.5">
+<section class="desk dark" aria-label="Workspace" data-workspace={id} data-source={href(`problems/${id}/data.json`)} data-state="idle">
+  <div class="line">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 200 100 0" vector-effect="non-scaling-stroke"></path></svg>
+    <ul aria-label="Tests" style={`--count:${lamps.length}`}>
+      {
+        lamps.map(({ name, mark }, i) => (
+          <li style={`--drop:${drop(i).toFixed(3)};--delay:${(i * -0.9).toFixed(1)}s;--turn:${i}`}>
+            <button type="button" data-lamp={name} aria-label={`${name}: not run yet`} title={name} disabled>
+              <Lantern number={mark} />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="flex items-center gap-2 px-3 pb-2 sm:px-5">
     <div role="tablist" aria-label="What to do" class="flex gap-1" data-modes>
       <button type="button" role="tab" aria-selected="true" class="tab" data-tab="solved">Write it</button>
       <button type="button" role="tab" aria-selected="false" tabindex="-1" class="tab" data-tab="fixed">Find the bug</button>
     </div>
-    <span class="ml-auto pr-2 font-mono text-xs text-soft">TypeScript</span>
+    <span class="ml-auto pr-2 font-mono text-xs text-soft">solve.ts</span>
   </div>
 
-  <div class="border-b px-4 py-3 text-sm leading-relaxed text-soft" data-fix-intro hidden>
-    <p>This code passes the samples, but one line is wrong. Change that line until every test passes.</p>
+  <div class="px-4 pb-3 text-sm leading-relaxed text-soft sm:px-6" data-fix-intro hidden>
+    <p>This code passes the samples, but one line is wrong. Change that line until every lantern lights up.</p>
     <div class="steps mt-2 grid gap-2">
       {
         data.bug.hints.map((hint, i) => (
@@ -45,19 +60,13 @@ const { id, data } = Astro.props.problem
     </div>
   </div>
 
-  <div class="h-80 min-h-0 lg:h-auto lg:flex-1" data-editor>
+  <div class="h-84 min-h-0 lg:h-auto lg:flex-1" data-editor>
     <noscript><p class="p-4 text-sm text-soft">The editor needs JavaScript.</p></noscript>
   </div>
 
-  <div class="flex items-center gap-2 border-t p-2">
-    <Button brand small class="whitespace-nowrap" data-run disabled><Icon name="Play" size={16} /> Run tests</Button>
-    <Button small class="px-3!" data-reset disabled aria-label="Start over with the original code"><Icon name="Reset" size={16} /></Button>
-    <p class="ml-auto pr-2 text-sm text-soft" aria-live="polite" data-summary><span class="max-sm:hidden"><span data-mod>Ctrl</span> Enter runs your code</span></p>
-  </div>
-
-  <div class="max-h-[45%] overflow-y-auto border-t max-lg:max-h-none" data-results hidden>
-    <ul class="text-sm" data-verdicts></ul>
-    <div class="border-t p-4" data-fixed-note hidden>
+  <div class="max-h-[42%] shrink-0 overflow-y-auto px-4 pt-3 max-lg:max-h-none sm:px-6" data-results hidden>
+    <div data-verdict></div>
+    <div class="pb-2" data-fixed-note hidden>
       <p class="font-medium">You found it. This was the line:</p>
       <div class="mt-3 overflow-x-auto rounded-lg border py-2 text-[0.8125rem] [&_code]:whitespace-pre">
         <p class="min-w-max bg-fail/12 px-3 py-1"><Code code={`- ${data.bug.broken}`} lang="ts" theme="css-variables" inline /></p>
@@ -67,9 +76,15 @@ const { id, data } = Astro.props.problem
     </div>
   </div>
 
-  <details class="border-t text-sm">
-    <summary class="flex items-center gap-1.5 px-4 py-3 text-soft hover:text-ink"><Icon name="ChevronRight" size={14} class="turn" /> Use C++, Python or another language</summary>
-    <div class="px-4 pb-4 leading-relaxed text-soft">
+  <div class="flex items-center gap-2 px-4 pt-3 pb-3 sm:px-6">
+    <Button brand small class="whitespace-nowrap" data-run disabled><Icon name="Play" size={16} /> Run tests</Button>
+    <Button small class="px-3!" data-reset disabled aria-label="Start over with the original code"><Icon name="Reset" size={16} /></Button>
+    <p class="ml-auto text-right text-sm text-soft" aria-live="polite" data-summary><span class="max-sm:hidden"><span data-mod>Ctrl</span> Enter runs your code</span></p>
+  </div>
+
+  <details class="shrink-0 px-4 pb-2 text-sm sm:px-6">
+    <summary class="flex min-h-10 items-center gap-1.5 text-soft hover:text-ink"><Icon name="ChevronRight" size={14} class="turn" /> Use C++, Python or another language</summary>
+    <div class="pt-1 leading-relaxed text-soft">
       <p>
         The same tests are in <ExternalLink class="text-ink underline underline-offset-4" href={`${site.repo}/tree/main/problems/${id}`}>this problem's folder on GitHub</ExternalLink>. Save your
         file there and check it with <ExternalLink class="text-ink underline underline-offset-4" href="https://exvex.js.org">exvex</ExternalLink>:
@@ -85,3 +100,174 @@ const { id, data } = Astro.props.problem
 <script>
   import "@/scripts/workspace.ts"
 </script>
+
+<style>
+  .desk {
+    --night: oklch(0.2 0.075 270);
+    --aura: oklch(0.45 0.21 266 / 0.75);
+    --card: oklch(0.25 0.075 270);
+    --sunken: oklch(0.29 0.08 270);
+    --line: oklch(0.36 0.075 270);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--night);
+    color: var(--ink);
+
+    @media (width >= 64rem) {
+      position: sticky;
+      top: 4rem;
+      height: calc(100dvh - 4rem);
+      border-top-left-radius: 1.75rem;
+    }
+  }
+
+  .desk::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 26rem;
+    background-color: var(--aura);
+    mask-image: radial-gradient(75% 100% at 50% 0, #000, transparent);
+    transition: background-color 700ms var(--ease-out);
+  }
+
+  .desk[data-state="pass"] {
+    --aura: oklch(0.72 0.16 82 / 0.6);
+  }
+
+  .desk[data-state="fail"] {
+    --aura: oklch(0.52 0.19 25 / 0.65);
+  }
+
+  .line {
+    --size: 1.75rem;
+    --sag: 1.5rem;
+    position: relative;
+    flex-shrink: 0;
+    padding-bottom: 0.75rem;
+
+    @media (width >= 90rem) {
+      --size: 2.25rem;
+      --sag: 2rem;
+    }
+  }
+
+  .line > svg {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--sag);
+    overflow: visible;
+  }
+
+  .line path {
+    fill: none;
+    stroke: color-mix(in oklch, var(--soft) 60%, transparent);
+    stroke-width: 1.5;
+  }
+
+  ul {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--count), 1fr);
+  }
+
+  button[data-lamp] {
+    --tone: oklch(0.42 0.06 268);
+    --number: oklch(0.8 0.03 266);
+    display: grid;
+    justify-content: center;
+    width: 100%;
+    padding-top: calc(var(--sag) * var(--drop));
+    padding-bottom: 0.25rem;
+    border-radius: 0.75rem;
+  }
+
+  button[data-lamp] > :global(svg) {
+    width: var(--size);
+    transition: filter 300ms;
+  }
+
+  button[data-lamp="Max test"] > :global(svg) {
+    width: calc(var(--size) * 1.2);
+  }
+
+  button[data-lamp="Max test"] :global(text) {
+    font-size: 13px;
+  }
+
+  button[data-lit="now"] {
+    --tone: oklch(0.6 0.15 266);
+    --number: #fff;
+  }
+
+  button[data-lit="pass"] {
+    --tone: #f7c52b;
+    --number: #3a2c00;
+  }
+
+  button[data-lit="fail"] {
+    --tone: #f26a4f;
+    --number: #2b0b04;
+  }
+
+  button:is([data-lit="pass"], [data-lit="fail"]) > :global(svg) {
+    filter: drop-shadow(0 0 0.8rem color-mix(in oklch, var(--tone) 80%, transparent));
+  }
+
+  button[aria-pressed="true"] :global(.body) {
+    stroke: #fff;
+    stroke-width: 2.5;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button[data-lamp] > :global(svg) {
+      animation: sway 5s ease-in-out var(--delay) infinite alternate;
+    }
+
+    button[data-lit="fail"] > :global(svg) {
+      animation: jolt 700ms var(--ease-out);
+    }
+
+    .desk[data-state="pass"] button > :global(svg) {
+      animation: cheer 900ms var(--ease-out) calc(var(--turn) * 55ms);
+    }
+
+    @keyframes sway {
+      from {
+        rotate: -2.5deg;
+      }
+      to {
+        rotate: 2.5deg;
+      }
+    }
+
+    @keyframes jolt {
+      20% {
+        rotate: -16deg;
+      }
+      45% {
+        rotate: 11deg;
+      }
+      70% {
+        rotate: -5deg;
+      }
+    }
+
+    @keyframes cheer {
+      25% {
+        rotate: 14deg;
+      }
+      50% {
+        rotate: -10deg;
+      }
+      75% {
+        rotate: 5deg;
+      }
+    }
+  }
+</style>

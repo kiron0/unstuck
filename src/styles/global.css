@@ -109,9 +109,12 @@
   body {
     min-height: 100dvh;
     color: var(--ink);
-    background: var(--tint) no-repeat;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  body.sky {
+    background: var(--tint) no-repeat;
   }
 
   body.quiet {
