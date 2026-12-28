@@ -83,23 +83,23 @@ int main() {
   "solution.py": `a, b = map(int, input().split())
 print(a + b)
 `,
-  "solution.js": `function solve(input) {
+  "solution.ts": `function solve(input: string) {
   const [a, b] = input.trim().split(/\\s+/).map(Number)
   return a + b
 }
 `,
-  "brute.js": `function solve(input) {
+  "brute.ts": `function solve(input: string) {
   const [a, b] = input.trim().split(/\\s+/).map(Number)
   let total = a
   for (let i = 0; i < b; i++) total++
   return total
 }
 `,
-  "gen.js": `function small(random) {
+  "gen.ts": `function small(random: Random) {
   return \`\${random(1, 9)} \${random(1, 9)}\`
 }
 
-function large(random) {
+function large(random: Random) {
   return \`\${random(90, 100)} \${random(90, 100)}\`
 }
 `,

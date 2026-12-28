@@ -1,0 +1,166 @@
+---
+import Icon from "@/components/Icon.astro"
+
+const lanterns = [1, 1, 2, 1, 3, 3, 2, 2, 1, 3]
+const drop = (i: number) => 1 - ((i - 4.5) / 5) ** 2
+---
+
+<div class="street" data-street={JSON.stringify(lanterns)}>
+  <svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0Q50 200 100 0" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div class="frame" style="left:20%;width:30%" data-window></div>
+  <ul aria-label="Ten lanterns on a wire in three colours. The shortest stretch with all three has three lanterns.">
+    {
+      lanterns.map((colour, i) => (
+        <li style={`--drop:${drop(i).toFixed(3)};--delay:${(i * -0.7).toFixed(1)}s`} class={`tone-${colour}`} data-lit={i > 1 && i < 5} data-lantern>
+          <svg viewBox="0 0 48 84" role="img" aria-label={`Colour ${colour}`}>
+            <path class="string" d="M24 0v12" />
+            <path class="cap" d="M15 12h18l2 6H13zM16 56h16l-2 5H18z" />
+            <path class="body" d="M13 18h22c6 5 9 12 9 19s-3 14-9 19H13C7 51 4 44 4 37s3-14 9-19Z" />
+            <path class="rib" d="M17 18c-4 12-4 26 0 38M31 18c4 12 4 26 0 38" />
+            <path class="tail" d="M20 61v12M24 61v19M28 61v12" />
+            <text x="24" y="43" text-anchor="middle">{colour}</text>
+          </svg>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+<div class="shell mt-2 grid items-center justify-items-center gap-x-3 text-[0.9375rem] md:grid-cols-[1fr_auto_1fr]">
+  <p class="text-center font-medium md:justify-self-end">Find the shortest stretch with all three colours</p>
+  <button type="button" class="flex min-h-10 items-center gap-1.5 rounded-lg px-3 font-medium whitespace-nowrap text-brand transition-colors hover:bg-brand-wash max-md:order-last" data-play>
+    <Icon name="play" size={14} />Watch it search
+  </button>
+  <p class="font-mono text-[0.8125rem] text-soft md:justify-self-start" data-caption>Best stretch: 3 lanterns</p>
+</div>
+
+<style>
+  .street {
+    --size: clamp(1.75rem, 0.9rem + 3.4vw, 4.5rem);
+    --sag: clamp(1.25rem, 0.5rem + 2.6vw, 4rem);
+    position: relative;
+    height: calc(var(--sag) + var(--size) * 1.75 + 1.25rem);
+  }
+
+  .wire {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--sag);
+    overflow: visible;
+  }
+
+  .wire path {
+    fill: none;
+    stroke: color-mix(in oklch, var(--soft) 65%, transparent);
+    stroke-width: 1.5;
+  }
+
+  .frame {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 2px solid var(--brand);
+    border-radius: 1.25rem;
+    background: color-mix(in oklch, var(--brand) 9%, transparent);
+    transition:
+      left 320ms var(--ease-out),
+      width 320ms var(--ease-out);
+  }
+
+  ul {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+  }
+
+  li {
+    --glow: 0;
+    display: grid;
+    justify-content: center;
+    padding-top: calc(var(--sag) * var(--drop));
+  }
+
+  li svg {
+    width: var(--size);
+    overflow: visible;
+    transform-origin: 50% 0;
+    opacity: 0.5;
+    transition:
+      opacity 250ms,
+      filter 250ms;
+  }
+
+  li[data-lit] svg {
+    opacity: 1;
+    filter: drop-shadow(0 0 calc(var(--size) * 0.35) color-mix(in oklch, var(--tone) var(--shine, 45%), transparent));
+  }
+
+  :global(.dark) li {
+    --shine: 75%;
+  }
+
+  .tone-1 {
+    --tone: #4766ff;
+    --number: #fff;
+  }
+
+  .tone-2 {
+    --tone: #f7c52b;
+    --number: #3a2c00;
+  }
+
+  .tone-3 {
+    --tone: #f26a4f;
+    --number: #2b0b04;
+  }
+
+  .body {
+    fill: var(--tone);
+  }
+
+  .cap {
+    fill: color-mix(in oklch, var(--tone) 55%, #1a1a2e);
+  }
+
+  .rib {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.32);
+    stroke-width: 1.25;
+  }
+
+  .string,
+  .tail {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .string {
+    stroke: var(--soft);
+    stroke-width: 1.5;
+  }
+
+  text {
+    fill: var(--number);
+    font-weight: 600;
+    font-size: 17px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    li svg {
+      animation: sway 5s ease-in-out var(--delay) infinite alternate;
+    }
+
+    @keyframes sway {
+      from {
+        rotate: -2.5deg;
+      }
+      to {
+        rotate: 2.5deg;
+      }
+    }
+  }
+</style>

@@ -1,96 +1,52 @@
 ---
 import ProblemRow from "@/components/ProblemRow.astro"
-import { topics } from "@/data/topics.ts"
+import Button from "@/components/ui/Button.astro"
+import SearchInput from "@/components/ui/SearchInput.astro"
+import Select from "@/components/ui/Select.astro"
+import Switch from "@/components/ui/Switch.astro"
+import { groups, topics } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
 import { getProblems } from "@/lib/problems.ts"
 import { levels } from "@/lib/schema.ts"
 
 const problems = await getProblems()
+const options = [
+  { value: "", name: "All topics" },
+  ...groups.flatMap((group) => topics.filter((topic) => topic.group === group).map((topic) => ({ value: topic.slug, name: topic.name, group }))),
+]
 ---
 
 <Base title="Problems" description="Original DSA and contest problems, from prefix sums to bitmask DP. Filter by level and topic." current="problems">
   <div class="shell pt-12">
-    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">Problems</h1>
+    <h1 class="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">Problems</h1>
     <p class="mt-4 max-w-[38rem] leading-relaxed text-soft">
       Every story here is new, and every solution was checked against a slow, simple one. Hide the topics if you want to find the technique yourself.
     </p>
 
     <form class="mt-8 flex flex-wrap items-center gap-3" data-filters>
-      <input
-        type="search"
-        name="text"
-        placeholder="Filter by name or story"
-        aria-label="Filter by name or story"
-        class="h-11 w-full rounded-[0.625rem] border bg-card px-3.5 text-base outline-offset-0 placeholder:text-soft sm:w-64"
-      />
-      <div class="flex rounded-[0.625rem] border bg-card p-1" role="group" aria-label="Level">
+      <SearchInput name="text" label="Filter by name or story" class="w-full sm:w-68" />
+      <div class="flex w-full rounded-[0.625rem] border border-[color-mix(in_oklch,var(--soft)_32%,var(--line))] bg-card p-1 sm:w-auto" role="group" aria-label="Level">
         {["all", ...levels].map((level) => (
-          <button type="button" class="tab" data-level-choice={level} aria-pressed={level === "all" ? "true" : "false"}>
+          <button type="button" class="tab flex-1 justify-center" data-level-choice={level} aria-pressed={level === "all" ? "true" : "false"}>
             {level[0].toUpperCase() + level.slice(1)}
           </button>
         ))}
       </div>
-      <select name="topic" aria-label="Topic" class="h-11 rounded-[0.625rem] border bg-card px-3 text-[0.9375rem]">
-        <option value="">All topics</option>
-        {topics.map((topic) => <option value={topic.slug}>{topic.name}</option>)}
-      </select>
-      <label class="flex min-h-11 items-center gap-2.5 text-[0.9375rem] sm:ml-auto">
-        <input type="checkbox" name="hide" class="size-4.5 accent-brand" /> Hide topics
-      </label>
+      <Select name="topic" label="Topic" options={options} class="w-full min-[27rem]:w-auto min-[27rem]:min-w-50" />
+      <Switch name="hide" label="Hide topics" class="sm:ml-auto" />
     </form>
 
     <ul class="mt-6" data-list>
       {problems.map((problem) => <ProblemRow problem={problem} />)}
     </ul>
-    <p class="py-16 text-center text-soft" data-none hidden>No problem fits these filters. Try another level or topic.</p>
+    <div class="py-16 text-center" data-none hidden>
+      <p class="text-soft">No problem fits these filters.</p>
+      <Button class="mt-5" data-clear-filters>Show all problems</Button>
+    </div>
+    <p class="sr-only" role="status" data-count></p>
   </div>
 </Base>
 
 <script>
-  import { markRows } from "@/scripts/progress.ts"
-
-  markRows()
-
-  const form = document.querySelector<HTMLFormElement>("[data-filters]")!
-  const text = form.elements.namedItem("text") as HTMLInputElement
-  const topic = form.elements.namedItem("topic") as HTMLSelectElement
-  const hide = form.elements.namedItem("hide") as HTMLInputElement
-  const choices = [...form.querySelectorAll<HTMLButtonElement>("[data-level-choice]")]
-  const rows = [...document.querySelectorAll<HTMLElement>("[data-problem]")]
-  const none = document.querySelector<HTMLElement>("[data-none]")!
-  let level = "all"
-
-  const apply = () => {
-    const words = text.value.toLowerCase().split(/\s+/).filter(Boolean)
-    let shown = 0
-    for (const row of rows) {
-      const fits =
-        (level === "all" || row.dataset.level === level) &&
-        (!topic.value || row.dataset.topic === topic.value) &&
-        words.every((word) => row.dataset.text!.includes(word))
-      row.hidden = !fits
-      if (fits) shown++
-      row.querySelector<HTMLElement>("[data-topic-name]")!.style.visibility = hide.checked ? "hidden" : ""
-    }
-    none.hidden = shown > 0
-  }
-
-  try {
-    hide.checked = localStorage.getItem("unstuck:hide-topics") === "yes"
-  } catch {}
-  hide.addEventListener("change", () => {
-    try {
-      localStorage.setItem("unstuck:hide-topics", hide.checked ? "yes" : "no")
-    } catch {}
-  })
-  for (const choice of choices) {
-    choice.addEventListener("click", () => {
-      level = choice.dataset.levelChoice!
-      choices.forEach((other) => other.setAttribute("aria-pressed", String(other === choice)))
-      apply()
-    })
-  }
-  form.addEventListener("input", apply)
-  form.addEventListener("submit", (event) => event.preventDefault())
-  apply()
+  import "@/scripts/filters.ts"
 </script>

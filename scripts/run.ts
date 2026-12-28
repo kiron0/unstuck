@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process"
 import { Worker } from "node:worker_threads"
+import { compile } from "../src/lib/compile.ts"
 
 export interface Outcome {
   outputs: string[]
@@ -13,11 +14,11 @@ const solve = new Function(workerData.code + "\\nreturn solve")()
 for (const input of workerData.inputs) parentPort.postMessage(String(solve(input)))
 `
 
-export function runJs(code: string, inputs: string[], limit: number): Promise<Outcome> {
+export function runTs(code: string, inputs: string[], limit: number): Promise<Outcome> {
   return new Promise((resolve) => {
     const outputs: string[] = []
     const started = performance.now()
-    const worker = new Worker(source, { eval: true, workerData: { code, inputs } })
+    const worker = new Worker(source, { eval: true, workerData: { code: compile(code), inputs } })
     const finish = (error?: string) => {
       clearTimeout(timer)
       void worker.terminate()
@@ -40,7 +41,7 @@ export function makeInputs(code: string, kind: "small" | "large", count: number,
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return low + Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * (high - low + 1))
   }
-  const make = new Function(`${code}\nreturn ${kind}`)() as (random: (low: number, high: number) => number) => string
+  const make = new Function(`${compile(code)}\nreturn ${kind}`)() as (random: (low: number, high: number) => number) => string
   return Array.from({ length: count }, () => `${make(random)}\n`)
 }
 

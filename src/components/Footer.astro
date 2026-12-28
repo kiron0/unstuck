@@ -1,0 +1,16 @@
+---
+import ExternalLink from "@/components/ui/ExternalLink.astro"
+import { site } from "@/lib/site.ts"
+---
+
+<footer class="mt-24 border-t">
+  <div class="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-sm text-soft">
+    <p>
+      Built by <ExternalLink class="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href={site.authorUrl}>{site.author}</ExternalLink>. MIT
+      License.
+    </p>
+    <p>
+      <ExternalLink class="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" href={`${site.repo}/blob/main/CONTRIBUTING.md#add-a-problem`}>Add a problem</ExternalLink> on GitHub.
+    </p>
+  </div>
+</footer>

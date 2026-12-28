@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+type Props = (HTMLAttributes<"button"> | HTMLAttributes<"a">) & { brand?: boolean; small?: boolean }
+const { brand, small, class: className, ...attributes } = Astro.props
+const classes = ["button", brand && "button-brand", small && "min-h-10! shrink-0", className]
+---
+
+{
+  "href" in attributes ? (
+    <a class:list={classes} {...(attributes as HTMLAttributes<"a">)}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class:list={classes} {...(attributes as HTMLAttributes<"button">)}>
+      <slot />
+    </button>
+  )
+}

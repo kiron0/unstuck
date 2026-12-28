@@ -9,11 +9,11 @@ const problems = await getProblems()
 
 <Base title="Topics" description="Fourteen DSA techniques, what each one does, and the signs that give it away in a problem." current="topics">
   <div class="shell pt-12">
-    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">Topics</h1>
+    <h1 class="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">Topics</h1>
     <p class="mt-4 max-w-[38rem] leading-relaxed text-soft">What each technique does, from the first ones you need to the ones that win hard rounds.</p>
     {
       groups.map((group) => (
-        <section class="mt-14 grid gap-x-10 gap-y-4 lg:grid-cols-[12rem_1fr]">
+        <section data-reveal class="mt-14 grid gap-x-10 gap-y-4 lg:grid-cols-[12rem_1fr]">
           <h2 class="text-xl font-medium">{group}</h2>
           <ul>
             {topics

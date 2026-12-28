@@ -1,0 +1,206 @@
+---
+import Icon from "@/components/Icon.astro"
+
+interface Option {
+  value: string
+  name: string
+  group?: string
+}
+
+interface Props {
+  name: string
+  label: string
+  options: Option[]
+  class?: string
+}
+
+const { name, label, options, class: className } = Astro.props
+const id = `select-${name}`
+---
+
+<div class:list={["relative", className]} data-select>
+  <select name={name} aria-label={label} hidden>
+    {options.map((option) => <option value={option.value}>{option.name}</option>)}
+  </select>
+  <button
+    type="button"
+    id={id}
+    class="field flex h-11 w-full items-center justify-between gap-2 pr-3 pl-3.5 text-left text-[0.9375rem]"
+    role="combobox"
+    aria-label={label}
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls={`${id}-list`}
+    popovertarget={`${id}-list`}
+  >
+    <span class="truncate" data-value>{options[0].name}</span>
+    <Icon name="down" size={16} class="shrink-0 text-soft" />
+  </button>
+  <div id={`${id}-list`} popover="auto" role="listbox" aria-label={label} class="menu">
+    {
+      options.map((option, i) => (
+        <>
+          {option.group && option.group !== options[i - 1]?.group && (
+            <p class="px-2.5 pt-2.5 pb-1 text-xs font-medium text-soft" role="presentation">
+              {option.group}
+            </p>
+          )}
+          <div role="option" tabindex="-1" aria-selected={i === 0 ? "true" : "false"} class="option">
+            {option.name}
+            <Icon name="check" size={16} />
+          </div>
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { mount } from "@/scripts/mount.ts"
+
+  mount("[data-select]", (root, signal) => {
+    const field = root.querySelector("select")!
+    const trigger = root.querySelector("button")!
+    const value = root.querySelector<HTMLElement>("[data-value]")!
+    const list = root.querySelector<HTMLElement>("[popover]")!
+    const items = [...list.querySelectorAll<HTMLElement>('[role="option"]')]
+    let typed = ""
+    let typedAt = 0
+
+    const sync = () => {
+      value.textContent = field.selectedOptions[0]?.text ?? ""
+      items.forEach((item, i) => item.setAttribute("aria-selected", String(i === field.selectedIndex)))
+    }
+
+    const place = () => {
+      const box = trigger.getBoundingClientRect()
+      const below = innerHeight - box.bottom - 16
+      const above = box.top - 16
+      const up = below < Math.min(320, list.scrollHeight) && above > below
+      list.style.minWidth = `${box.width}px`
+      list.style.maxHeight = `${Math.min(320, up ? above : below)}px`
+      list.style.left = `${Math.max(12, Math.min(box.left, innerWidth - list.offsetWidth - 12))}px`
+      list.style.top = `${up ? box.top - list.offsetHeight - 6 : box.bottom + 6}px`
+    }
+
+    const choose = (item: HTMLElement) => {
+      field.selectedIndex = items.indexOf(item)
+      list.hidePopover()
+      trigger.focus({ preventScroll: true })
+      field.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+
+    list.addEventListener("toggle", () => {
+      const open = list.matches(":popover-open")
+      trigger.setAttribute("aria-expanded", String(open))
+      if (!open) return
+      place()
+      const current = items[field.selectedIndex]
+      current?.focus({ preventScroll: true })
+      if (current) list.scrollTop = current.offsetTop - (list.clientHeight - current.offsetHeight) / 2
+    })
+    addEventListener("resize", () => list.matches(":popover-open") && place(), { signal })
+    addEventListener("scroll", () => list.matches(":popover-open") && place(), { passive: true, signal })
+
+    list.addEventListener("click", (event) => {
+      const item = (event.target as Element).closest<HTMLElement>('[role="option"]')
+      if (item) choose(item)
+    })
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
+      event.preventDefault()
+      list.showPopover()
+      items[field.selectedIndex]?.focus({ preventScroll: true })
+    })
+    list.addEventListener("keydown", (event) => {
+      const at = items.indexOf(document.activeElement as HTMLElement)
+      const next: Record<string, number> = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }
+      if (event.key in next) {
+        event.preventDefault()
+        items[(next[event.key] + items.length) % items.length].focus()
+      } else if (event.key === "Enter" || (event.key === " " && !typed)) {
+        event.preventDefault()
+        if (items[at]) choose(items[at])
+      } else if (event.key === "Tab") {
+        event.preventDefault()
+        list.hidePopover()
+        trigger.focus()
+      } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault()
+        if (event.timeStamp - typedAt > 700) typed = ""
+        typedAt = event.timeStamp
+        typed += event.key.toLowerCase()
+        items.find((item) => item.textContent!.trim().toLowerCase().startsWith(typed))?.focus()
+      }
+    })
+    field.addEventListener("change", sync)
+    field.addEventListener("input", sync)
+    sync()
+  })
+</script>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0.375rem;
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border: 1px solid var(--line);
+    border-radius: 0.875rem;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 12px 32px -8px rgb(20 25 60 / 0.25);
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 2.375rem;
+    padding-inline: 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .option:is(:hover, :focus) {
+    background: var(--sunken);
+    outline: none;
+  }
+
+  .option[aria-selected="true"] {
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  .option[aria-selected="false"] :global(svg) {
+    visibility: hidden;
+  }
+
+  button :global(svg) {
+    transition: rotate 150ms var(--ease-out);
+  }
+
+  button[aria-expanded="true"] :global(svg) {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu {
+      transition:
+        opacity 120ms ease-out,
+        translate 120ms ease-out;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+type Props = HTMLAttributes<"dialog"> & { label: string }
+const { label, class: className, ...attributes } = Astro.props
+---
+
+<dialog class:list={["modal rounded-2xl border bg-card text-ink shadow-2xl", className]} closedby="any" aria-label={label} data-dialog {...attributes}>
+  <slot />
+</dialog>
+
+<script>
+  import { mount } from "@/scripts/mount.ts"
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    mount("[data-dialog]", (dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) (dialog as HTMLDialogElement).close()
+      })
+    })
+  }
+</script>

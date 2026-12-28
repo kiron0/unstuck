@@ -1,0 +1,53 @@
+<div class="top-loader" role="status" data-top-loader transition:persist="top-loader">
+  <span class="sr-only" data-top-loader-text></span>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-top-loader]")!
+  const text = bar.querySelector<HTMLElement>("[data-top-loader-text]")!
+  let timer = 0
+
+  const stop = () => {
+    clearTimeout(timer)
+    text.textContent = ""
+    if (bar.dataset.state === "loading") bar.dataset.state = "done"
+  }
+
+  document.addEventListener("astro:before-preparation", ({ signal }) => {
+    clearTimeout(timer)
+    delete bar.dataset.state
+    timer = window.setTimeout(() => {
+      bar.dataset.state = "loading"
+      text.textContent = "Loading the page"
+    }, 120)
+    signal.addEventListener("abort", stop, { once: true })
+  })
+  document.addEventListener("astro:page-load", stop)
+</script>
+
+<style>
+  .top-loader {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: var(--brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .top-loader[data-state="loading"] {
+    opacity: 1;
+    transform: scaleX(0.9);
+    transition: transform 6s cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+
+  .top-loader[data-state="done"] {
+    transform: scaleX(1);
+    transition:
+      transform 150ms ease-out,
+      opacity 200ms ease-out 120ms;
+  }
+</style>

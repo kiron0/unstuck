@@ -1,0 +1,37 @@
+<script>
+  import { mount } from "@/scripts/mount.ts"
+
+  mount("[data-reveal]", (section, signal) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || section.getBoundingClientRect().top < innerHeight) return
+    section.classList.add("reveal-wait")
+    const watcher = new IntersectionObserver(
+      ([{ isIntersecting }]) => {
+        if (!isIntersecting) return
+        watcher.disconnect()
+        section.classList.replace("reveal-wait", "reveal-in")
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    )
+    watcher.observe(section)
+    signal.addEventListener("abort", () => watcher.disconnect())
+  })
+</script>
+
+<style is:global>
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal-wait:not(:focus-within) {
+      opacity: 0;
+    }
+
+    .reveal-in {
+      animation: reveal 550ms cubic-bezier(0.25, 0.7, 0.25, 1) backwards;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        translate: 0 1.5rem;
+      }
+    }
+  }
+</style>

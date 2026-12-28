@@ -43,7 +43,7 @@ export function createEditor(parent: HTMLElement, onRun: () => void, onChange: (
     bracketMatching(),
     closeBrackets(),
     autocompletion(),
-    javascript(),
+    javascript({ typescript: true }),
     syntaxHighlighting(colours),
     look,
     EditorView.contentAttributes.of({ "aria-label": "Code editor. Press Escape, then Tab to leave." }),
@@ -65,5 +65,6 @@ export function createEditor(parent: HTMLElement, onRun: () => void, onChange: (
   return {
     read: () => view.state.doc.toString(),
     load: (code: string) => view.setState(make(code)),
+    destroy: () => view.destroy(),
   }
 }

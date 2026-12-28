@@ -2,7 +2,7 @@ export const site = {
   name: "Unstuck",
   title: "Unstuck: learn to think like a top coder",
   description:
-    "Original DSA and contest problems. Each one shows how a strong coder gets to the answer, step by step, with small hints, clean solutions and a broken version to fix.",
+    "Original DSA and contest problems that show how a strong coder gets to the answer: small hints, five clear steps, clean solutions and a bug to fix.",
   repo: "https://github.com/kiron0/unstuck",
   author: "Toufiq Hasan Kiron",
   authorUrl: "https://kiron.dev",

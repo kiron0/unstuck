@@ -1,0 +1,16 @@
+---
+import Icon from "@/components/Icon.astro"
+import IconButton from "@/components/ui/IconButton.astro"
+
+interface Props {
+  label: string
+  class?: string
+}
+
+const { label, class: className } = Astro.props
+---
+
+<IconButton label={label} class={`group ${className ?? ""}`} data-copy>
+  <Icon name="copy" size={16} class="group-data-copied:hidden" />
+  <Icon name="check" size={16} class="hidden text-pass group-data-copied:block" />
+</IconButton>

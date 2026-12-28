@@ -3,7 +3,7 @@ import { topicBySlug } from "@/data/topics.ts"
 
 export type Problem = CollectionEntry<"problems">
 
-const files = import.meta.glob<string>("../../problems/*/{*.js,*.cpp,*.py,input/*.txt,output/*.txt}", {
+const files = import.meta.glob<string>("../../problems/*/{*.ts,*.cpp,*.py,input/*.txt,output/*.txt}", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -24,7 +24,7 @@ export function getTests({ id }: Problem) {
   return tests
 }
 
-const starter = `function solve(input) {
+const starter = `function solve(input: string) {
   const [n, ...data] = input.trim().split(/\\s+/).map(Number)
 
   return 0
@@ -32,14 +32,14 @@ const starter = `function solve(input) {
 `
 
 export function getCode({ id, data }: Problem) {
-  const js = file(id, "solution.js")
+  const ts = file(id, "solution.ts")
   return {
     cpp: file(id, "solution.cpp"),
     py: file(id, "solution.py"),
-    js,
-    gen: file(id, "gen.js"),
-    starter: file(id, "starter.js") ?? starter,
-    broken: js.replace(data.bug.fixed, () => data.bug.broken),
+    ts,
+    gen: file(id, "gen.ts"),
+    starter: file(id, "starter.ts") ?? starter,
+    broken: ts.replace(data.bug.fixed, () => data.bug.broken),
   }
 }
 

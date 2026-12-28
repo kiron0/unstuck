@@ -1,0 +1,55 @@
+---
+import { href, site } from "@/lib/site.ts"
+
+interface Props {
+  title?: string
+  description?: string
+  noIndex?: boolean
+}
+
+const { title, description = site.description, noIndex = false } = Astro.props
+const heading = title ? `${title} · ${site.name}` : site.title
+const url = new URL(Astro.url.pathname, Astro.site)
+const image = new URL(href("og.png"), Astro.site)
+const imageAlt = "A row of coloured lanterns at night, with the shortest stretch that shows all three colours marked"
+const about = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  description: site.description,
+  url: new URL(href(), Astro.site),
+  image,
+  inLanguage: "en",
+  author: { "@type": "Person", name: site.author, url: site.authorUrl },
+}).replaceAll("<", "\\u003c")
+---
+
+<title>{heading}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.author} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en" />
+<meta property="og:title" content={heading} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={heading} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+{
+  noIndex ? (
+    <meta name="robots" content="noindex" />
+  ) : (
+    <>
+      <link rel="canonical" href={url} />
+      <meta property="og:url" content={url} />
+      <script is:inline type="application/ld+json" set:html={about} />
+    </>
+  )
+}

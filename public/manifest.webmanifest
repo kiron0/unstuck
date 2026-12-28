@@ -4,7 +4,7 @@
   "description": "Learn to think like a top coder.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#15171d",
+  "background_color": "#0b1027",
   "theme_color": "#3a53ee",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },

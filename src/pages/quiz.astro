@@ -1,4 +1,6 @@
 ---
+import Button from "@/components/ui/Button.astro"
+import Choice from "@/components/ui/Choice.astro"
 import { topicBySlug } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
 import { getProblems, limitsOf, topicOf } from "@/lib/problems.ts"
@@ -22,7 +24,7 @@ const rounds = problems.map((problem) => ({
   current="quiz"
 >
   <div class="shell max-w-[46rem]! pt-12">
-    <h1 class="text-4xl font-medium tracking-tight sm:text-5xl">Name the technique</h1>
+    <h1 class="text-4xl font-semibold tracking-[-0.01em] sm:text-5xl">Name the technique</h1>
     <p class="mt-4 max-w-[36rem] leading-relaxed text-soft">
       You get one sentence and the limits. Strong coders often know the technique within ten seconds. How long do you need?
     </p>
@@ -31,25 +33,26 @@ const rounds = problems.map((problem) => ({
       <div class="h-1 bg-sunken"><div class="h-full bg-brand transition-[width] duration-300 ease-out" style="width:0" data-bar></div></div>
       <div class="p-5 sm:p-8" data-round>
         <p class="flex justify-between text-sm text-soft"><span data-count></span><span data-score></span></p>
-        <h2 class="mt-5 text-2xl leading-snug font-medium tracking-tight text-balance" data-question></h2>
+        <h2 class="mt-5 text-2xl leading-snug font-semibold tracking-[-0.01em] text-balance" data-question></h2>
         <ul class="text mt-4 flex flex-wrap gap-2 text-sm" data-limits></ul>
         <div class="mt-7 grid gap-2.5 sm:grid-cols-2" data-options></div>
+        <template data-option-template><Choice class="min-h-12 px-4" /></template>
         <div class="mt-6 min-h-36" data-result hidden>
           <p class="text leading-relaxed"><strong class="font-semibold" data-verdict></strong> <span data-tell></span></p>
           <div class="mt-5 flex flex-wrap gap-3">
-            <button type="button" class="button button-brand" data-next>Next one</button>
-            <a class="button" data-link>Open this problem</a>
+            <Button brand data-next>Next one</Button>
+            <Button href="#" data-link>Open this problem</Button>
           </div>
         </div>
       </div>
       <div class="p-5 sm:p-8" data-end hidden>
-        <h2 class="text-2xl font-medium tracking-tight" data-total></h2>
+        <h2 class="text-2xl font-semibold tracking-[-0.01em]" data-total></h2>
         <p class="mt-2 text-soft" data-pace></p>
         <div data-missed hidden>
           <h3 class="mt-7 font-medium">Worth another look</h3>
           <ul class="mt-2" data-missed-list></ul>
         </div>
-        <button type="button" class="button button-brand mt-8" data-again>Play again</button>
+        <Button brand class="mt-8" data-again>Play again</Button>
       </div>
     </section>
     <noscript><p class="mt-4 text-soft">The quiz needs JavaScript.</p></noscript>

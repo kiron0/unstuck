@@ -4,7 +4,7 @@ import { join } from "node:path"
 import { parseArgs } from "node:util"
 import { parse } from "yaml"
 import { problemSchema } from "../src/lib/schema.ts"
-import { makeInputs, runJs, runProgram, same } from "./run.ts"
+import { makeInputs, runTs, runProgram, same } from "./run.ts"
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -13,7 +13,12 @@ const { values, positionals } = parseArgs({
 
 const root = join(import.meta.dirname, "..", "problems")
 const build = mkdtempSync(join(tmpdir(), "unstuck-"))
-const slugs = positionals.length ? positionals : readdirSync(root).sort()
+const slugs = positionals.length
+  ? positionals
+  : readdirSync(root, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort()
 
 const SMALL_CASES = 300
 const PROGRAM_CASES = 20
@@ -45,34 +50,34 @@ async function verify(slug: string) {
   for (const heading of ["## Input", "## Output", "## Limits"]) check(body.includes(heading), `problem.md has no "${heading}" part.`)
 
   const limit = problem.time * 1000
-  const solution = read("solution.js")
-  const brute = read("brute.js")
-  const gen = read("gen.js")
-  check(solution.split(problem.bug.fixed).length === 2, "bug.fixed must appear exactly once in solution.js.")
+  const solution = read("solution.ts")
+  const brute = read("brute.ts")
+  const gen = read("gen.ts")
+  check(solution.split(problem.bug.fixed).length === 2, "bug.fixed must appear exactly once in solution.ts.")
   const buggy = solution.replace(problem.bug.fixed, () => problem.bug.broken)
 
   const small = makeInputs(gen, "small", SMALL_CASES, 7)
-  const [slow, fast] = await Promise.all([runJs(brute, small, 30000), runJs(solution, small, 30000)])
-  check(!slow.error, `brute.js: ${slow.error}`)
-  check(!fast.error, `solution.js: ${fast.error}`)
-  small.forEach((input, i) => expectSame("solution.js", input, fast.outputs[i], slow.outputs[i]))
+  const [slow, fast] = await Promise.all([runTs(brute, small, 30000), runTs(solution, small, 30000)])
+  check(!slow.error, `brute.ts: ${slow.error}`)
+  check(!fast.error, `solution.ts: ${fast.error}`)
+  small.forEach((input, i) => expectSame("solution.ts", input, fast.outputs[i], slow.outputs[i]))
 
   const count = readdirSync(join(folder, "input")).length
   check(count > problem.samples, "Add at least one hidden test after the samples.")
   const inputs = Array.from({ length: count }, (_, i) => read(`input/${i + 1}.txt`))
   if (values.write) {
     for (const [i, input] of inputs.entries()) {
-      const { outputs, error } = await runJs(solution, [input], limit)
-      check(!error, `solution.js on test ${i + 1}: ${error}`)
+      const { outputs, error } = await runTs(solution, [input], limit)
+      check(!error, `solution.ts on test ${i + 1}: ${error}`)
       writeFileSync(join(folder, "output", `${i + 1}.txt`), `${outputs[0]}\n`)
     }
   }
   check(readdirSync(join(folder, "output")).length === count, "Every input needs an output with the same name.")
   const wanted = inputs.map((_, i) => read(`output/${i + 1}.txt`))
   for (const [i, input] of inputs.entries()) {
-    check(statSync(join(folder, "input", `${i + 1}.txt`)).size <= MAX_TEST_BYTES, `Test ${i + 1} is over 64 KB. Put big inputs in gen.js.`)
-    const { outputs, error } = await runJs(brute, [input], 1000)
-    if (!error) expectSame(`brute.js on test ${i + 1}`, input, outputs[0], wanted[i])
+    check(statSync(join(folder, "input", `${i + 1}.txt`)).size <= MAX_TEST_BYTES, `Test ${i + 1} is over 64 KB. Put big inputs in gen.ts.`)
+    const { outputs, error } = await runTs(brute, [input], 1000)
+    if (!error) expectSame(`brute.ts on test ${i + 1}`, input, outputs[0], wanted[i])
   }
 
   const binary = join(build, slug)
@@ -80,15 +85,15 @@ async function verify(slug: string) {
   check(!compiled.error, `solution.cpp does not compile cleanly.\n${compiled.error}`)
 
   const [big] = makeInputs(gen, "large", 1, 11)
-  const reference = await runJs(solution, [big], limit)
-  check(!reference.error, `solution.js on the large input: ${reference.error}`)
+  const reference = await runTs(solution, [big], limit)
+  check(!reference.error, `solution.ts on the large input: ${reference.error}`)
 
   const cases = [
     ...inputs.map((input, i) => ({ input, want: wanted[i] })),
     ...small.slice(0, PROGRAM_CASES).map((input, i) => ({ input, want: slow.outputs[i] })),
     { input: big, want: reference.outputs[0] },
   ]
-  const times: Record<string, number> = { js: reference.ms }
+  const times: Record<string, number> = { ts: reference.ms }
   const programs = [
     { name: "cpp", command: binary, args: [], limit },
     { name: "py", command: "python3", args: [join(folder, "solution.py")], limit: limit * PYTHON_FACTOR },
@@ -102,27 +107,33 @@ async function verify(slug: string) {
     }
   }
   for (const [i, input] of inputs.entries()) {
-    const { outputs, error } = await runJs(solution, [input], limit)
-    check(!error, `solution.js on test ${i + 1}: ${error}`)
-    expectSame(`solution.js on test ${i + 1}`, input, outputs[0], wanted[i])
+    const { outputs, error } = await runTs(solution, [input], limit)
+    check(!error, `solution.ts on test ${i + 1}: ${error}`)
+    expectSame(`solution.ts on test ${i + 1}`, input, outputs[0], wanted[i])
   }
 
   const broken: number[] = []
   for (const [i, input] of inputs.entries()) {
-    const { outputs, error } = await runJs(buggy, [input], limit)
+    const { outputs, error } = await runTs(buggy, [input], limit)
     if (error || !same(outputs[0], wanted[i])) broken.push(i + 1)
   }
   check(broken.length > 0, "The broken version passes every test. Add a test that catches it.")
   check(broken[0] > problem.samples, "The broken version fails a sample. The samples must pass, so that the bug stays hidden.")
 
-  if (existsSync(join(folder, "starter.js"))) {
-    const { error } = await runJs(read("starter.js"), [inputs[0]], limit)
-    check(!error, `starter.js: ${error}`)
+  if (existsSync(join(folder, "starter.ts"))) {
+    const { error } = await runTs(read("starter.ts"), [inputs[0]], limit)
+    check(!error, `starter.ts: ${error}`)
   }
 
   return Object.entries(times)
     .map(([name, ms]) => `${name} ${Math.round(ms)} ms`)
     .join(", ")
+}
+
+const types = await runProgram(join(root, "..", "node_modules", ".bin", "tsc"), ["-p", root], "", 120000)
+if (types.error) {
+  console.log(`The TypeScript files have type errors.\n${types.outputs[0]}`)
+  process.exit(1)
 }
 
 const queue = [...slugs]
