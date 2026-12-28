@@ -41,10 +41,39 @@ jobs:
         with:
           path: dist
 
+  pages:
+    name: See if GitHub Pages is on
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      ready: ${{ steps.source.outputs.ready }}
+    steps:
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o pages.json -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")
+          case "$code" in
+            200) source=$(jq -r .build_type pages.json) ;;
+            404) source=off ;;
+            *) echo "::error::GitHub answered $code when asked about Pages"; exit 1 ;;
+          esac
+          if [ "$source" = workflow ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Not deployed::Set the Pages source to GitHub Actions in the repo settings, then run this workflow again. The source is now: $source."
+          fi
+
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name != 'pull_request'
-    needs: [verify, build]
+    if: needs.pages.outputs.ready == 'true'
+    needs: [verify, build, pages]
     runs-on: ubuntu-latest
     permissions:
       pages: write
