@@ -2,7 +2,7 @@ name: Check and deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
   workflow_dispatch:
 
@@ -43,7 +43,7 @@ jobs:
 
   pages:
     name: See if GitHub Pages is on
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: read

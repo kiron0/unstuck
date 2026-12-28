@@ -17,10 +17,10 @@
 </p>
 
 <p align="center">
-  <a href="https://kiron0.github.io/unstuck/"><strong>Open Unstuck</strong></a> ·
-  <a href="https://kiron0.github.io/unstuck/problems/">Problems</a> ·
-  <a href="https://kiron0.github.io/unstuck/topics/">Topics</a> ·
-  <a href="https://kiron0.github.io/unstuck/quiz/">Pattern quiz</a>
+  <a href="https://unstuck.kiron.dev/"><strong>Open Unstuck</strong></a> ·
+  <a href="https://unstuck.kiron.dev/problems/">Problems</a> ·
+  <a href="https://unstuck.kiron.dev/topics/">Topics</a> ·
+  <a href="https://unstuck.kiron.dev/quiz/">Pattern quiz</a>
 </p>
 
 <p align="center">

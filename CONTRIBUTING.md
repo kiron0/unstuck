@@ -52,7 +52,7 @@ The site is built with [Astro](https://astro.build) and [Tailwind CSS](https://t
 
 ## What gets checked
 
-`bun run verify` runs on every push and pull request. A problem passes when:
+`bun run verify` runs on every push to `dev` and `main`, and on every pull request. A problem passes when:
 
 - The solution matches the slow one on 300 random inputs.
 - The C++, Python and JavaScript versions give the same answers, and finish the largest input in time.
@@ -71,4 +71,6 @@ npx exvex test my.cpp
 
 ## Send your change
 
-Open a pull request with one problem or one fix. Say what you changed and why.
+Start from the `dev` branch and open your pull request against `dev`, with one problem or one fix. Say what you changed and why.
+
+`dev` goes into `main` through a pull request once the checks pass. The site goes live from `main`.
