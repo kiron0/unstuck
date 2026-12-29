@@ -1,0 +1,10 @@
+7 9
+join 1 2
+join 2 3
+join 4 5
+join 3 4
+cut 3
+join 5 1
+join 6 7
+cut 2
+join 7 2

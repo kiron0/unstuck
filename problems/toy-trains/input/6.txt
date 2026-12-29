@@ -1,0 +1,5 @@
+5 4
+join 5 4
+join 4 3
+join 3 2
+join 2 1
