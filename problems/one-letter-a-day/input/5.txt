@@ -1,0 +1,10 @@
+abcd bbdd
+8
+abcc
+bbcd
+abdd
+bbcc
+bbdc
+bbdd
+accd
+abce
