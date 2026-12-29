@@ -1,0 +1,13 @@
+7 5
+a
+aa
+aaa
+ab
+aba
+bab
+b
+?
+??
+a?a
+?a?
+aaaa

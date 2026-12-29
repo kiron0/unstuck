@@ -1,0 +1,4 @@
+3 3
+join 1 2
+cut 2
+join 1 3

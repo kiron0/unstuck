@@ -24,6 +24,14 @@
 </p>
 
 <p align="center">
+  <a href="assets/film.mp4?raw=true"><img src="assets/film.webp" width="100%" alt="A short clip from the Unstuck film: a yellow ball drops into the U of the word stuck and cannot get out. A lantern lights up above it, the ball jumps free, and the U becomes the Unstuck logo." /></a>
+</p>
+
+<p align="center">
+  <b>Get stuck. Take one hint. Think it through.</b> <a href="assets/film.mp4?raw=true">Download the one-minute film</a> to watch it with sound.
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png" />
     <img src="assets/home.png" width="100%" alt="The Unstuck home page. Lanterns hang across the top and show how two pointers find the shortest stretch with three colours. Below is a card with the five thinking steps." />

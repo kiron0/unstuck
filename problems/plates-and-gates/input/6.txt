@@ -1,0 +1,5 @@
+4 6
+abcdef
+#####S
+AB#CD.
+X.EF..

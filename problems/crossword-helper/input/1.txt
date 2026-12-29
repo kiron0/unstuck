@@ -1,0 +1,8 @@
+4 3
+lake
+lane
+line
+lamp
+la?e
+l?ne
+?ose
