@@ -1,0 +1,6 @@
+4 4
+aaaaaaa
+aaaa
+aaba
+aaaa
+baaa
