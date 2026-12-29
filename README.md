@@ -24,11 +24,11 @@
 </p>
 
 <p align="center">
-  <a href="assets/film.mp4"><img src="assets/film.webp" width="100%" alt="A short clip from the Unstuck film: a yellow ball drops into the U of the word stuck and cannot get out. A lantern lights up above it, the ball jumps free, and the U becomes the Unstuck logo." /></a>
+  <a href="assets/film.mp4?raw=true"><img src="assets/film.webp" width="100%" alt="A short clip from the Unstuck film: a yellow ball drops into the U of the word stuck and cannot get out. A lantern lights up above it, the ball jumps free, and the U becomes the Unstuck logo." /></a>
 </p>
 
 <p align="center">
-  <b>Get stuck. Take one hint. Think it through.</b> Watch the <a href="assets/film.mp4">one-minute film</a>, with sound.
+  <b>Get stuck. Take one hint. Think it through.</b> <a href="assets/film.mp4?raw=true">Download the one-minute film</a> to watch it with sound.
 </p>
 
 <p align="center">
