@@ -52,7 +52,7 @@ const markUp = (text: string) => {
   return { values: values.map((value, i) => ({ name: names[i], value })), rest: lines.map((line) => `\n${line}`).join("") }
 }
 
-const platforms: Record<string, string> = { "codeforces.com": "Codeforces", "leetcode.com": "LeetCode", "cses.fi": "CSES", "atcoder.jp": "AtCoder" }
+const platforms: Record<string, string> = { "codeforces.com": "Codeforces", "leetcode.com": "LeetCode", "cses.fi": "CSES", "atcoder.jp": "AtCoder", "www.spoj.com": "SPOJ", "onlinejudge.org": "UVa", "open.kattis.com": "Kattis" }
 const platform = data.practice && platforms[new URL(data.practice.url).hostname]
 
 const languages = [
