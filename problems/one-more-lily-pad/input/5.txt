@@ -1,0 +1,6 @@
+5 7
+.oo.oo.
+oo...oo
+...o...
+oo...oo
+.oo.oo.
