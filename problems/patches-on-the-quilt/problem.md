@@ -4,7 +4,7 @@ level: medium
 topic: hashing
 added: 2026-12-30T11:20:00+06:00
 summary: Coloured patches lie on an old quilt. How many different shapes are there, if you may turn and flip each patch?
-time: 4
+time: 3
 memory: 256
 samples: 2
 notes:

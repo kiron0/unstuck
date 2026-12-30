@@ -4,7 +4,7 @@ level: medium
 topic: fenwick-trees
 added: 2026-12-30T12:20:00+06:00
 summary: Scooters stand at the crossings of a city, and their number changes all day. How many are there in a rectangle?
-time: 3
+time: 2
 memory: 256
 samples: 2
 notes:

@@ -4,7 +4,7 @@ level: medium
 topic: trees
 added: 2026-12-30T10:20:00+06:00
 summary: Some places in the park make you happy, and some have wasps. Find the walk with the largest total and the fewest places.
-time: 3
+time: 2
 memory: 256
 samples: 2
 notes:

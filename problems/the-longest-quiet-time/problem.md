@@ -4,7 +4,7 @@ level: easy
 topic: greedy
 added: 2026-12-30T12:20:00+06:00
 summary: Machines on a building site run at known times. How long is it loud in total, and how long is the longest break?
-time: 3
+time: 2
 memory: 256
 samples: 2
 notes:

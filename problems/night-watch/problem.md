@@ -4,7 +4,7 @@ level: hard
 topic: graphs
 added: 2026-12-29T08:15:00+06:00
 summary: A guard walks through every one-way corridor of a museum exactly once. Find the first such walk in order.
-time: 3
+time: 2
 memory: 256
 samples: 2
 notes:

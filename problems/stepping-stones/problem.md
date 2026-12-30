@@ -4,7 +4,7 @@ level: easy
 topic: greedy
 added: 2026-12-29T23:17:00+06:00
 summary: From each stone in a river, you can jump only so far. How many jumps do you need to reach the last one?
-time: 2
+time: 1
 memory: 256
 samples: 2
 notes:

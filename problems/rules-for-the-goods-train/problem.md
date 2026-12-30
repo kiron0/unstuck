@@ -4,7 +4,7 @@ level: hard
 topic: dynamic-programming
 added: 2026-12-30T13:30:00+06:00
 summary: A short rule says which wagons a train may have, and a star means any number of them. Which trains follow the rule?
-time: 2
+time: 1
 memory: 256
 samples: 2
 notes:

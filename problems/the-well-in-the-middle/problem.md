@@ -4,7 +4,7 @@ level: medium
 topic: trees
 added: 2026-12-30T16:30:00+06:00
 summary: Huts are joined by paths without any round trip. Find all huts from which the farthest other hut is as near as possible.
-time: 3
+time: 2
 memory: 256
 samples: 2
 notes:

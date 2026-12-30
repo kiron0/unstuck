@@ -4,7 +4,7 @@ level: easy
 topic: linked-lists
 added: 2026-12-30T02:20:00+06:00
 summary: Each note of a treasure hunt leads to the next one, and some also start a detour. In which order do you find them?
-time: 2
+time: 1
 memory: 256
 samples: 2
 notes:
