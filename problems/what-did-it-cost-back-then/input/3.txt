@@ -1,0 +1,8 @@
+3 4
+map 40 2
+map 0 6
+map 35 9
+map 5
+map 6
+map 8
+map 9

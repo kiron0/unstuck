@@ -1,0 +1,17 @@
+8 8
+soap 120 10
+milk 80 20
+soap 0 30
+bread 210 40
+milk 95 55
+bread 0 70
+soap 130 71
+milk 0 90
+soap 29
+soap 70
+bread 69
+bread 71
+milk 54
+milk 99
+bread 39
+soap 9
