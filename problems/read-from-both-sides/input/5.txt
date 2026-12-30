@@ -1,0 +1,7 @@
+6
+a
+aa
+aaa
+ab
+ba
+bb
