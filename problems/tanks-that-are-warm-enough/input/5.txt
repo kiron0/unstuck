@@ -1,0 +1,8 @@
+2 6
+5 9
+set 1 9
+set 1 5
+ask 5 9
+set 2 1
+ask 2 4
+ask 1 5
