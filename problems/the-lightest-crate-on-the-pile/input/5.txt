@@ -1,0 +1,13 @@
+12
+put 2
+put 2
+put 1
+put 1
+take
+ask
+take
+ask
+take
+ask
+take
+ask
