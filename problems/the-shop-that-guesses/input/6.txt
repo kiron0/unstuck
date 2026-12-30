@@ -1,0 +1,18 @@
+10 7
+tea 40
+teapot 15
+teacup 15
+teaspoon 60
+towel 33
+toaster 33
+torch 33
+tomato 2
+table 100
+tablecloth 100
+t
+te
+tea
+teac
+to
+tow
+ta

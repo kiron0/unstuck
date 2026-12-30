@@ -1,0 +1,7 @@
+table tablecloth teaspoon
+teaspoon tea teacup
+teaspoon tea teacup
+teacup
+toaster torch towel
+towel
+table tablecloth

@@ -1,0 +1,6 @@
+3 2
+teablack 7
+teagreen 7
+mug 7
+tea
+m
