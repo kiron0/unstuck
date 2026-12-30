@@ -1,0 +1,7 @@
+6
+stone
+art
+notes
+tree
+rat
+onset

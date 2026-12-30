@@ -1,0 +1,9 @@
+8
+ad
+bc
+cb
+da
+abc
+aabc
+abbc
+cba
