@@ -31,7 +31,7 @@ const problems = (await getProblems()).filter((problem) => problem.data.topic ==
 
     <section class="mt-14">
       <h2 data-reveal class="text-xl font-medium">Practise it</h2>
-      <ul class="mt-4" data-reveal="each">
+      <ul class:list={["mt-4", problems.length > 0 && "border-b"]} data-reveal="each">
         {problems.map((problem) => <ProblemRow problem={problem} topic={false} />)}
       </ul>
       {problems.length === 0 && <p class="mt-2 text-soft">No problem for this topic yet.</p>}

@@ -1,0 +1,15 @@
+14
+wool
+wolf
+wave
+open
+ocean
+ocelot
+seal
+salt
+squid
+eel
+crab
+crane
+clam
+algae

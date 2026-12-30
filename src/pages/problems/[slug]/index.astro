@@ -52,7 +52,7 @@ const markUp = (text: string) => {
   return { values: values.map((value, i) => ({ name: names[i], value })), rest: lines.map((line) => `\n${line}`).join("") }
 }
 
-const platforms: Record<string, string> = { "codeforces.com": "Codeforces", "leetcode.com": "LeetCode", "cses.fi": "CSES", "atcoder.jp": "AtCoder" }
+const platforms: Record<string, string> = { "codeforces.com": "Codeforces", "leetcode.com": "LeetCode", "cses.fi": "CSES", "atcoder.jp": "AtCoder", "www.spoj.com": "SPOJ", "onlinejudge.org": "UVa", "open.kattis.com": "Kattis" }
 const platform = data.practice && platforms[new URL(data.practice.url).hostname]
 
 const languages = [
@@ -101,7 +101,7 @@ const languages = [
       </div>
     </div>
 
-    <div class="night min-w-0"><Workspace problem={problem} /></div>
+    <div class="work min-w-0"><Workspace problem={problem} /></div>
 
     <div class="min-w-0 pb-4" data-layer>
       <section aria-labelledby="hints" data-reveal>
@@ -332,7 +332,7 @@ const languages = [
       grid-column: 2;
     }
 
-    & > .night {
+    & > .work {
       grid-column: 1 / -1;
     }
 
@@ -343,7 +343,7 @@ const languages = [
     @media (width >= 64rem) {
       grid-template-columns: max(2rem, calc((100% - 78rem) / 2 + 2rem)) minmax(0, 1fr) 3rem minmax(0, 46%);
 
-      & > .night {
+      & > .work {
         grid-area: 1 / 4 / span 2;
         height: 100%;
       }

@@ -17,19 +17,19 @@ const links = [
 ]
 ---
 
-<header class="sticky top-0 z-40 border-b border-transparent transition-colors data-moved:border-line data-moved:bg-ground/90 data-moved:backdrop-blur-md" data-header transition:persist="header">
+<header class="sticky top-0 z-40 border-b border-transparent transition-colors data-moved:border-line data-moved:bg-ground/90 data-moved:backdrop-blur-md data-open:bg-ground" data-header transition:persist="header">
   <div class="shell flex h-16 items-center gap-1 sm:gap-2">
     <a href={href()} class="mr-auto flex min-h-10 items-center gap-2.5 pr-2 text-lg font-semibold tracking-tight sm:mr-6">
       <Logo />
-      <span class="max-[27rem]:sr-only">{site.name}</span>
+      <span>{site.name}</span>
     </a>
-    <nav aria-label="Main" class="segments segments-bare sm:mr-auto" data-nav data-glass>
+    <nav aria-label="Main" class="segments segments-bare mr-auto max-sm:hidden" data-nav data-glass>
       {
         links.map(({ id, name }) => (
           <a
             href={href(`${id}/`)}
             aria-current={current === id ? "page" : undefined}
-            class="tab min-h-10! px-2! text-[0.9375rem]! font-normal! sm:px-3!"
+            class="tab min-h-10! px-3! text-[0.9375rem]! font-normal!"
           >
             {name}
           </a>
@@ -54,15 +54,113 @@ const links = [
       <Icon name="github" size={19} />
       <span class="sr-only">Source on GitHub</span>
     </ExternalLink>
+    <IconButton label="Menu" class="group -mr-2 text-ink! sm:hidden" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <Icon name="Menu" size={24} class="group-aria-expanded:hidden" />
+      <Icon name="X" size={24} class="hidden group-aria-expanded:block" />
+    </IconButton>
+  </div>
+  <div id="menu" class="menu border-b bg-ground sm:hidden" data-menu inert>
+    <nav aria-label="Menu" class="shell pt-1 pb-4 text-lg font-medium" data-nav>
+      {
+        links.map(({ id, name }) => (
+          <a
+            href={href(`${id}/`)}
+            aria-current={current === id ? "page" : undefined}
+            class="flex min-h-13 items-center border-b aria-[current=page]:text-brand"
+          >
+            {name}
+          </a>
+        ))
+      }
+      <ExternalLink href={site.repo} class="flex min-h-13 items-center gap-3 text-soft hover:text-ink">
+        <Icon name="github" size={20} />
+        GitHub
+      </ExternalLink>
+    </nav>
   </div>
 </header>
+<div class="shade sm:hidden" data-menu-shade></div>
 
 <script>
   import { mount } from "@/scripts/mount.ts"
 
   mount("[data-header]", (header, signal) => {
+    const toggle = header.querySelector<HTMLButtonElement>("[data-menu-toggle]")!
+    const menu = header.querySelector<HTMLElement>("[data-menu]")!
+    const shade = document.querySelector<HTMLElement>("[data-menu-shade]")!
+
+    const open = (on: boolean) => {
+      for (const part of [header, menu, shade]) part.toggleAttribute("data-open", on)
+      toggle.setAttribute("aria-expanded", String(on))
+      menu.inert = !on
+    }
     const paint = () => header.toggleAttribute("data-moved", scrollY > 8)
+
+    toggle.addEventListener("click", () => open(menu.inert), { signal })
+    shade.addEventListener("click", () => open(false), { signal })
+    menu.addEventListener(
+      "click",
+      (event) => {
+        if ((event.target as Element).closest("a")) open(false)
+      },
+      { signal },
+    )
+    document.addEventListener(
+      "keydown",
+      ({ key }) => {
+        if (key !== "Escape" || menu.inert) return
+        open(false)
+        toggle.focus()
+      },
+      { signal },
+    )
+    document.addEventListener(
+      "focusin",
+      ({ target }) => {
+        if (!header.contains(target as Node)) open(false)
+      },
+      { signal },
+    )
+    matchMedia("(width >= 40rem)").addEventListener("change", () => open(false), { signal })
     addEventListener("scroll", paint, { passive: true, signal })
     paint()
   })
 </script>
+
+<style>
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+    transition:
+      clip-path 260ms var(--ease-out),
+      visibility 260ms;
+
+    &[data-open] {
+      clip-path: inset(0);
+      visibility: visible;
+    }
+  }
+
+  .shade {
+    position: fixed;
+    inset: 4rem 0 0;
+    z-index: 35;
+    background: rgb(10 12 24 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    touch-action: none;
+    transition:
+      opacity 220ms,
+      visibility 220ms;
+
+    &[data-open] {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+cat dog
+9
+cot
+cog
+dog
+dot
+cap
+cup
+cop
+hop
+hot

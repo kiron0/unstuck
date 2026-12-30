@@ -1,0 +1,6 @@
+ab*c.
+4
+acx
+abbbca
+abc
+abdca

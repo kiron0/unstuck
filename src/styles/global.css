@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant tiled (&:where([data-layout="grid"] [data-list] *));
 
 @theme inline {
   --font-sans: var(--font-onest);
@@ -213,7 +214,7 @@
       transform: scale(0.98);
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled="true"]) {
       opacity: 0.55;
       pointer-events: none;
     }

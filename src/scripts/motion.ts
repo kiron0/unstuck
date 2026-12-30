@@ -63,13 +63,13 @@ const markPage = () => {
   }
 }
 
-const dialogsClosed = () =>
-  Promise.allSettled([...document.querySelectorAll("dialog")].flatMap((dialog) => dialog.getAnimations().map(({ finished }) => finished)))
+const overlaysClosed = () =>
+  Promise.allSettled([...document.querySelectorAll("dialog, [data-menu]")].flatMap((overlay) => overlay.getAnimations().map(({ finished }) => finished)))
 
 document.addEventListener("astro:before-preparation", (event) => {
   const load = event.loader
   event.loader = async () => {
-    await Promise.all([load(), dialogsClosed()])
+    await Promise.all([load(), overlaysClosed()])
     if (event.newDocument.querySelector("[data-workspace]")) await Promise.race([import("@/scripts/editor.ts"), new Promise((resolve) => setTimeout(resolve, 300))])
     clear()
     previous = []

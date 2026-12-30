@@ -1,0 +1,7 @@
+a*b*a*
+5
+a
+ba
+abba
+abab
+bbb

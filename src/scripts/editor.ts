@@ -20,7 +20,7 @@ const look = EditorView.theme({
   ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.7", overflow: "auto" },
   ".cm-content": { padding: "0.75rem 0", caretColor: "var(--ink)", fontVariantLigatures: "none" },
   ".cm-line": { padding: "0 1rem 0 0.5rem" },
-  ".cm-gutters": { backgroundColor: "transparent", border: "none", color: "var(--soft)", opacity: "0.7" },
+  ".cm-gutters": { backgroundColor: "transparent", border: "none", color: "var(--soft)", opacity: "0.85" },
   ".cm-lineNumbers .cm-gutterElement": { padding: "0 0.5rem 0 1rem" },
   ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "color-mix(in oklch, var(--ink) 3%, transparent)" },
   ".cm-cursor": { borderLeftColor: "var(--ink)", borderLeftWidth: "2px" },

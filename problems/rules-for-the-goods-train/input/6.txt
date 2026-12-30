@@ -1,0 +1,9 @@
+c*a*.b*.*aa*.
+7
+aaa
+cab
+caaab
+bbbbab
+ccccccaz
+zzzzz
+abcabcabcad

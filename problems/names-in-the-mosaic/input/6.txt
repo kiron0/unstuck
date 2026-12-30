@@ -1,0 +1,7 @@
+1 6 5
+abcabc
+abc
+cba
+bcab
+acb
+abcabca
