@@ -4,7 +4,7 @@ level: hard
 topic: fenwick-trees
 added: 2026-12-31T00:30:00+06:00
 summary: Some streets run from west to east, others from south to north. How many crossings do they have?
-time: 3
+time: 2
 memory: 256
 samples: 2
 notes:
