@@ -84,13 +84,17 @@ async function verify(slug: string) {
   }
 
   check(gen.includes("function edges("), "gen.ts has no edges(). Return the smallest and largest inputs, ties and worst cases there.")
+  const timed: { input: string; want: string; ms: number }[] = []
+  for (const [i, input] of makeEdges(gen, 5).entries()) {
+    const { outputs, error, ms } = await runTs(solution, [input], limit)
+    check(!error, `solution.ts on edge ${i + 1}: ${error}\ninput:\n${short(input)}`)
+    timed.push({ input, want: outputs[0], ms })
+  }
   const edges = await Promise.all(
-    makeEdges(gen, 5).map(async (input, i) => {
-      const { outputs, error, ms } = await runTs(solution, [input], limit)
-      check(!error, `solution.ts on edge ${i + 1}: ${error}\ninput:\n${short(input)}`)
-      const plain = await runTs(brute, [input], EDGE_BRUTE_LIMIT)
-      if (!plain.error) expectSame(`solution.ts on edge ${i + 1}`, input, outputs[0], plain.outputs[0])
-      return { input, want: outputs[0], ms, compared: !plain.error }
+    timed.map(async (edge, i) => {
+      const plain = await runTs(brute, [edge.input], EDGE_BRUTE_LIMIT)
+      if (!plain.error) expectSame(`solution.ts on edge ${i + 1}`, edge.input, edge.want, plain.outputs[0])
+      return { ...edge, compared: !plain.error }
     }),
   )
 
