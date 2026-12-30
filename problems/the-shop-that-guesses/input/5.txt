@@ -1,0 +1,12 @@
+6 5
+pen 3
+pencil 3
+pencilcase 3
+penny 8
+pe 1
+paper 1000000000
+p
+pe
+pen
+penc
+pencilcases

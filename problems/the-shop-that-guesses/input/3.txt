@@ -1,0 +1,10 @@
+5 4
+spoon 4
+spade 4
+sponge 4
+soap 4
+sock 9
+s
+sp
+spo
+so

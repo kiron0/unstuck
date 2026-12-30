@@ -1,0 +1,9 @@
+5 3
+cable 55
+cap 12
+candle 80
+card 20
+lamp 90
+ca
+cap
+x
