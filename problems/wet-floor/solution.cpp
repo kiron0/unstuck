@@ -12,7 +12,7 @@ bool dry(int r, int c) {
 bool lost(int r, int c) {
     if (!dry(r, c)) return false;
     int open = 0;
-    for (auto [down, right] : steps) open += dry(r + down, c + right);
+    for (const auto &[down, right] : steps) open += dry(r + down, c + right);
     return open < (room[r][c] == 'P' ? 1 : 2);
 }
 
@@ -22,9 +22,9 @@ int mop(int r, int c, int left) {
     room[r][c] = '#';
 
     int trapped = 0;
-    for (auto [down, right] : steps) trapped += lost(r + down, c + right);
+    for (const auto &[down, right] : steps) trapped += lost(r + down, c + right);
     int routes = 0;
-    for (auto [down, right] : steps) {
+    for (const auto &[down, right] : steps) {
         int nr = r + down, nc = c + right;
         if (dry(nr, nc) && trapped == lost(nr, nc)) routes += mop(nr, nc, left - 1);
     }

@@ -24,7 +24,7 @@ int main() {
             vector<pair<int, int>> open{{r, c}};
             field[r][c] = name;
             for (size_t i = 0; i < open.size(); i++) {
-                for (auto [down, right] : steps) {
+                for (const auto &[down, right] : steps) {
                     int nr = open[i].first + down, nc = open[i].second + right;
                     if (pond[nr][nc] == '.' || field[nr][nc]) continue;
                     field[nr][nc] = name;
@@ -40,7 +40,7 @@ int main() {
         for (int c = 1; c <= columns; c++) {
             if (pond[r][c] == 'o') continue;
             set<int> near;
-            for (auto [down, right] : steps) near.insert(field[r + down][c + right]);
+            for (const auto &[down, right] : steps) near.insert(field[r + down][c + right]);
             int total = 1;
             for (int name : near) total += sizes[name];
             if (total > best) best = total, places = 0;
