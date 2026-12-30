@@ -4,7 +4,7 @@ level: hard
 topic: number-theory
 added: 2026-12-30T05:20:00+06:00
 summary: You tie n flowers in k colours to a ring. How many wreaths are really different if you may turn them?
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:

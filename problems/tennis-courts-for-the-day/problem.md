@@ -4,7 +4,7 @@ level: medium
 topic: greedy
 added: 2026-12-30T14:30:00+06:00
 summary: A club has a few courts and many wishes for playing times. How many groups can play today?
-time: 2
+time: 3
 memory: 256
 samples: 2
 notes:
