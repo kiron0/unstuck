@@ -42,7 +42,7 @@ const countOf = (slug: string) => problems.filter((problem) => problem.data.topi
         See all {problems.length} <Icon name="ArrowRight" size={16} />
       </a>
     </div>
-    <ul class="mt-6" data-reveal="each">
+    <ul class="mt-6 border-b" data-reveal="each">
       {problems.slice(0, 6).map((problem) => <ProblemRow problem={problem} />)}
     </ul>
   </section>

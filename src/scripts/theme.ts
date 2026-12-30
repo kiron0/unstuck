@@ -7,10 +7,17 @@
     } catch {}
     return system.matches
   }
+  const layout = () => {
+    try {
+      if (localStorage.getItem("unstuck:layout") === "grid") return "grid"
+    } catch {}
+    return "list"
+  }
   let dark = read()
 
   const apply = (page: Document) => {
     page.documentElement.classList.toggle("dark", dark)
+    page.documentElement.dataset.layout = layout()
     page.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#1b2256" : "#bccbf6")
   }
 

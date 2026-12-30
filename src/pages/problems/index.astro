@@ -1,4 +1,5 @@
 ---
+import Icon from "@/components/Icon.astro"
 import ProblemRow from "@/components/ProblemRow.astro"
 import Button from "@/components/ui/Button.astro"
 import SearchInput from "@/components/ui/SearchInput.astro"
@@ -8,11 +9,16 @@ import { groups, topics } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
 import { getProblems } from "@/lib/problems.ts"
 import { levels } from "@/lib/schema.ts"
+import { href } from "@/lib/site.ts"
 
 const problems = await getProblems()
 const options = [
   { value: "", name: "All topics" },
   ...groups.flatMap((group) => topics.filter((topic) => topic.group === group).map((topic) => ({ value: topic.slug, name: topic.name, group }))),
+]
+const layouts = [
+  { value: "list", name: "List", icon: "List" },
+  { value: "grid", name: "Grid", icon: "Grid" },
 ]
 ---
 
@@ -23,30 +29,92 @@ const options = [
       Every story here is new, and every solution was checked against a slow, simple one. Hide the topics if you want to find the technique yourself.
     </p>
 
-    <form class="mt-8 flex flex-wrap items-center gap-3" data-filters>
-      <SearchInput name="text" label="Filter by name or story" class="w-full sm:w-68" />
-      <div class="segments w-full sm:w-auto" role="group" aria-label="Level" data-glass>
-        {["all", ...levels].map((level) => (
-          <button type="button" class="tab flex-1 justify-center" data-level-choice={level} aria-pressed={level === "all" ? "true" : "false"}>
-            {level[0].toUpperCase() + level.slice(1)}
-          </button>
-        ))}
+    <form class="mt-8 scroll-mt-4" data-filters>
+      <div class="flex flex-wrap items-center gap-3">
+        <SearchInput name="text" label="Filter by name or story" class="w-full lg:w-auto lg:flex-1" />
+        <div class="segments w-full sm:w-auto" role="group" aria-label="Level" data-glass>
+          {["all", ...levels].map((level) => (
+            <button type="button" class="tab flex-1 justify-center" data-level-choice={level} aria-pressed={level === "all" ? "true" : "false"}>
+              {level[0].toUpperCase() + level.slice(1)}
+            </button>
+          ))}
+        </div>
+        <Select name="topic" label="Topic" options={options} class="w-full sm:w-auto sm:min-w-56 sm:flex-1 lg:flex-none" />
       </div>
-      <Select name="topic" label="Topic" options={options} class="w-full min-[27rem]:w-auto min-[27rem]:min-w-50" />
-      <Switch name="hide" label="Hide topics" class="sm:ml-auto" />
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:gap-x-3">
+        <p class="mr-auto text-[0.9375rem] max-[24rem]:w-full text-soft" role="status"><span data-count>{problems.length} problems</span><span class="sr-only" data-place></span></p>
+        <Switch name="hide" label="Hide topics" />
+        <div class="segments max-[24rem]:ml-auto" role="group" aria-label="Layout" data-glass>
+          {layouts.map(({ value, name, icon }, i) => (
+            <button type="button" class="tab max-sm:px-2.5" data-layout-choice={value} aria-pressed={i === 0 ? "true" : "false"} aria-label={name} title={name}>
+              <Icon name={icon} />
+            </button>
+          ))}
+        </div>
+      </div>
     </form>
 
-    <ul class="mt-6" data-list data-reveal="each">
+    <ul
+      class="mt-3 border-b outline-none in-data-[layout=grid]:mt-4 in-data-[layout=grid]:grid in-data-[layout=grid]:grid-cols-2 in-data-[layout=grid]:gap-3 in-data-[layout=grid]:border-0 lg:in-data-[layout=grid]:grid-cols-3 lg:in-data-[layout=grid]:gap-4"
+      data-list
+      data-first
+      data-reveal="each"
+      aria-label="Problems"
+      tabindex="-1"
+    >
       {problems.map((problem) => <ProblemRow problem={problem} />)}
     </ul>
     <div class="py-16 text-center" data-none hidden>
       <p class="text-soft">No problem fits these filters.</p>
       <Button class="mt-5" data-clear-filters>Show all problems</Button>
     </div>
-    <p class="sr-only" role="status" data-count></p>
+
+    <nav class="mt-8 flex items-center justify-between gap-3" aria-label="Pages" data-pager hidden>
+      <Button small href={href("problems/")} data-step="-1"><Icon name="ArrowLeft" size={16} /> Previous</Button>
+      <ul class="flex gap-1 max-md:hidden" data-pages></ul>
+      <p class="text-[0.9375rem] text-soft md:hidden" data-page-short></p>
+      <Button small href={href("problems/?page=2")} data-step="1">Next <Icon name="ArrowRight" size={16} /></Button>
+    </nav>
   </div>
 </Base>
 
 <script>
   import "@/scripts/filters.ts"
 </script>
+
+<style is:global>
+  @media (scripting: enabled) {
+    [data-list][data-first] > :nth-child(n + 25) {
+      display: none;
+    }
+  }
+
+  [data-hide-topics] [data-topic-name] {
+    visibility: hidden;
+  }
+
+  .page {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+    color: var(--soft);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 150ms,
+      color 150ms;
+
+    &:hover {
+      background: color-mix(in oklch, var(--ink) 6%, transparent);
+      color: var(--ink);
+    }
+
+    &[aria-current="page"] {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+  }
+</style>
