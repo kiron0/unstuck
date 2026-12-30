@@ -4,7 +4,7 @@ level: hard
 topic: heaps
 added: 2026-12-30T11:20:00+06:00
 summary: Each violin needs some time to repair and is needed at some moment. How many can you finish in time?
-time: 2
+time: 3
 memory: 256
 samples: 2
 notes:

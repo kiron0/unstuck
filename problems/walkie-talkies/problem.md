@@ -4,7 +4,7 @@ level: easy
 topic: matching
 added: 2026-12-30T03:20:00+06:00
 summary: Each pair of radios connects two neighbours in a mountain village. How many pairs can you hand out?
-time: 2
+time: 3
 memory: 256
 samples: 2
 notes:

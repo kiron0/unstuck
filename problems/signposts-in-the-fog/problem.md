@@ -4,7 +4,7 @@ level: medium
 topic: graphs
 added: 2026-12-30T14:30:00+06:00
 summary: Each signpost leads to exactly one other. From each start, how many do you see before you come back to one you know?
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:

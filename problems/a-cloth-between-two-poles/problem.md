@@ -4,7 +4,7 @@ level: easy
 topic: two-pointers
 added: 2026-12-30T05:20:00+06:00
 summary: You hang a cloth between two poles on the beach, straight at the top. How large can it be?
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:

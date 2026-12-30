@@ -4,7 +4,7 @@ level: medium
 topic: fenwick-trees
 added: 2026-12-29T08:18:00+06:00
 summary: Guards at a harbour work in shifts. For each shift, count the others that lie completely inside it.
-time: 2
+time: 3
 memory: 256
 samples: 2
 notes:

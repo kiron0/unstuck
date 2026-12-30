@@ -4,7 +4,7 @@ level: medium
 topic: queues
 added: 2026-12-30T21:30:00+06:00
 summary: A clerk takes the front letter. If a more urgent one waits, it goes to the back. In which order are the letters done?
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:

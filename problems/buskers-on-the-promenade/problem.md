@@ -4,7 +4,7 @@ level: medium
 topic: binary-search
 added: 2026-12-30T11:20:00+06:00
 summary: Street musicians play along the sea. Place them so that the two closest ones are as far apart as possible.
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:

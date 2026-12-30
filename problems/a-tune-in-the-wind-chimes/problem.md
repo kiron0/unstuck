@@ -4,7 +4,7 @@ level: medium
 topic: two-pointers
 added: 2026-12-30T10:20:00+06:00
 summary: The wind plays random notes. Find the shortest part of the recording that holds the notes of a tune in the right order.
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:

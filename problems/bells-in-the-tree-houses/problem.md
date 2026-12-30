@@ -4,7 +4,7 @@ level: medium
 topic: trees
 added: 2026-12-30T05:20:00+06:00
 summary: A bell is heard in its own tree house and in all houses one bridge away. How few bells are enough for all?
-time: 2
+time: 3
 memory: 256
 samples: 2
 notes:

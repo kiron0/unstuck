@@ -4,7 +4,7 @@ level: medium
 topic: two-pointers
 added: 2026-12-30T17:30:00+06:00
 summary: A library and a café each have a list of opening times. Find all times when both of them are open.
-time: 1
+time: 2
 memory: 256
 samples: 2
 notes:
