@@ -1,0 +1,6 @@
+5 3
+wind
+tide
+wind
+sail
+wind

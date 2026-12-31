@@ -1,0 +1,17 @@
+16 7
+river
+snow
+river
+fox
+snow
+owl
+snow
+fox
+river
+apple
+snow
+fox
+owl
+river
+zebra
+bee
