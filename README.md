@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kiron0/unstuck/actions/workflows/deploy.yml"><img src="https://github.com/kiron0/unstuck/actions/workflows/deploy.yml/badge.svg" alt="Check and deploy" /></a>
+  <a href="https://github.com/kiron0/unstuck/actions/workflows/deploy.yml"><img src="https://github.com/kiron0/unstuck/actions/workflows/deploy.yml/badge.svg" alt="Build and deploy" /></a>
   <img src="https://img.shields.io/badge/Astro-7-3a53ee?logo=astro&logoColor=white" alt="Astro 7" />
   <img src="https://img.shields.io/badge/C%2B%2B%20%C2%B7%20Python%20%C2%B7%20TypeScript-3a53ee" alt="Solutions in C++, Python and TypeScript" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3a53ee" alt="MIT license" /></a>
