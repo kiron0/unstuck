@@ -2,8 +2,8 @@
 import { Code } from "astro:components"
 import HeroDemo from "@/components/HeroDemo.astro"
 import Icon from "@/components/Icon.astro"
-import LanternStreet from "@/components/LanternStreet.astro"
 import ProblemRow from "@/components/ProblemRow.astro"
+import StringLights from "@/components/StringLights.astro"
 import Button from "@/components/ui/Button.astro"
 import { groups, topics } from "@/data/topics.ts"
 import Base from "@/layouts/Base.astro"
@@ -18,7 +18,7 @@ const countOf = (slug: string) => problems.filter((problem) => problem.data.topi
 
 <Base ground="sky">
   <section class="relative overflow-x-clip pb-20" data-hero>
-    <LanternStreet />
+    <StringLights />
     <div class="shell grid items-center gap-x-16 gap-y-12 pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,33rem)] lg:pt-12 2xl:grid-cols-[minmax(0,1fr)_minmax(0,36rem)]">
       <div data-rise>
         <h1 class="max-w-[14ch] text-[clamp(2.75rem,1.6rem+4.4vw,4.75rem)] leading-[1.03] font-medium tracking-tight text-balance">Learn to think like a top coder</h1>

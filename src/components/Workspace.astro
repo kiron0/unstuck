@@ -1,7 +1,7 @@
 ---
 import { Code } from "astro:components"
+import Bulb from "@/components/Bulb.astro"
 import Icon from "@/components/Icon.astro"
-import Lantern from "@/components/Lantern.astro"
 import Button from "@/components/ui/Button.astro"
 import CopyButton from "@/components/ui/CopyButton.astro"
 import ExternalLink from "@/components/ui/ExternalLink.astro"
@@ -27,7 +27,8 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
         lamps.map(({ name, mark }, i) => (
           <li style={`--drop:${drop(i).toFixed(3)};--turn:${i}`}>
             <button type="button" data-lamp={name} aria-label={`${name}: not run yet`} title={name} disabled>
-              <Lantern number={mark} />
+              <Bulb />
+              <span aria-hidden="true">{mark}</span>
             </button>
           </li>
         ))
@@ -44,7 +45,7 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
   </div>
 
   <div class="px-4 pb-3 text-sm leading-relaxed text-soft sm:px-6" data-fix-intro hidden>
-    <p>This code passes the samples, but one line is wrong. Change that line until every lantern lights up.</p>
+    <p>This code passes the samples, but one line is wrong. Change that line until every bulb lights up.</p>
     <div class="steps mt-2 grid gap-2">
       {
         data.bug.hints.map((hint, i) => (
@@ -108,10 +109,8 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
     --sunken: oklch(0.93 0.013 262);
     --hint: var(--sunken);
     --hint-ink: var(--ink);
-    --lamp: oklch(0.8 0.028 264);
-    --lamp-ink: oklch(0.32 0.045 268);
-    --lamp-now: oklch(0.62 0.06 266);
-    --lamp-ring: var(--ink);
+    --cable: #2b2d39;
+    --clear: #8d97b4;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -137,14 +136,12 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
     --line: oklch(0.31 0.028 270);
     --ink: oklch(0.91 0.006 265);
     --soft: oklch(0.7 0.012 266);
-    --lamp: oklch(0.36 0.026 270);
-    --lamp-ink: oklch(0.8 0.01 266);
-    --lamp-now: oklch(0.55 0.02 268);
-    --lamp-ring: #fff;
+    --cable: #5b6384;
+    --clear: #aab4d6;
   }
 
   .line {
-    --size: 1.5rem;
+    --size: 2.25rem;
     --sag: 1rem;
     position: relative;
     flex-shrink: 0;
@@ -162,8 +159,8 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
 
   .line path {
     fill: none;
-    stroke: color-mix(in oklch, var(--soft) 45%, transparent);
-    stroke-width: 1.5;
+    stroke: var(--cable);
+    stroke-width: 2;
   }
 
   ul {
@@ -173,13 +170,13 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
   }
 
   button[data-lamp] {
-    --tone: var(--lamp);
-    --number: var(--lamp-ink);
+    --tone: #ffbe45;
+    --glass: var(--clear);
     display: grid;
     justify-content: center;
     width: 100%;
     padding-top: calc(var(--sag) * var(--drop));
-    padding-bottom: 0.25rem;
+    padding-bottom: 0.125rem;
     border-radius: 0.75rem;
   }
 
@@ -187,32 +184,40 @@ const drop = (i: number) => 1 - ((2 * i) / (lamps.length - 1) - 1) ** 2
     width: var(--size);
   }
 
-  button[data-lamp="Max test"] > :global(svg) {
-    width: calc(var(--size) * 1.2);
-  }
-
-  button[data-lamp="Max test"] :global(text) {
-    font-size: 13px;
+  button[data-lamp] > span {
+    padding-inline: 0.375rem;
+    border-radius: 0.375rem;
+    color: var(--soft);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    text-align: center;
   }
 
   button[data-lit="now"] {
-    --tone: var(--lamp-now);
-    --number: #fff;
+    --power: 0.35;
+    --fade: 120ms;
   }
 
   button[data-lit="pass"] {
-    --tone: oklch(0.8 0.115 88);
-    --number: oklch(0.27 0.05 85);
+    --power: 1;
+    --fade: 160ms;
   }
 
   button[data-lit="fail"] {
-    --tone: oklch(0.68 0.14 30);
-    --number: oklch(0.2 0.04 30);
+    --tone: #ff4a2e;
+    --glass: #e4553d;
+    --power: 1;
+    --fade: 160ms;
   }
 
-  button[aria-pressed="true"] :global(.body) {
-    stroke: var(--lamp-ring);
-    stroke-width: 2.5;
+  button:is([data-lit="pass"], [data-lit="fail"]) > span {
+    color: var(--ink);
+  }
+
+  button[aria-pressed="true"] > span {
+    background: var(--ink);
+    color: var(--desk);
+    font-weight: 500;
   }
 
   @media (prefers-reduced-motion: no-preference) {

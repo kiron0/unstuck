@@ -11,7 +11,7 @@ mount("[data-hero]", (demo, signal) => {
   const street = demo.querySelector<HTMLElement>("[data-street]")!
   const frame = demo.querySelector<HTMLElement>("[data-window]")!
   const caption = demo.querySelector<HTMLElement>("[data-caption]")!
-  const lamps = [...demo.querySelectorAll<HTMLElement>("[data-lantern]")]
+  const lamps = [...demo.querySelectorAll<HTMLElement>("[data-bulb]")]
   const colours = JSON.parse(street.dataset.street!) as number[]
 
   const steps: Step[] = []
@@ -33,7 +33,7 @@ mount("[data-hero]", (demo, signal) => {
       steps.push({ left, right, text: present === 3 ? `Shrink left, best so far ${best}` : `A colour is gone, best so far ${best}` })
     }
   })
-  steps.push({ left: bestLeft, right: bestLeft + best - 1, text: `Best stretch: ${best} lanterns` })
+  steps.push({ left: bestLeft, right: bestLeft + best - 1, text: `Best stretch: ${best} bulbs` })
 
   const show = ({ left, right, text }: Step) => {
     const width = 100 / colours.length

@@ -1,21 +1,22 @@
 ---
+import Bulb from "@/components/Bulb.astro"
 import Icon from "@/components/Icon.astro"
-import Lantern from "@/components/Lantern.astro"
 
-const lanterns = [1, 1, 2, 1, 3, 3, 2, 2, 1, 3]
+const lights = [1, 1, 2, 1, 3, 3, 2, 2, 1, 3]
 const drop = (i: number) => 1 - ((i - 4.5) / 5) ** 2
 ---
 
-<div class="street" data-street={JSON.stringify(lanterns)}>
+<div class="street" data-street={JSON.stringify(lights)}>
   <svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 0Q50 200 100 0" vector-effect="non-scaling-stroke"></path>
   </svg>
   <div class="frame" style="left:20%;width:30%" data-window></div>
-  <ul aria-label="Ten lanterns on a wire in three colours. The shortest stretch with all three has three lanterns.">
+  <ul aria-label="Ten light bulbs on a cable in three colours. The shortest stretch with all three has three bulbs.">
     {
-      lanterns.map((colour, i) => (
-        <li style={`--drop:${drop(i).toFixed(3)};--delay:${(i * -0.7).toFixed(1)}s`} class={`tone-${colour}`} data-lit={i > 1 && i < 5} data-lantern>
-          <Lantern number={colour} label={`Colour ${colour}`} />
+      lights.map((colour, i) => (
+        <li style={`--drop:${drop(i).toFixed(3)};--delay:${(i * -0.7).toFixed(1)}s`} class={`tone-${colour}`} data-lit={i > 1 && i < 5} data-bulb>
+          <Bulb label={`Colour ${colour}`} />
+          <span aria-hidden="true">{colour}</span>
         </li>
       ))
     }
@@ -26,15 +27,16 @@ const drop = (i: number) => 1 - ((i - 4.5) / 5) ** 2
   <button type="button" class="flex min-h-10 items-center gap-1.5 rounded-lg px-3 font-medium whitespace-nowrap text-brand transition-colors hover:bg-brand-wash max-md:order-last" data-play>
     <Icon name="Play" size={14} />Watch it search
   </button>
-  <p class="font-mono text-[0.8125rem] text-soft md:justify-self-start" data-caption>Best stretch: 3 lanterns</p>
+  <p class="font-mono text-[0.8125rem] text-soft md:justify-self-start" data-caption>Best stretch: 3 bulbs</p>
 </div>
 
 <style>
   .street {
     --size: clamp(1.75rem, 0.9rem + 3.4vw, 4.5rem);
     --sag: clamp(1.25rem, 0.5rem + 2.6vw, 4rem);
+    --cable: #2b2d39;
     position: relative;
-    height: calc(var(--sag) + var(--size) * 1.75 + 1.25rem);
+    height: calc(var(--sag) + var(--size) * 1.44 + 2.5rem);
   }
 
   .wire {
@@ -47,8 +49,12 @@ const drop = (i: number) => 1 - ((i - 4.5) / 5) ** 2
 
   .wire path {
     fill: none;
-    stroke: color-mix(in oklch, var(--soft) 65%, transparent);
-    stroke-width: 1.5;
+    stroke: var(--cable);
+    stroke-width: 2.5;
+  }
+
+  :global(.dark) .street {
+    --cable: #5b6384;
   }
 
   .frame {
@@ -70,42 +76,50 @@ const drop = (i: number) => 1 - ((i - 4.5) / 5) ** 2
   }
 
   li {
-    --glow: 0;
+    --fade: 420ms;
+    position: relative;
     display: grid;
+    align-content: start;
     justify-content: center;
     padding-top: calc(var(--sag) * var(--drop));
   }
 
   li > :global(svg) {
     width: var(--size);
-    opacity: 0.5;
-    transition:
-      opacity 250ms,
-      filter 250ms;
   }
 
-  li[data-lit] > :global(svg) {
-    opacity: 1;
-    filter: drop-shadow(0 0 calc(var(--size) * 0.35) color-mix(in oklch, var(--tone) var(--shine, 45%), transparent));
+  li > span {
+    margin-top: 0.375rem;
+    color: var(--soft);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+    transition: color 200ms;
   }
 
-  :global(.dark) li {
-    --shine: 75%;
+  li[data-lit] {
+    --power: 1;
+    --fade: 160ms;
+
+    & > span {
+      color: var(--ink);
+      font-weight: 500;
+    }
   }
 
   .tone-1 {
-    --tone: #4766ff;
-    --number: #fff;
+    --tone: #3d63ff;
+    --glass: #4766ff;
   }
 
   .tone-2 {
-    --tone: #f7c52b;
-    --number: #3a2c00;
+    --tone: #ffb91f;
+    --glass: #e6b23a;
   }
 
   .tone-3 {
-    --tone: #f26a4f;
-    --number: #2b0b04;
+    --tone: #ff4a2e;
+    --glass: #e4553d;
   }
 
   @media (prefers-reduced-motion: no-preference) {
