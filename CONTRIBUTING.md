@@ -98,7 +98,7 @@ The text above the statement has these parts. All of them are required.
 
 ## What gets checked
 
-GitHub runs `bun run verify` on every pull request, and again before the site goes live. Pushes to `dev` are not checked, so run it yourself first. A problem passes when:
+GitHub only builds the site. It does not test the problems, so run `bun run verify my-problem` yourself before you push. A problem passes when:
 
 - The TypeScript files have no type errors.
 - The solution matches the slow one on 1,000 random inputs, and on every edge case that the slow one can finish.
@@ -121,4 +121,4 @@ npx exvex test my.cpp
 
 Start from the `dev` branch and open your pull request against `dev`, with one problem or one fix. Say what you changed and why.
 
-`dev` goes into `main` through a pull request once the checks pass. The site goes live from `main`.
+`dev` goes into `main` through a pull request once the site builds. The site goes live from `main`.
