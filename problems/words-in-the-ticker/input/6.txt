@@ -1,0 +1,10 @@
+abcabcaabbccabacbcab
+8
+aaaa
+cba
+ccccc
+bacbac
+abcabcabcab
+caabbccabacbcab
+bbbbbbb
+x

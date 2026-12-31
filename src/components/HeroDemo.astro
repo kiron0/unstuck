@@ -12,22 +12,22 @@ interface Props {
 
 const { data } = Astro.props.problem
 const think = {
-  limits: "200,000 lanterns, so there is time for about one pass.",
-  slow: "Restarting from every lantern counts the same ones again and again.",
+  limits: "200,000 bulbs, so there is time for about one pass.",
+  slow: "Restarting from every bulb counts the same ones again and again.",
   pattern: "A longer stretch never loses a colour. That means two pointers.",
   build: "Grow on the right. While every colour is there, shrink on the left.",
-  corners: "One new lantern can free several old ones, so shrink in a loop.",
+  corners: "One new bulb can free several old ones, so shrink in a loop.",
 }
 
 const options = [data.quiz.options[0], data.topic, data.quiz.options[1], data.quiz.options[2]]
 
 const lines = [
-  { code: "for (let right = 0; right < n; right++) {", say: "This line is fine. Each lantern gets one turn on the right." },
+  { code: "for (let right = 0; right < n; right++) {", say: "This line is fine. Each bulb gets one turn on the right." },
   { code: "  if (count[colour[right]]++ === 0) present++", say: "This line is fine. A colour counts only the first time it appears." },
-  { code: "  if (present === k) {", say: "Found it. One new lantern can free several old ones, so this has to be a while loop.", bug: true },
+  { code: "  if (present === k) {", say: "Found it. One new bulb can free several old ones, so this has to be a while loop.", bug: true },
   { code: "    best = Math.min(best, right - left + 1)", say: "This line is fine. It keeps the shortest stretch so far." },
-  { code: "    if (--count[colour[left]] === 0) present--", say: "This line is fine. A colour is gone when its last lantern leaves." },
-  { code: "    left++", say: "This line is fine. It drops the leftmost lantern. But how often does it run?" },
+  { code: "    if (--count[colour[left]] === 0) present--", say: "This line is fine. A colour is gone when its last bulb leaves." },
+  { code: "    left++", say: "This line is fine. It drops the leftmost bulb. But how often does it run?" },
   { code: "  }", say: "Only a bracket. Look at the condition above it." },
   { code: "}", say: "Only a bracket. Look a little higher." },
 ]
@@ -78,7 +78,7 @@ const tabs = [
     </div>
 
     <div id="hero-spot" role="tabpanel" aria-labelledby="hero-tab-spot" class="grid gap-4 px-4 py-5 sm:px-5" hidden data-quiz-answer={data.topic}>
-      <p class="text-[0.9375rem] text-soft">Up to 200,000 lanterns, one pass or two. Which technique fits?</p>
+      <p class="text-[0.9375rem] text-soft">Up to 200,000 bulbs, one pass or two. Which technique fits?</p>
       <div class="grid gap-2 sm:grid-cols-2">
         {
           options.map((slug) => (

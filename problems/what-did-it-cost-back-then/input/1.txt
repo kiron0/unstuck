@@ -1,0 +1,8 @@
+3 4
+tea 250 3
+rice 90 7
+tea 280 12
+tea 10
+tea 12
+tea 2
+rice 100

@@ -1,0 +1,3 @@
+dawn 2
+aria 1
+echo 1

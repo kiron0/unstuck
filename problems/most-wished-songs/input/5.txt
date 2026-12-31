@@ -1,0 +1,10 @@
+9 4
+b
+ab
+a
+b
+ba
+ab
+a
+abc
+b

@@ -1,0 +1,161 @@
+---
+import { nextId } from "@/lib/ids.ts"
+
+interface Props {
+  label?: string
+}
+
+const { label } = Astro.props
+const id = nextId("bulb")
+const glass = "M22.5 27C22.5 35 19.5 38.5 14.5 43 9 48 6 54 6 60.5a24 24 0 0 0 48 0C54 54 51 48 45.5 43 40.5 38.5 37.5 35 37.5 27Z"
+const coil = "M21.5 57c1.2-4.6 2.6-4.6 3.2-.6s2 4 2.7 0 2-4 2.7 0 2 4 2.7 0 2-4 2.7 0 1.7 3.8 3-.4"
+---
+
+<svg viewBox="0 0 60 86" class="bulb" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+  <defs>
+    <radialGradient id={`${id}-halo`}>
+      <stop offset="0.3" stop-color="var(--glow)" stop-opacity="0.75"></stop>
+      <stop offset="0.45" stop-color="var(--glow)" stop-opacity="0.36"></stop>
+      <stop offset="0.68" stop-color="var(--glow)" stop-opacity="0.1"></stop>
+      <stop offset="1" stop-color="var(--glow)" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id={`${id}-glass`} cy="0.6" r="0.56">
+      <stop offset="0" stop-color="var(--glass)" stop-opacity="0.1"></stop>
+      <stop offset="0.62" stop-color="var(--glass)" stop-opacity="0.26"></stop>
+      <stop offset="0.9" stop-color="var(--glass)" stop-opacity="0.62"></stop>
+      <stop offset="1" stop-color="var(--glass)" stop-opacity="0.85"></stop>
+    </radialGradient>
+    <radialGradient id={`${id}-light`} cy="0.57" r="0.54">
+      <stop offset="0" stop-color="color-mix(in oklab, var(--tone) 38%, #fff)"></stop>
+      <stop offset="0.45" stop-color="color-mix(in oklab, var(--tone) 86%, #fff)"></stop>
+      <stop offset="0.78" stop-color="var(--tone)"></stop>
+      <stop offset="0.93" stop-color="color-mix(in oklab, var(--tone) 82%, #000)"></stop>
+      <stop offset="1" stop-color="color-mix(in oklab, var(--tone) 90%, #fff)"></stop>
+    </radialGradient>
+    <radialGradient id={`${id}-core`}>
+      <stop offset="0" stop-color="#fff"></stop>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0.85"></stop>
+      <stop offset="0.65" stop-color="color-mix(in oklab, var(--tone) 25%, #fff)" stop-opacity="0.4"></stop>
+      <stop offset="1" stop-color="var(--tone)" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id={`${id}-socket`}>
+      <stop offset="0" stop-color="#0d0e14"></stop>
+      <stop offset="0.2" stop-color="#2a2c38"></stop>
+      <stop offset="0.34" stop-color="#7b7f90"></stop>
+      <stop offset="0.46" stop-color="#31333f"></stop>
+      <stop offset="0.8" stop-color="#14151c"></stop>
+      <stop offset="1" stop-color="#2b2d38"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}-brass`}>
+      <stop offset="0" stop-color="#6b5430"></stop>
+      <stop offset="0.3" stop-color="#f3dfae"></stop>
+      <stop offset="0.5" stop-color="#b8935a"></stop>
+      <stop offset="1" stop-color="#5c4626"></stop>
+    </linearGradient>
+    <linearGradient id={`${id}-shine`} x2="0.5" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95"></stop>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.08"></stop>
+    </linearGradient>
+  </defs>
+
+  <circle class="halo" cx="30" cy="58" r="62" fill={`url(#${id}-halo)`}></circle>
+  <path d={glass} fill={`url(#${id}-glass)`}></path>
+  <path d="M27 27h6l1.6 14.5a2 2 0 0 1-2 2h-5.2a2 2 0 0 1-2-2Z" fill="#fff" fill-opacity="0.34"></path>
+  <path class="wires" d="M28 42 21.5 57M32 42l6.5 15"></path>
+  <path class="coil" d={coil}></path>
+  <g class="light">
+    <path d={glass} fill={`url(#${id}-light)`}></path>
+    <path class="shadow" d="M28 42 21.5 57M32 42l6.5 15"></path>
+    <ellipse cx="30" cy="57" rx="19" ry="15" fill={`url(#${id}-core)`}></ellipse>
+    <path class="hot" d={coil}></path>
+  </g>
+  <path class="rim" d={glass}></path>
+  <path d="M12.5 50.5C9 56 8.6 64 12 70.5c1.5 2.8 4.3 1.7 3.2-1.2-2.2-5.8-1.9-11.5.6-16.6 1.2-2.6-1.7-4.6-3.3-2.2Z" fill={`url(#${id}-shine)`}></path>
+  <ellipse cx="42.5" cy="52" rx="2.6" ry="4.2" transform="rotate(-28 42.5 52)" fill="#fff" fill-opacity="0.6"></ellipse>
+  <path class="gleam" d="M22 79.5c5 2.3 11 2.3 16 0"></path>
+  <path d="M21.5 23h17v5a1.5 1.5 0 0 1-1.5 1.5H23a1.5 1.5 0 0 1-1.5-1.5Z" fill={`url(#${id}-brass)`}></path>
+  <path d="M27 0h6v5h-6Z" fill={`url(#${id}-socket)`}></path>
+  <path d="M22.5 4.5h15a2 2 0 0 1 2 1.8L41 22.5a2 2 0 0 1-2 2.2H21a2 2 0 0 1-2-2.2L20.5 6.3a2 2 0 0 1 2-1.8Z" fill={`url(#${id}-socket)`}></path>
+  <path class="grooves" d="M20.3 10h19.4M19.9 14h20.2M19.5 18h21"></path>
+</svg>
+
+<style>
+  .bulb {
+    --glow: color-mix(in oklab, var(--tone) 78%, #fff);
+    display: block;
+    overflow: visible;
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+
+  .light {
+    opacity: var(--power, 0);
+  }
+
+  .halo {
+    opacity: calc(var(--power, 0) * var(--spread, 1));
+  }
+
+  .light,
+  .halo {
+    transition: opacity var(--fade, 420ms) ease-out;
+  }
+
+  :global(.dark) .bulb {
+    --glow: var(--tone);
+    --spread: 0.8;
+  }
+
+  :global(.dark) .halo {
+    mix-blend-mode: plus-lighter;
+  }
+
+  .wires,
+  .shadow,
+  .coil,
+  .hot,
+  .rim,
+  .gleam,
+  .grooves {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wires {
+    stroke: #8f8674;
+    stroke-width: 0.9;
+  }
+
+  .shadow {
+    stroke: color-mix(in oklab, var(--tone) 55%, #000);
+    stroke-opacity: 0.5;
+  }
+
+  .coil {
+    stroke: #6f5f48;
+    stroke-width: 1.1;
+  }
+
+  .hot {
+    stroke: #fffdf2;
+    stroke-width: 1.5;
+  }
+
+  .rim {
+    stroke: color-mix(in oklab, var(--glass) 60%, #000);
+    stroke-opacity: 0.45;
+    stroke-width: 0.9;
+  }
+
+  .gleam {
+    stroke: #fff;
+    stroke-opacity: 0.5;
+    stroke-width: 1.6;
+  }
+
+  .grooves {
+    stroke: #000;
+    stroke-opacity: 0.45;
+  }
+</style>

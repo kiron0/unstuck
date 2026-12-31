@@ -1,0 +1,7 @@
+river 4
+snow 4
+fox 3
+owl 2
+apple 1
+bee 1
+zebra 1

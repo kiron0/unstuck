@@ -23,13 +23,13 @@ const links = [
       <Logo />
       <span>{site.name}</span>
     </a>
-    <nav aria-label="Main" class="segments segments-bare mr-auto max-sm:hidden" data-nav data-glass>
+    <nav aria-label="Main" class="mr-auto flex max-sm:hidden" data-nav>
       {
         links.map(({ id, name }) => (
           <a
             href={href(`${id}/`)}
             aria-current={current === id ? "page" : undefined}
-            class="tab min-h-10! px-3! text-[0.9375rem]! font-normal!"
+            class="inline-flex min-h-10 items-center rounded-lg px-3 text-[0.9375rem] text-faint transition-colors hover:text-ink aria-[current=page]:text-ink"
           >
             {name}
           </a>
@@ -66,13 +66,13 @@ const links = [
           <a
             href={href(`${id}/`)}
             aria-current={current === id ? "page" : undefined}
-            class="flex min-h-13 items-center border-b aria-[current=page]:text-brand"
+            class="flex min-h-13 items-center border-b text-faint aria-[current=page]:text-ink"
           >
             {name}
           </a>
         ))
       }
-      <ExternalLink href={site.repo} class="flex min-h-13 items-center gap-3 text-soft hover:text-ink">
+      <ExternalLink href={site.repo} class="flex min-h-13 items-center gap-3 text-faint hover:text-ink">
         <Icon name="github" size={20} />
         GitHub
       </ExternalLink>

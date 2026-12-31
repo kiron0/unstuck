@@ -1,0 +1,7 @@
+6
+put 9
+put 4
+put 4
+take
+ask
+take

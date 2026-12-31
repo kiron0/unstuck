@@ -34,7 +34,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png" />
-    <img src="assets/home.png" width="100%" alt="The Unstuck home page. Lanterns hang across the top and show how two pointers find the shortest stretch with three colours. Below is a card with the five thinking steps." />
+    <img src="assets/home.png" width="100%" alt="The Unstuck home page. Light bulbs hang across the top and show how two pointers find the shortest stretch with three colours. Below is a card with the five thinking steps." />
   </picture>
 </p>
 

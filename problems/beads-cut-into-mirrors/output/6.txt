@@ -1,0 +1,53 @@
+52
+a b a c a b a d a b a c a b
+a b a c a b a d a b aca b
+a b a c a b a d a bacab
+a b a c a b a d aba c a b
+a b a c a b ada b a c a b
+a b a c a b ada b aca b
+a b a c a b ada bacab
+a b a c a badab a c a b
+a b a c a badab aca b
+a b a c aba d a b a c a b
+a b a c aba d a b aca b
+a b a c aba d a bacab
+a b a c aba d aba c a b
+a b a c abadaba c a b
+a b a cabadabac a b
+a b aca b a d a b a c a b
+a b aca b a d a b aca b
+a b aca b a d a bacab
+a b aca b a d aba c a b
+a b aca b ada b a c a b
+a b aca b ada b aca b
+a b aca b ada bacab
+a b aca badab a c a b
+a b aca badab aca b
+a b acabadabaca b
+a bacab a d a b a c a b
+a bacab a d a b aca b
+a bacab a d a bacab
+a bacab a d aba c a b
+a bacab ada b a c a b
+a bacab ada b aca b
+a bacab ada bacab
+a bacabadabacab
+aba c a b a d a b a c a b
+aba c a b a d a b aca b
+aba c a b a d a bacab
+aba c a b a d aba c a b
+aba c a b ada b a c a b
+aba c a b ada b aca b
+aba c a b ada bacab
+aba c a badab a c a b
+aba c a badab aca b
+aba c aba d a b a c a b
+aba c aba d a b aca b
+aba c aba d a bacab
+aba c aba d aba c a b
+aba c abadaba c a b
+aba cabadabac a b
+abacaba d a b a c a b
+abacaba d a b aca b
+abacaba d a bacab
+abacaba d aba c a b

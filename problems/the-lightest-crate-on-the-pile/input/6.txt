@@ -1,0 +1,16 @@
+15
+put 30
+put 20
+ask
+put 25
+put 20
+put 10
+ask
+take
+ask
+take
+ask
+take
+take
+ask
+put 40

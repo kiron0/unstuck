@@ -1,0 +1,6 @@
+5
+ask
+put 12
+ask
+take
+ask

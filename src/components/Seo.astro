@@ -11,7 +11,7 @@ const { title, description = site.description, noIndex = false } = Astro.props
 const heading = title ? `${title} · ${site.name}` : site.title
 const url = new URL(Astro.url.pathname, Astro.site)
 const image = new URL(href("og.png"), Astro.site)
-const imageAlt = "A row of coloured lanterns at night, with the shortest stretch that shows all three colours marked"
+const imageAlt = "A row of coloured lights at night, with the shortest stretch that shows all three colours marked"
 const about = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",

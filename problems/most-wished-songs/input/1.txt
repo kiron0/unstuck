@@ -1,0 +1,8 @@
+7 2
+moon
+rain
+blue
+moon
+rain
+sun
+moon
