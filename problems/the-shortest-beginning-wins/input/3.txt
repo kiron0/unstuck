@@ -1,0 +1,4 @@
+2 4
+cat
+dog
+scatter bulldogs cats hotdog

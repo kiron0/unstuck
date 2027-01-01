@@ -1,0 +1,6 @@
+4 8
+aab
+aba
+bbb
+baba
+aaba aba abab bbbb bab babab aa bbab

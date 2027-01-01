@@ -1,0 +1,7 @@
+5 6
+light
+li
+sea
+seagull
+tower
+lights lion seagulls towers lamp towel
