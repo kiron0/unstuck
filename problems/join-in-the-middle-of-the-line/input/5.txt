@@ -1,0 +1,12 @@
+11
+join front 10
+join middle 20
+join middle 30
+join back 40
+join middle 50
+leave middle
+leave middle
+join front 60
+leave front
+leave middle
+leave back
