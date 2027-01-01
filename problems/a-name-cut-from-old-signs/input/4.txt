@@ -1,0 +1,5 @@
+3
+abcab
+bcabc
+cabca
+abc
