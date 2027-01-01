@@ -1,0 +1,17 @@
+16
+join back 1
+join back 2
+join back 3
+join back 4
+join back 5
+join back 6
+join back 7
+join middle 8
+leave middle
+leave middle
+leave front
+leave middle
+leave back
+join middle 9
+leave middle
+leave front

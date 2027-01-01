@@ -1,0 +1,6 @@
+5
+join front 2
+join front 1
+leave middle
+leave middle
+leave middle

@@ -1,0 +1,8 @@
+5
+aabbccdd
+3 2 5 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+abcd
+aab
+ccb
+dd
+d

@@ -1,0 +1,5 @@
+4
+join back 1
+join back 2
+join back 3
+leave middle

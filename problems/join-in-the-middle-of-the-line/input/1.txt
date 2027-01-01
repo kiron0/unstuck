@@ -1,0 +1,6 @@
+5
+join back 4
+join back 7
+join middle 5
+leave front
+leave back
