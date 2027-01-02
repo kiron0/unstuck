@@ -1,0 +1,11 @@
+9
+a
+aaa
+aba
+baa
+bab
+abba
+abbb
+bbba
+bbbb
+baabbaaabaababababaaabbbbbbabaaabbaabbab
