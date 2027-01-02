@@ -3,7 +3,6 @@ const duration = 640
 const glide = "cubic-bezier(0.22, 1, 0.36, 1)"
 const reduced = matchMedia("(prefers-reduced-motion: reduce)")
 const canWipe = CSS.supports("view-transition-class", "wipe")
-const tints = ["sky", "quiet"]
 
 interface Layer {
   name: string
@@ -13,7 +12,6 @@ interface Layer {
 
 let named: HTMLElement[] = []
 let previous: Layer[] = []
-let shades: number[] = []
 
 const clear = () => {
   for (const element of named) {
@@ -53,8 +51,6 @@ const wipe = (layers: Layer[], side: "old" | "new", shift: number[], partner?: L
   }
 }
 
-const readShades = () => tints.map((name) => Number(getComputedStyle(document.querySelector(`[data-tint="${name}"]`)!).opacity))
-
 const markPage = () => {
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-nav] a")) {
     const here = location.pathname.startsWith(new URL(link.href).pathname)
@@ -73,7 +69,6 @@ document.addEventListener("astro:before-preparation", (event) => {
     if (event.newDocument.querySelector("[data-workspace]")) await Promise.race([import("@/scripts/editor.ts"), new Promise((resolve) => setTimeout(resolve, 300))])
     clear()
     previous = []
-    shades = readShades()
     if (canWipe && !reduced.matches && event.from.pathname !== event.to.pathname) previous = nameLayers("previous")
   }
 })
@@ -89,9 +84,6 @@ document.addEventListener("astro:after-swap", () => {
   markPage()
   clear()
   if (!previous.length || !transition) return
-  readShades().forEach((shade, i) => {
-    if (shade !== shades[i]) document.querySelector(`[data-tint="${tints[i]}"]`)!.animate({ opacity: [shades[i], shade] }, { duration, easing: "ease-in-out" })
-  })
   const old = previous
   const next = nameLayers("next")
   const mine = named

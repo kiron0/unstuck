@@ -25,7 +25,7 @@ import Icon from "@/components/Icon.astro"
 
 <style>
   @media (width >= 64rem) {
-    :global(body.plain) button {
+    :global(body:has([data-workspace])) button {
       right: calc(46% + 1.25rem);
     }
   }
