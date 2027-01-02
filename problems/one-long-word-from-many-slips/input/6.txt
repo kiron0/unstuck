@@ -1,0 +1,11 @@
+10
+babb
+bcbac
+caaab
+ababcc
+cacba
+abba
+baacba
+abaca
+acababb
+bbbbbc
