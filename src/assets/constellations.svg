@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800" fill="#4864d9">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2"/>
+    </pattern>
+    <g id="node">
+      <circle r="9" opacity=".18"/>
+      <circle r="4"/>
+    </g>
+    <g id="step">
+      <circle r="18" opacity=".14"/>
+      <circle r="11" fill="none" stroke="#4864d9" stroke-width="1.5"/>
+      <circle r="6" fill="#ffa413"/>
+    </g>
+    <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9Z"/>
+    <path id="route" d="M-20 82 88 142 46 268 156 314 238 249 356 277M1004-10 1084 72 1212 44 1316 136 1268 244 1374 306 1460 246"/>
+  </defs>
+  <g fill="url(#dots)" opacity=".65">
+    <path d="M0 33 88 142 46 268 0 233ZM156 314 238 249 356 277 273 330Z"/>
+    <path d="M0 449 65 501 128 668 0 731Z"/>
+    <path d="M1084 72 1212 44 1316 136 1158 182Z"/>
+    <path d="M1374 306 1440 260V540L1348 432Z"/>
+  </g>
+  <g fill="none" stroke="#4864d9" stroke-linejoin="round" stroke-linecap="round">
+    <g opacity=".58" stroke-width="1.3">
+      <path d="M-8 22 88 142 204 98 261-8M88 142 130-8M204 98 238 249 88 142M-8 229 46 268 28 398 156 314 204 98"/>
+      <path d="M-8 442 65 501 28 398-8 378M65 501 128 668 36 732-8 596"/>
+      <path d="M1212 44 1298-8M1084 72 1158 182 1316 136 1404 56 1450 86M1404 56 1374 306 1316 136M1158 182 1268 244 1348 432 1374 306M1348 432 1450 552M1348 432 1394 626 1450 659"/>
+    </g>
+    <path stroke-dasharray="3 6" stroke-width="1.6" d="M-8 563 65 501 156 314 273 330 356 277 418 206M204 98 351 58 455-8M883-8 938 48 1084 72 1024 153 1158 182 1102 292 1268 244M1348 432 1257 548 1394 626 1333 778"/>
+    <use href="#route" stroke-width="9" opacity=".12"/>
+    <use href="#route" stroke-width="2.4"/>
+  </g>
+  <use href="#node" x="88" y="142"/>
+  <use href="#node" x="204" y="98"/>
+  <use href="#step" x="46" y="268"/>
+  <use href="#node" x="156" y="314"/>
+  <use href="#step" x="238" y="249"/>
+  <use href="#node" x="356" y="277"/>
+  <use href="#node" x="28" y="398"/>
+  <use href="#node" x="65" y="501"/>
+  <use href="#node" x="128" y="668"/>
+  <use href="#node" x="1084" y="72"/>
+  <use href="#node" x="1212" y="44"/>
+  <use href="#step" x="1316" y="136"/>
+  <use href="#node" x="1158" y="182"/>
+  <use href="#node" x="1404" y="56"/>
+  <use href="#node" x="1268" y="244"/>
+  <use href="#step" x="1374" y="306"/>
+  <use href="#node" x="1348" y="432"/>
+  <use href="#node" x="1394" y="626"/>
+  <use href="#star" x="351" y="58"/>
+  <use href="#star" x="418" y="206"/>
+  <use href="#star" x="104" y="214"/>
+  <use href="#star" x="273" y="330"/>
+  <use href="#star" x="938" y="48"/>
+  <use href="#star" x="1024" y="153"/>
+  <use href="#star" x="1102" y="292"/>
+  <use href="#star" x="1402" y="378"/>
+  <use href="#star" x="1257" y="548"/>
+</svg>
