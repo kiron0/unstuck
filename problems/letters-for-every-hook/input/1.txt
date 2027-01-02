@@ -1,0 +1,6 @@
+4
+dbca
+abc
+bcd
+cd
+bd
