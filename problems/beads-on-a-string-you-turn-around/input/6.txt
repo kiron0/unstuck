@@ -1,0 +1,32 @@
+marmalade
+30
+add left n
+add left y
+turn
+turn
+take right
+add left g
+add right e
+take left
+add right s
+turn
+add left m
+take left
+add right i
+add left x
+add right c
+add left a
+take right
+add left n
+take left
+add right s
+take right
+turn
+add right b
+take right
+add left q
+turn
+add left s
+turn
+take left
+take left

@@ -1,0 +1,7 @@
+sea
+5
+add right t
+add left e
+take left
+take left
+turn

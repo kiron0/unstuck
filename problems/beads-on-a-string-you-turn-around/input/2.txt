@@ -1,0 +1,6 @@
+ab
+4
+turn
+turn
+take right
+take left

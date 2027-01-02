@@ -1,0 +1,5 @@
+a
+3
+take left
+take left
+add right b
