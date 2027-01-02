@@ -1,0 +1,41 @@
+20 20
+a
+a
+abbcaa
+ca
+baaaa
+c
+ab
+ccab
+c
+aaa
+b
+aabacc
+accca
+abb
+cac
+cca
+bc
+c
+a
+bcabc
+aa aa
+b bc
+b b
+a a
+a bacc
+cc aa
+c c
+a a
+aa bb
+a a
+a a
+a a
+a ccca
+bb cc
+cc cc
+aaa a
+b b
+bc c
+cc aa
+bb bb
