@@ -1,0 +1,5 @@
+4
+(a)b(()c)de
+(a)b(()cd)e
+(a)b((c)d)e
+(ab(()c)d)e
